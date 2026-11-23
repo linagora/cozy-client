@@ -1,10 +1,10 @@
 import get from 'lodash/get'
 
 import DocumentCollection from './DocumentCollection'
+import { getDefaultSchema as modelDefaultSchema } from './NotesSchema'
 import { normalizeDoctypeJsonApi } from './normalize'
 import * as querystring from './querystring'
 import { uri, sharedDriveApiPrefix } from './utils'
-import { getDefaultSchema as modelDefaultSchema } from './NotesSchema'
 export const NOTES_DOCTYPE = 'io.cozy.notes'
 export const NOTES_URL_DOCTYPE = 'io.cozy.notes.url'
 

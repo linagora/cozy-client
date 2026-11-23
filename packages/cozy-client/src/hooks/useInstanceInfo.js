@@ -1,11 +1,11 @@
 import get from 'lodash/get'
 
-import useClient from './useClient'
-import useQuery from './useQuery'
 import CozyClient from '../CozyClient'
 import { makeStorageInfos } from '../models/instance'
 import { Q } from '../queries/dsl'
 import { hasQueryBeenLoaded } from '../utils'
+import useClient from './useClient'
+import useQuery from './useQuery'
 
 /**
  * Retrieve intance info like context, uuid, disk usage etc
