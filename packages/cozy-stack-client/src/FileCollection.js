@@ -258,15 +258,22 @@ export const isFile = ({ _type, type }) =>
 export const isDirectory = ({ type }) => type === 'directory'
 
 const raceWithCondition = (promises, predicate) => {
-  return new Promise(resolve => {
-    promises.forEach(p =>
-      p.then(res => {
-        if (predicate(res)) {
-          resolve(true)
-        }
+  return new Promise((resolve, reject) => {
+    const errors = []
+    const checks = promises.map(async promise => {
+      try {
+        if (predicate(await promise)) resolve(true)
+      } catch (error) {
+        errors.push(error)
+      }
+    })
+    // A failure only matters when no other promise fulfills the predicate
+    Promise.all(checks)
+      .then(() => {
+        if (errors.length > 0) throw errors[0]
+        return resolve(false)
       })
-    )
-    Promise.all(promises).then(() => resolve(false))
+      .catch(reject)
   })
 }
 
