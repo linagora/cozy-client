@@ -2540,6 +2540,30 @@ describe('FileCollection', () => {
       const res = await collection.isChildOf(child, parent)
       expect(res).toEqual(false)
     })
+
+    it('should reject when a directory of the path cannot be fetched', async () => {
+      const error = new Error('Not found')
+      client.fetchJSON.mockReset()
+      client.fetchJSON.mockRejectedValue(error)
+      const child = { _id: 'file-id', path: '/a/b/c', dirID: '456' }
+      const parent = { _id: 'fake-id' }
+      await expect(collection.isChildOf(child, parent)).rejects.toBe(error)
+    })
+
+    it('should find the parent after another directory cannot be fetched', async () => {
+      client.fetchJSON.mockReset()
+      client.fetchJSON
+        .mockRejectedValueOnce(new Error('Forbidden'))
+        .mockImplementationOnce(async () => {
+          // Settle after the failures, without a timer: jsdom ones are pending
+          for (let i = 0; i < 10; i++) await null
+          return { data: { _id: 'parent-id', path: '/a/b' } }
+        })
+        .mockRejectedValueOnce(new Error('Forbidden'))
+      const child = { _id: 'file-id', path: '/a/b/c', dirID: '456' }
+      const res = await collection.isChildOf(child, 'parent-id')
+      expect(res).toEqual(true)
+    })
   })
 
   describe('fetchFileContentById', () => {
