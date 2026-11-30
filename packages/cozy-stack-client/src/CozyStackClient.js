@@ -14,6 +14,9 @@ import PermissionCollection from './PermissionCollection'
 import TriggerCollection, { TRIGGERS_DOCTYPE } from './TriggerCollection'
 import SettingsCollection, { SETTINGS_DOCTYPE } from './SettingsCollection'
 import NotesCollection, { NOTES_DOCTYPE } from './NotesCollection'
+import AppAccountsCollection, {
+  APP_ACCOUNTS_DOCTYPE
+} from './AppAccountsCollection'
 import OAuthClientsCollection, {
   OAUTH_CLIENTS_DOCTYPE
 } from './OAuthClientsCollection'
@@ -126,6 +129,8 @@ class CozyStackClient {
         return new SettingsCollection(this, options)
       case NOTES_DOCTYPE:
         return new NotesCollection(this, options)
+      case APP_ACCOUNTS_DOCTYPE:
+        return new AppAccountsCollection(this, options)
       case OAUTH_CLIENTS_DOCTYPE:
         return new OAuthClientsCollection(this, options)
       case SHORTCUTS_DOCTYPE:
