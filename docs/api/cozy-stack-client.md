@@ -1,6 +1,9 @@
 ## Classes
 
 <dl>
+<dt><a href="#AppAccountsCollection">AppAccountsCollection</a></dt>
+<dd><p>Implements <code>DocumentCollection</code> API to interact with the /settings/app-accounts endpoint of the stack</p>
+</dd>
 <dt><a href="#AppCollection">AppCollection</a></dt>
 <dd><p>Extends <code>DocumentCollection</code> API along with specific methods for <code>io.cozy.apps</code>.</p>
 </dd>
@@ -341,6 +344,50 @@ not.</p>
 <dt><a href="#CozyStackClient">CozyStackClient</a> : <code>object</code></dt>
 <dd></dd>
 </dl>
+
+<a name="AppAccountsCollection"></a>
+
+## AppAccountsCollection
+Implements `DocumentCollection` API to interact with the /settings/app-accounts endpoint of the stack
+
+**Kind**: global class  
+
+* [AppAccountsCollection](#AppAccountsCollection)
+    * [.all()](#AppAccountsCollection+all) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.create(appAccount)](#AppAccountsCollection+create) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.destroy(appAccount)](#AppAccountsCollection+destroy) ⇒ <code>Promise.&lt;object&gt;</code>
+
+<a name="AppAccountsCollection+all"></a>
+
+### appAccountsCollection.all() ⇒ <code>Promise.&lt;object&gt;</code>
+Fetches all the application accounts of the instance owner
+
+**Kind**: instance method of [<code>AppAccountsCollection</code>](#AppAccountsCollection)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - The JSON API conformant response.  
+<a name="AppAccountsCollection+create"></a>
+
+### appAccountsCollection.create(appAccount) ⇒ <code>Promise.&lt;object&gt;</code>
+Creates an application account. Its password is only in this response.
+
+**Kind**: instance method of [<code>AppAccountsCollection</code>](#AppAccountsCollection)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - The created account in `data`, with its `login`, and its password in `meta.password`, kept out of `data` so that it never reaches the store  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| appAccount | <code>object</code> | The account to create |
+| appAccount.name | <code>string</code> | The name chosen by the user |
+
+<a name="AppAccountsCollection+destroy"></a>
+
+### appAccountsCollection.destroy(appAccount) ⇒ <code>Promise.&lt;object&gt;</code>
+Revokes an application account
+
+**Kind**: instance method of [<code>AppAccountsCollection</code>](#AppAccountsCollection)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - The revoked account  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| appAccount | <code>object</code> | The io.cozy.app_accounts document to revoke |
 
 <a name="AppCollection"></a>
 
