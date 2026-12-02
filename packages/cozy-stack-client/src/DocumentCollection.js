@@ -208,12 +208,16 @@ class DocumentCollection {
 
     const indexName = getIndexNameFromFields(indexedFields, partialFilter)
     const existingIndex = await this.findExistingIndex(selector, options)
-    if (!existingIndex) {
+    const isNamedAsExpected = existingIndex?._id === `_design/${indexName}`
+    // CouchDB decodes the Destination header of a copy, so copying to an
+    // escaped name would bring the "/" back: such an index is created instead.
+    const isEscapedName = indexName.includes('%')
+    if (!existingIndex || (!isNamedAsExpected && isEscapedName)) {
       await this.createIndex(indexedFields, {
         partialFilter,
         indexName
       })
-    } else if (existingIndex._id !== `_design/${indexName}`) {
+    } else if (!isNamedAsExpected) {
       await this.migrateIndex(existingIndex, indexName)
     } else if (existingIndex) {
       throw new IndexAlreadyExistsError(`Index already exists: ${indexName}`)
