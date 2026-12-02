@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [62.5.0](https://github.com/linagora/cozy-client/compare/v62.4.0...v62.5.0) (2026-12-02)
+
+
+### Features
+
+* **cozy-stack-client:** Add FileCollection.search ([ffe6501](https://github.com/linagora/cozy-client/commit/ffe6501fa55dc9c5eaa0387871bc41765c2697c8)), closes [linagora/cozy-stack#5221](https://github.com/linagora/cozy-stack/issues/5221)
+* **cozy-stack-client:** Page the file search in the query string ([ee06910](https://github.com/linagora/cozy-client/commit/ee06910871fbba529b8ac147105bf9605b1cc947))
+
+
+
+
+
 # [62.4.0](https://github.com/linagora/cozy-client/compare/v62.3.1...v62.4.0) (2026-11-25)
 
 
