@@ -1,4 +1,4 @@
-import { uri, encodePath } from './utils'
+import { uri, encodePath, sanitizeFilename } from './utils'
 
 describe('uri template tag function', () => {
   it('should encode URI components', () => {
@@ -25,5 +25,18 @@ describe('encodePath', () => {
     const expected =
       'my/path/with/multiple/segments%20%28and%20special%20characters%29'
     expect(encodePath(path)).toBe(expected)
+  })
+})
+
+describe('sanitizeFilename', () => {
+  it('keeps the case, the spaces and the non-latin characters', () => {
+    expect(sanitizeFilename('Mes Photos')).toBe('Mes Photos')
+    expect(sanitizeFilename('ДОКУМЕНТЫ')).toBe('ДОКУМЕНТЫ')
+  })
+
+  it('replaces what a file name cannot hold', () => {
+    expect(sanitizeFilename(' a/b\\c:d*e?f"g<h>i|j\n ')).toBe(
+      'a-b-c-d-e-f-g-h-i-j-'
+    )
   })
 })

@@ -9,7 +9,7 @@ import DocumentCollection from './DocumentCollection'
 import { normalizeDoctypeJsonApi } from './normalize'
 import {
   uri,
-  slugify,
+  sanitizeFilename,
   formatBytes,
   forceDownload,
   sharedDriveApiPrefix
@@ -1019,7 +1019,8 @@ class FileCollection extends DocumentCollection {
    * @param {ArchivePages[]} [options.pages] - Array of objects, with `id` the file identifier, and `page` the page number (1 is the first page)
    */
   async downloadArchive(fileIds, notSecureFilename, { pages } = {}) {
-    const filename = notSecureFilename ? slugify(notSecureFilename) : 'files'
+    const filename =
+      (notSecureFilename && sanitizeFilename(notSecureFilename)) || 'files'
     const href = await this.createArchiveLinkByIds({
       ids: fileIds,
       name: filename,

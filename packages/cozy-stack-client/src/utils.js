@@ -48,15 +48,13 @@ export const sleep = (time, args) =>
     setTimeout(resolve, time, args)
   })
 
-export const slugify = text =>
-  text
+// Replaces the characters that a file name cannot hold on every platform
+export const sanitizeFilename = name =>
+  name
     .toString()
-    .toLowerCase()
-    .replace(/\s+/g, '-') // Replace spaces with -
-    .replace(/[^\w-]+/g, '') // Remove all non-word chars
-    .replace(/--+/g, '-') // Replace multiple - with single -
-    .replace(/^-+/, '') // Trim - from start of text
-    .replace(/-+$/, '') // Trim - from end of text
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001f/\\:*?"<>|]+/g, '-')
+    .trim()
 
 export const formatBytes = (bytes, decimals = 2) => {
   if (bytes === 0) return '0 Bytes'
