@@ -48,13 +48,19 @@ export const sleep = (time, args) =>
     setTimeout(resolve, time, args)
   })
 
-// Replaces the characters that a file name cannot hold on every platform
-export const sanitizeFilename = name =>
-  name
+export const sanitizeFilename = name => {
+  const filename = name
     .toString()
     // eslint-disable-next-line no-control-regex
-    .replace(/[\u0000-\u001f/\\:*?"<>|]+/g, '-')
+    .replace(/[\u0000-\u001f/]+/g, '-')
     .trim()
+
+  // The stack also uses this name as a ZIP entry prefix.
+  if (/^(?:\\|[a-z]:)/i.test(filename) || filename.split('\\').includes('..')) {
+    return ''
+  }
+  return filename
+}
 
 export const formatBytes = (bytes, decimals = 2) => {
   if (bytes === 0) return '0 Bytes'

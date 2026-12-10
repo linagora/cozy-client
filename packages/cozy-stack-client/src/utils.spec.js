@@ -34,9 +34,19 @@ describe('sanitizeFilename', () => {
     expect(sanitizeFilename('ДОКУМЕНТЫ')).toBe('ДОКУМЕНТЫ')
   })
 
-  it('replaces what a file name cannot hold', () => {
-    expect(sanitizeFilename(' a/b\\c:d*e?f"g<h>i|j\n ')).toBe(
-      'a-b-c-d-e-f-g-h-i-j-'
-    )
+  it('replaces slashes and control characters', () => {
+    expect(sanitizeFilename(' a/b\n ')).toBe('a-b-')
   })
+
+  it('preserves punctuation in a folder name', () => {
+    const name = 'Factures : 2026 \\ *?"<>|'
+    expect(sanitizeFilename(name)).toBe(name)
+  })
+
+  it.each(['..', 'archives\\..\\', 'C:\\', '\\'])(
+    'rejects a path prefix %p',
+    name => {
+      expect(sanitizeFilename(name)).toBe('')
+    }
+  )
 })

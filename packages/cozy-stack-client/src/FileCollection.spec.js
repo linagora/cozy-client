@@ -2928,7 +2928,7 @@ describe('FileCollection', () => {
     })
     it('should call the right route with a custom name', async () => {
       const ids = ['42']
-      const name = 'my-archive'
+      const name = 'Factures : 2026'
       await collection.downloadArchive(ids, name)
       expect(client.fetchJSON).toHaveBeenCalledWith('POST', '/files/archive', {
         data: {
