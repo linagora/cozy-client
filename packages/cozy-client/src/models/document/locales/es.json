@@ -1,7 +1,4 @@
 {
-  "country": {
-    "foreign": "Extranjero"
-  },
   "Scan": {
     "items": {
       "accommodation_proof": "Certificado de alojamiento |||| Certificados de alojamiento",
