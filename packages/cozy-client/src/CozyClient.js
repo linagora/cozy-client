@@ -33,7 +33,6 @@ import {
   receiveMutationResult,
   receiveMutationError,
   getQueryFromState,
-  getRawQueryFromState,
   getCollectionFromState,
   getDocumentFromState,
   resetState,
@@ -1166,12 +1165,9 @@ client.query(Q('io.cozy.bills'))`)
             mergedOptions
           )
         } else {
-          const currentResult = getRawQueryFromState(
-            this.store.getState(),
-            queryId
-          )
+          // The store ignores pages of an older generation: count our own
           resp = await this.query(
-            queryDefinition.offset(currentResult.data.length),
+            queryDefinition.offset(documents.length),
             mergedOptions
           )
         }

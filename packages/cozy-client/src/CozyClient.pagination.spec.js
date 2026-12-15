@@ -189,4 +189,21 @@ describe('query pagination during a refresh', () => {
     await refresh
     expect(client.getQueryFromState('todos').data).toEqual([documents[0]])
   })
+
+  it('follows its own offset in queryAll when a refresh overlaps it', async () => {
+    const { client, query, documents, requests } = setup()
+    const flush = () => new Promise(resolve => setTimeout(resolve, 0))
+    const all = client.queryAll(query, { as: 'todos' })
+    requests[0].resolve({ data: [documents[0]], next: true })
+    await flush()
+    const refresh = client.query(query, { as: 'todos' })
+    requests[1].resolve({ data: [documents[1]], next: true })
+    await flush()
+    expect(requests[3].definition.skip).toBe(2)
+    requests[3].resolve({ data: [documents[2]], next: false })
+
+    expect(await all).toEqual(documents)
+    requests[2].resolve({ data: [documents[0]], next: true })
+    await refresh
+  })
 })
