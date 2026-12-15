@@ -1,7 +1,4 @@
 {
-  "country": {
-    "foreign": "Foreign"
-  },
   "Scan": {
     "items": {
       "accommodation_proof": "Proof of accommodation |||| Proof of accommodations",

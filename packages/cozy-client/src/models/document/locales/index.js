@@ -7,7 +7,6 @@ import deLocale from './de.json'
 import itLocale from './it.json'
 import ruLocale from './ru.json'
 import viLocale from './vi.json'
-import { getEmojiByCountry } from '../../country/countries'
 
 const locales = {
   en: enLocale,
@@ -29,26 +28,13 @@ for (const lang of langs) {
 
 /**
  * @param {string} lang - fr, en, etc
- * @returns {(label: string, opts?: {country?: string, smart_count?: number}) => string}
+ * @returns {(label: string, opts?: {smart_count?: number}) => string}
  */
 const getBoundT = lang => {
   const t = getLocalizer(lang)
 
-  return (label, opts = {}) => {
-    const newOpts = {
-      ...opts,
-      smart_count: opts?.smart_count || 1
-    }
-    const country = opts?.country
-
-    const emojiCountry =
-      country !== 'foreign' ? getEmojiByCountry(country) : null
-    const strangerLabel = country === 'foreign' ? t('country.foreign') : null
-
-    return emojiCountry || strangerLabel
-      ? `${t(label, newOpts)} ${emojiCountry || strangerLabel}`
-      : t(label, newOpts)
-  }
+  return (label, opts = {}) =>
+    t(label, { ...opts, smart_count: opts?.smart_count || 1 })
 }
 
 /**

@@ -8,7 +8,7 @@
 
 ### getBoundT
 
-▸ **getBoundT**(`lang`): (`label`: `string`, `opts?`: { `country?`: `string` ; `smart_count?`: `number`  }) => `string`
+▸ **getBoundT**(`lang`): (`label`: `string`, `opts?`: { `smart_count?`: `number`  }) => `string`
 
 *Parameters*
 
@@ -30,7 +30,6 @@
 | :------ | :------ |
 | `label` | `string` |
 | `opts?` | `Object` |
-| `opts.country?` | `string` |
 | `opts.smart_count?` | `number` |
 
 *Returns*
@@ -39,7 +38,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/document/locales/index.js:34](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L34)
+[packages/cozy-client/src/models/document/locales/index.js:33](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L33)
 
 ***
 
@@ -61,4 +60,4 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/document/locales/index.js:58](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L58)
+[packages/cozy-client/src/models/document/locales/index.js:44](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L44)
