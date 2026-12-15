@@ -327,7 +327,7 @@ describe('Expiration', () => {
       expect(res).toEqual('metadataValue')
     })
 
-    it('should return nationality', () => {
+    it('should return the country name', () => {
       const res = paperModel.formatInformationMetadataValue('FR', {
         name: 'country',
         lang: 'en',
