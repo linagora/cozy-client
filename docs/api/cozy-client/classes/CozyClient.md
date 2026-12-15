@@ -83,7 +83,7 @@ Cozy-Client will automatically call `this.login()` if provided with a token and 
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1964](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1964)
+[packages/cozy-client/src/CozyClient.js:1965](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1965)
 
 ***
 
@@ -93,7 +93,7 @@ Cozy-Client will automatically call `this.login()` if provided with a token and 
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1824](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1824)
+[packages/cozy-client/src/CozyClient.js:1825](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1825)
 
 ***
 
@@ -143,7 +143,7 @@ Cozy-Client will automatically call `this.login()` if provided with a token and 
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1960](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1960)
+[packages/cozy-client/src/CozyClient.js:1961](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1961)
 
 ***
 
@@ -230,7 +230,7 @@ Cozy-Client will automatically call `this.login()` if provided with a token and 
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1799](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1799)
+[packages/cozy-client/src/CozyClient.js:1800](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1800)
 
 ***
 
@@ -240,7 +240,7 @@ Cozy-Client will automatically call `this.login()` if provided with a token and 
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1729](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1729)
+[packages/cozy-client/src/CozyClient.js:1730](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1730)
 
 ***
 
@@ -270,7 +270,7 @@ Cozy-Client will automatically call `this.login()` if provided with a token and 
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1462](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1462)
+[packages/cozy-client/src/CozyClient.js:1463](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1463)
 
 ***
 
@@ -394,7 +394,7 @@ Contains the fetched token and the client information. These should be stored an
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1644](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1644)
+[packages/cozy-client/src/CozyClient.js:1645](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1645)
 
 ***
 
@@ -412,7 +412,7 @@ This mechanism is described in https://github.com/cozy/cozy-client/blob/master/p
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1625](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1625)
+[packages/cozy-client/src/CozyClient.js:1626](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1626)
 
 ***
 
@@ -428,7 +428,7 @@ Returns whether the client has been revoked on the server
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1741](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1741)
+[packages/cozy-client/src/CozyClient.js:1742](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1742)
 
 ***
 
@@ -538,7 +538,7 @@ If `oauth` options are passed, stackClient is an OAuthStackClient.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1779](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1779)
+[packages/cozy-client/src/CozyClient.js:1780](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1780)
 
 ***
 
@@ -608,7 +608,7 @@ The deleted documents
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1850](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1850)
+[packages/cozy-client/src/CozyClient.js:1851](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1851)
 
 ***
 
@@ -694,7 +694,7 @@ Makes sure that the query exists in the store
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1732](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1732)
+[packages/cozy-client/src/CozyClient.js:1733](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1733)
 
 ***
 
@@ -746,7 +746,7 @@ Query state
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1579](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1579)
+[packages/cozy-client/src/CozyClient.js:1580](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1580)
 
 ***
 
@@ -781,7 +781,7 @@ Query state
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1437](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1437)
+[packages/cozy-client/src/CozyClient.js:1438](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1438)
 
 ***
 
@@ -825,7 +825,7 @@ Creates an association that is linked to the store.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1444](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1444)
+[packages/cozy-client/src/CozyClient.js:1445](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1445)
 
 ***
 
@@ -839,7 +839,7 @@ Creates an association that is linked to the store.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1832](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1832)
+[packages/cozy-client/src/CozyClient.js:1833](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1833)
 
 ***
 
@@ -863,7 +863,7 @@ Array of documents or null if the collection does not exist.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1480](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1480)
+[packages/cozy-client/src/CozyClient.js:1481](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1481)
 
 ***
 
@@ -888,7 +888,7 @@ Document or null if the object does not exist.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1497](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1497)
+[packages/cozy-client/src/CozyClient.js:1498](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1498)
 
 ***
 
@@ -943,7 +943,7 @@ One or more mutation to execute
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1361](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1361)
+[packages/cozy-client/src/CozyClient.js:1362](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1362)
 
 ***
 
@@ -959,7 +959,7 @@ getInstanceOptions - Returns current instance options, such as domain or app slu
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1859](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1859)
+[packages/cozy-client/src/CozyClient.js:1860](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1860)
 
 ***
 
@@ -986,7 +986,7 @@ Get a query from the internal store.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1518](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1518)
+[packages/cozy-client/src/CozyClient.js:1519](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1519)
 
 ***
 
@@ -1015,7 +1015,7 @@ the store up, which in turn will update the `<Query>`s and re-render the data.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1460](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1460)
+[packages/cozy-client/src/CozyClient.js:1461](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1461)
 
 ***
 
@@ -1047,7 +1047,7 @@ extract the value corresponding to the given `key`
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1988](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1988)
+[packages/cozy-client/src/CozyClient.js:1989](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1989)
 
 ***
 
@@ -1061,7 +1061,7 @@ extract the value corresponding to the given `key`
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1839](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1839)
+[packages/cozy-client/src/CozyClient.js:1840](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1840)
 
 ***
 
@@ -1083,7 +1083,7 @@ Sets public attribute and emits event related to revocation
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1750](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1750)
+[packages/cozy-client/src/CozyClient.js:1751](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1751)
 
 ***
 
@@ -1105,7 +1105,7 @@ Emits event when token is refreshed
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1761](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1761)
+[packages/cozy-client/src/CozyClient.js:1762](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1762)
 
 ***
 
@@ -1133,7 +1133,7 @@ the relationship.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1407](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1407)
+[packages/cozy-client/src/CozyClient.js:1408](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1408)
 
 ***
 
@@ -1160,7 +1160,7 @@ Instead, the relationships will have null documents.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1383](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1383)
+[packages/cozy-client/src/CozyClient.js:1384](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1384)
 
 ***
 
@@ -1183,7 +1183,7 @@ Instead, the relationships will have null documents.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1424](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1424)
+[packages/cozy-client/src/CozyClient.js:1425](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1425)
 
 ***
 
@@ -1197,7 +1197,7 @@ Instead, the relationships will have null documents.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1601](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1601)
+[packages/cozy-client/src/CozyClient.js:1602](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1602)
 
 ***
 
@@ -1219,7 +1219,7 @@ loadInstanceOptionsFromDOM - Loads the dataset injected by the Stack in web page
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1870](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1870)
+[packages/cozy-client/src/CozyClient.js:1871](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1871)
 
 ***
 
@@ -1237,7 +1237,7 @@ This method is not iso with loadInstanceOptionsFromDOM for now.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1891](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1891)
+[packages/cozy-client/src/CozyClient.js:1892](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1892)
 
 ***
 
@@ -1315,7 +1315,7 @@ Emits
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1190](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1190)
+[packages/cozy-client/src/CozyClient.js:1191](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1191)
 
 ***
 
@@ -1338,7 +1338,7 @@ Mutate a document
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1208](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1208)
+[packages/cozy-client/src/CozyClient.js:1209](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1209)
 
 ***
 
@@ -1438,7 +1438,7 @@ All documents matching the query
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1153](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1153)
+[packages/cozy-client/src/CozyClient.js:1154](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1154)
 
 ***
 
@@ -1472,7 +1472,7 @@ All documents matching the query
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1846](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1846)
+[packages/cozy-client/src/CozyClient.js:1847](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1847)
 
 ***
 
@@ -1497,7 +1497,7 @@ Contains the fetched token and the client information.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1595](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1595)
+[packages/cozy-client/src/CozyClient.js:1596](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1596)
 
 ***
 
@@ -1618,7 +1618,7 @@ Contains the fetched token and the client information.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1690](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1690)
+[packages/cozy-client/src/CozyClient.js:1691](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1691)
 
 ***
 
@@ -1639,7 +1639,7 @@ Contains the fetched token and the client information.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1345](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1345)
+[packages/cozy-client/src/CozyClient.js:1346](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1346)
 
 ***
 
@@ -1665,7 +1665,7 @@ This method will reset the query state to its initial state and refetch it.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:2017](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L2017)
+[packages/cozy-client/src/CozyClient.js:2018](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L2018)
 
 ***
 
@@ -1723,7 +1723,7 @@ save the new resulting settings into database
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:2005](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L2005)
+[packages/cozy-client/src/CozyClient.js:2006](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L2006)
 
 ***
 
@@ -1773,7 +1773,7 @@ works with PouchDB
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1945](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1945)
+[packages/cozy-client/src/CozyClient.js:1946](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1946)
 
 ***
 
@@ -1797,7 +1797,7 @@ set some data in the store.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1918](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1918)
+[packages/cozy-client/src/CozyClient.js:1919](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1919)
 
 ***
 
@@ -1821,7 +1821,7 @@ we manually call the links onLogin methods
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1959](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1959)
+[packages/cozy-client/src/CozyClient.js:1960](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1960)
 
 ***
 
@@ -1845,7 +1845,7 @@ At any time put an error function
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1931](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1931)
+[packages/cozy-client/src/CozyClient.js:1932](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1932)
 
 ***
 
@@ -1883,7 +1883,7 @@ use options.force = true.
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1716](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1716)
+[packages/cozy-client/src/CozyClient.js:1717](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1717)
 
 ***
 
@@ -1907,7 +1907,7 @@ Contains the fetched token and the client information. These should be stored an
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1611](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1611)
+[packages/cozy-client/src/CozyClient.js:1612](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1612)
 
 ***
 
@@ -1921,7 +1921,7 @@ Contains the fetched token and the client information. These should be stored an
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1938](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1938)
+[packages/cozy-client/src/CozyClient.js:1939](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1939)
 
 ***
 
@@ -2031,7 +2031,7 @@ Created io.cozy.files
 
 *Defined in*
 
-[packages/cozy-client/src/CozyClient.js:1183](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1183)
+[packages/cozy-client/src/CozyClient.js:1184](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1184)
 
 ***
 

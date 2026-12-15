@@ -173,22 +173,42 @@ describe('query pagination during a refresh', () => {
     )
   })
 
-  it('returns every document from queryAll when a refresh overlaps it', async () => {
-    const { client, query, documents, requests } = setup()
-    const flush = () => new Promise(resolve => setTimeout(resolve, 0))
-    const all = client.queryAll(query, { as: 'todos' })
-    requests[0].resolve({ data: [documents[0]], next: true, bookmark: 'page2' })
-    await flush()
-    const refresh = client.query(query, { as: 'todos' })
-    requests[1].resolve({ data: [documents[1]], next: true, bookmark: 'page3' })
-    await flush()
-    requests[3].resolve({ data: [documents[2]], next: false })
+  it.each([true, false])(
+    'returns every document from queryAll when a refresh overlaps it with client backgroundFetching=%s',
+    async clientBackgroundFetching => {
+      const { client, query, documents, requests } = setup(
+        clientBackgroundFetching
+      )
+      const flush = () => new Promise(resolve => setTimeout(resolve, 0))
+      const all = client.queryAll(query, { as: 'todos' })
+      requests[0].resolve({
+        data: [documents[0]],
+        next: true,
+        bookmark: 'page2'
+      })
+      await flush()
+      const refresh = client.query(query, {
+        as: 'todos',
+        backgroundFetching: true
+      })
+      requests[1].resolve({
+        data: [documents[1]],
+        next: true,
+        bookmark: 'page3'
+      })
+      await flush()
+      requests[3].resolve({ data: [documents[2]], next: false })
 
-    expect(await all).toEqual(documents)
-    requests[2].resolve({ data: [documents[0]], next: true, bookmark: 'page2' })
-    await refresh
-    expect(client.getQueryFromState('todos').data).toEqual([documents[0]])
-  })
+      expect(await all).toEqual(documents)
+      requests[2].resolve({
+        data: [documents[0]],
+        next: true,
+        bookmark: 'page2'
+      })
+      await refresh
+      expect(client.getQueryFromState('todos').data).toEqual([documents[0]])
+    }
+  )
 
   it('follows its own offset in queryAll when a refresh overlaps it', async () => {
     const { client, query, documents, requests } = setup()
@@ -205,5 +225,19 @@ describe('query pagination during a refresh', () => {
     expect(await all).toEqual(documents)
     requests[2].resolve({ data: [documents[0]], next: true })
     await refresh
+  })
+
+  it('shares an identical page request while the query loads', async () => {
+    const { client, query, documents, requests } = setup(false)
+    const pageQuery = query.offsetBookmark('page2')
+    const first = client.query(pageQuery, { as: 'todos' })
+    const second = client.query(pageQuery, { as: 'todos' })
+    expect(requests).toHaveLength(1)
+    requests[0].resolve({ data: [documents[1]], next: false })
+
+    expect(await second).toBe(await first)
+    expect(client.getQueryFromState('todos').data).toEqual(
+      documents.slice(0, 2)
+    )
   })
 })
