@@ -435,7 +435,7 @@ export const formatOtherMetadataValue = (value, { lang, name }) => {
   const t = localizerDocument(lang)
 
   if (name === 'qualification') {
-    return t(`Scan.items.${value}`, { smart_count: 1 })
+    return t(`Scan.items.${value}`)
   } else {
     return t(`Scan.qualification.${value}`)
   }
