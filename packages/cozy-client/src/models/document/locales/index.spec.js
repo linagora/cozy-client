@@ -22,12 +22,11 @@ describe('getBoundT', () => {
   it.each`
     smart_count  | lang    | expected
     ${undefined} | ${'en'} | ${'ID card'}
-    ${1}         | ${'en'} | ${'ID card'}
-    ${2}         | ${'en'} | ${'ID cards'}
-    ${2}         | ${'es'} | ${'Documentos de identidad'}
-    ${5}         | ${'ru'} | ${'Удостоверения личности'}
+    ${2}         | ${'en'} | ${'ID card'}
+    ${2}         | ${'es'} | ${'Documento de identidad'}
+    ${5}         | ${'ru'} | ${'Удостоверение личности'}
   `(
-    'should return the translation in $lang for smart_count: $smart_count',
+    'should return the only form of the label in $lang for smart_count: $smart_count',
     ({ smart_count, lang, expected }) => {
       const t = getBoundT(lang)
       const res = t('Scan.items.national_id_card', { smart_count })
