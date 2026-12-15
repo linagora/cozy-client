@@ -3,21 +3,6 @@
     "foreign": "Estero"
   },
   "Scan": {
-    "scan_a_doc": "Scansiona un documento",
-    "save_doc": "Salva il documento",
-    "filename": "Nome del file",
-    "save": "Salva",
-    "cancel": "Annulla",
-    "qualify": "Descrivi",
-    "apply": "Applica",
-    "error": {
-      "offline": "Al momento sei offline e non puoi usare questa funzione. Riprova più tardi.",
-      "uploading": "Stai già caricando un file. Attendi la fine del caricamento e riprova.",
-      "generic": "Si è verificato un errore. Riprova."
-    },
-    "successful": {
-      "qualified_ok": "Hai descritto il tuo file correttamente!"
-    },
     "items": {
       "accommodation_proof": "Attestazione di alloggio |||| Attestazioni di alloggio",
       "appliance_invoice": "Fattura di elettrodomestico |||| Fatture di elettrodomestici",
@@ -95,7 +80,7 @@
       "phone_invoice": "Bolletta telefonica |||| Bollette telefoniche",
       "pregnancy_medical_certificate": "Certificato di gravidanza |||| Certificati di gravidanza",
       "prescription": "Ricetta medica |||| Ricette mediche",
-      "real_estate_insurance" : "Certificato di assicurazione immobiliare |||| Certificati di assicurazione immobiliare",
+      "real_estate_insurance": "Certificato di assicurazione immobiliare |||| Certificati di assicurazione immobiliare",
       "real_estate_tax": "Imposta sugli immobili |||| Imposte sugli immobili",
       "receipt": "Ricevuta |||| Ricevute",
       "rent_receipt": "Ricevuta d'affitto |||| Ricevute d'affitto",
@@ -127,21 +112,13 @@
       "work_quote": "Preventivo di lavori |||| Preventivi di lavori",
       "work_study": "Lavoro e studio"
     },
-    "attributes":{
+    "attributes": {
       "contractType": {
         "cdi": "Tempo indeterminato",
         "cdd": "Tempo determinato",
         "alternate": "Apprendistato",
         "internship": "Tirocinio",
         "other": "Altro"
-      },
-      "noticePeriod": {
-        "oneWeek": "1 settimana prima",
-        "oneMonth": "1 mese prima",
-        "threeMonth": "3 mesi prima",
-        "oneYear": "1 anno prima",
-        "custom": "Personalizzato",
-        "noAlert": "Non ricevere avvisi"
       }
     },
     "themes": {
@@ -191,7 +168,7 @@
             "number": "Numero di pratica CAF"
           },
           "payment_proof_family_allowance": {
-            "number":"Numero di pratica CAF"
+            "number": "Numero di pratica CAF"
           },
           "vehicle": {
             "licenseNumber": "Targa del veicolo",

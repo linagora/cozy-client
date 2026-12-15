@@ -3,21 +3,6 @@
     "foreign": "Étranger"
   },
   "Scan": {
-    "scan_a_doc": "Numériser un doc",
-    "save_doc": "Enregistrer le document",
-    "filename": "Nom du fichier",
-    "save": "Sauvegarder",
-    "cancel": "Annuler",
-    "qualify": "Qualifier",
-    "apply": "Appliquer",
-    "error": {
-      "offline": "Vous êtes actuellement déconnecté, vous ne pouvez donc pas utiliser cette fonctionnalité. Connectez-vous à internet et recommencez. ",
-      "uploading": "Vous avez déjà un fichier en cours de téléchargement. Attendez la fin et recommencez.",
-      "generic": "Un problème est survenu. Veuillez réessayer. "
-    },
-    "successful": {
-      "qualified_ok": "Vous venez de qualifier votre fichier avec succès !"
-    },
     "items": {
       "accommodation_proof": "Attestation d'hébergement |||| Attestations d'hébergement",
       "appliance_invoice": "Facture d'électroménager |||| Factures d'électroménager",
@@ -95,7 +80,7 @@
       "phone_invoice": "Facture de téléphone |||| Factures de téléphone",
       "pregnancy_medical_certificate": "Certificat de grossesse |||| Certificats de grossesse",
       "prescription": "Ordonnance |||| Ordonnances",
-      "real_estate_insurance" : "Attestation d'assurance immobilière |||| Attestations d'assurance immobilière",
+      "real_estate_insurance": "Attestation d'assurance immobilière |||| Attestations d'assurance immobilière",
       "real_estate_tax": "Impôts - Taxe foncière |||| Impôts - Taxes foncières",
       "receipt": "Accusé de réception |||| Accusés de réception",
       "rent_receipt": "Quittance de loyer |||| Quittances de loyer",
@@ -134,14 +119,6 @@
         "alternate": "Alternance",
         "internship": "Stage",
         "other": "Autre"
-      },
-      "noticePeriod": {
-        "oneWeek": "1 semaine avant",
-        "oneMonth": "1 mois avant",
-        "threeMonth": "3 mois avant",
-        "oneYear": "1 an avant",
-        "custom": "Personnalisé",
-        "noAlert": "Ne pas être alerté"
       }
     },
     "themes": {
@@ -191,7 +168,7 @@
             "number": "Numéro de dossier CAF"
           },
           "payment_proof_family_allowance": {
-            "number":"Numéro de dossier CAF"
+            "number": "Numéro de dossier CAF"
           },
           "vehicle": {
             "licenseNumber": "Numéro d'immatriculation",
