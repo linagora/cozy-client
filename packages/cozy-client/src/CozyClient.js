@@ -142,9 +142,6 @@ const DOC_UPDATE = 'update'
  * - Associations
  */
 class CozyClient {
-  #queryGenerations = new Map()
-  #nextQueryGeneration = 0
-
   /**
    * @param  {ClientOptions} rawOptions - Options
    *
@@ -232,6 +229,20 @@ class CozyClient {
      * @type {PromiseCache}
      */
     this._promiseCache = new PromiseCache()
+
+    /**
+     * Generation of the last full load of each query: a page requested for an
+     * older generation is ignored
+     *
+     * @private
+     * @type {Map<string, number>}
+     */
+    this._queryGenerations = new Map()
+    /**
+     * @private
+     * @type {number}
+     */
+    this._nextQueryGeneration = 0
 
     if (options.uri && options.token) {
       this.login()
@@ -569,7 +580,7 @@ class CozyClient {
     }
 
     if (this.store) {
-      this.#queryGenerations.clear()
+      this._queryGenerations.clear()
       this.dispatch(resetState())
     }
     this.emit('logout')
@@ -1038,40 +1049,44 @@ client.query(Q('io.cozy.bills'))`)
         (definition.skip !== existingQuery.definition.skip ||
           definition.bookmark !== existingQuery.definition.bookmark)
     )
-    let generation = this.#queryGenerations.get(queryId)
+    let generation = this._queryGenerations.get(queryId)
     if (isPagination && generation === undefined) {
-      generation = ++this.#nextQueryGeneration
-      this.#queryGenerations.set(queryId, generation)
+      generation = ++this._nextQueryGeneration
+      this._queryGenerations.set(queryId, generation)
     }
     const requestKey = isPagination
       ? stringify({ definition, queryId, generation })
       : stringify(definition)
+    const backgroundFetching =
+      options.backgroundFetching !== undefined
+        ? options.backgroundFetching
+        : this.options.backgroundFetching
     // If we already have the same query in loading state, no
     // need to refetch it. We return the promise we already
     // have in the promiseCache
     if (existingQuery && Object.keys(existingQuery).length > 0) {
       if (existingQuery.fetchStatus === 'loading') {
         const pendingRequest = this._promiseCache.get(() => requestKey)
-        if (pendingRequest || !options.backgroundFetching) {
+        if (pendingRequest || !backgroundFetching) {
           return pendingRequest
         }
+      }
+      // The cursor of a page requested during a refresh is already obsolete.
+      if (isPagination && existingQuery.isFetching) {
+        return this._promiseCache.get(() => requestKey)
       }
     }
     if (!this.disableStoreForQueries) {
       this.ensureQueryExists(queryId, definition, options)
       if (!isPagination) {
-        generation = ++this.#nextQueryGeneration
-        this.#queryGenerations.set(queryId, generation)
+        generation = ++this._nextQueryGeneration
+        this._queryGenerations.set(queryId, generation)
       }
     }
     const isStalePage = () =>
-      isPagination && generation !== this.#queryGenerations.get(queryId)
+      isPagination && generation !== this._queryGenerations.get(queryId)
 
     try {
-      const backgroundFetching =
-        options.backgroundFetching !== undefined
-          ? options.backgroundFetching
-          : this.options.backgroundFetching
       if (!this.disableStoreForQueries) {
         this.dispatch(loadQuery(queryId, { backgroundFetching }))
       }
@@ -1712,7 +1727,7 @@ instantiation of the client.`
       )
     }
 
-    this.#queryGenerations.clear()
+    this._queryGenerations.clear()
     this.store = store
   }
 

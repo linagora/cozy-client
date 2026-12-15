@@ -260,6 +260,19 @@ declare class CozyClient {
      */
     private _promiseCache;
     /**
+     * Generation of the last full load of each query: a page requested for an
+     * older generation is ignored
+     *
+     * @private
+     * @type {Map<string, number>}
+     */
+    private _queryGenerations;
+    /**
+     * @private
+     * @type {number}
+     */
+    private _nextQueryGeneration;
+    /**
      * @type {object}
      */
     storeAccesors: object;
@@ -863,7 +876,6 @@ declare class CozyClient {
      * @returns {Promise<import("./types").QueryState|null>} - Query state or null if the query does not exist
      */
     resetQuery(queryId: string): Promise<import("./types").QueryState | null>;
-    #private;
 }
 declare namespace CozyClient {
     export const hooks: {};

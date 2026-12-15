@@ -144,4 +144,27 @@ describe('query pagination during a refresh', () => {
     expect(state.hasMore).toBe(false)
   })
 
+  it('does not request a page while a background refresh is running', async () => {
+    const { client, query, documents, requests } = setup()
+    const refresh = client.query(query, { as: 'todos' })
+    expect(client.getQueryFromState('todos').isFetching).toBe(true)
+
+    const pageDuringRefresh = client.query(query.offsetBookmark('page2'), {
+      as: 'todos'
+    })
+    expect(requests).toHaveLength(1)
+    await pageDuringRefresh
+
+    requests[0].resolve({ data: [documents[0]], next: true, bookmark: 'page2' })
+    await refresh
+    const nextPage = client.query(query.offsetBookmark('page2'), {
+      as: 'todos'
+    })
+    requests[1].resolve({ data: [documents[1]], next: false })
+    await nextPage
+
+    expect(client.getQueryFromState('todos').data).toEqual(
+      documents.slice(0, 2)
+    )
+  })
 })
