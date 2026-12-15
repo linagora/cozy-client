@@ -121,4 +121,27 @@ describe('query pagination during a refresh', () => {
     expect(client.getQueryFromState('todos').lastError).toBe(null)
     expect(onError).not.toHaveBeenCalled()
   })
+
+  it('appends pages after a first background load on an empty store', async () => {
+    const client = new CozyClient({ backgroundFetching: true })
+    const query = Q('io.cozy.todos').limitBy(1)
+    const pages = { page1: 'page2', page2: 'page3', page3: undefined }
+    client.requestQuery = jest.fn(async definition => {
+      const page = definition.bookmark || 'page1'
+      return {
+        data: [{ _id: page, _rev: '1-a', _type: 'io.cozy.todos' }],
+        next: Boolean(pages[page]),
+        bookmark: pages[page]
+      }
+    })
+
+    await client.query(query, { as: 'todos' })
+    await client.query(query.offsetBookmark('page2'), { as: 'todos' })
+    await client.query(query.offsetBookmark('page3'), { as: 'todos' })
+
+    const state = client.getQueryFromState('todos')
+    expect(state.data.map(doc => doc._id)).toEqual(['page1', 'page2', 'page3'])
+    expect(state.hasMore).toBe(false)
+  })
+
 })
