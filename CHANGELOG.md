@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [63.0.0](https://github.com/linagora/cozy-client/compare/v62.5.0...v63.0.0) (2026-12-15)
+
+
+### Features
+
+* **models:** Remove nationalities ([2d50b59](https://github.com/linagora/cozy-client/commit/2d50b593c0b690c73cefacd93f3774deea111860))
+* **models:** Remove the country option of getBoundT ([6a4f29b](https://github.com/linagora/cozy-client/commit/6a4f29b7889ecd7c63b9d8893a358a111f9dcc8a))
+* **models:** Remove the plural forms of document labels ([b695526](https://github.com/linagora/cozy-client/commit/b695526ff75c34b8a7ed548338868e63ccac0699))
+
+
+### BREAKING CHANGES
+
+* **models:** `getAllNationalities` and `getNationalityByCodeISO`
+are removed from `models/country/countries`, and the countries returned
+by `getAllCountries` no longer have a `nationality`.
+
+Assisted-by: LLM
+* **models:** the `Scan.items.*` labels keep their singular form
+only, so `getBoundT(lang)(label, { smart_count })` returns the singular
+whatever the count.
+
+Assisted-by: LLM
+* **models:** `getBoundT(lang)(label, { country })` no longer
+appends a flag or "Foreign" to the label. Call `getEmojiByCountry`
+from `models/country/countries` to get the flag.
+
+Assisted-by: LLM
+
+
+
+
+
 # [62.5.0](https://github.com/linagora/cozy-client/compare/v62.4.0...v62.5.0) (2026-12-02)
 
 
