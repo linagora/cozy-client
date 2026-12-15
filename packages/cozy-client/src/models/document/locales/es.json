@@ -3,21 +3,6 @@
     "foreign": "Extranjero"
   },
   "Scan": {
-    "scan_a_doc": "Escanear un documento",
-    "save_doc": "Guardar el documento",
-    "filename": "Nombre del archivo",
-    "save": "Guardar",
-    "cancel": "Cancelar",
-    "qualify": "Describir",
-    "apply": "Aplicar",
-    "error": {
-      "offline": "Actualmente no tiene conexión y no puede usar esta función. Vuelva a intentarlo más tarde.",
-      "uploading": "Ya está subiendo un archivo. Espere a que termine la subida y vuelva a intentarlo.",
-      "generic": "Se ha producido un error. Vuelva a intentarlo."
-    },
-    "successful": {
-      "qualified_ok": "¡Ha descrito su archivo correctamente!"
-    },
     "items": {
       "accommodation_proof": "Certificado de alojamiento |||| Certificados de alojamiento",
       "appliance_invoice": "Factura de electrodoméstico |||| Facturas de electrodomésticos",
@@ -95,7 +80,7 @@
       "phone_invoice": "Factura de teléfono |||| Facturas de teléfono",
       "pregnancy_medical_certificate": "Certificado de embarazo |||| Certificados de embarazo",
       "prescription": "Receta médica |||| Recetas médicas",
-      "real_estate_insurance" : "Certificado de seguro inmobiliario |||| Certificados de seguro inmobiliario",
+      "real_estate_insurance": "Certificado de seguro inmobiliario |||| Certificados de seguro inmobiliario",
       "real_estate_tax": "Impuesto sobre bienes inmuebles |||| Impuestos sobre bienes inmuebles",
       "receipt": "Recibo |||| Recibos",
       "rent_receipt": "Recibo de alquiler |||| Recibos de alquiler",
@@ -127,21 +112,13 @@
       "work_quote": "Presupuesto de obras |||| Presupuestos de obras",
       "work_study": "Trabajo y estudios"
     },
-    "attributes":{
+    "attributes": {
       "contractType": {
         "cdi": "Indefinido",
         "cdd": "Temporal",
         "alternate": "Formación en alternancia",
         "internship": "Prácticas",
         "other": "Otro"
-      },
-      "noticePeriod": {
-        "oneWeek": "1 semana antes",
-        "oneMonth": "1 mes antes",
-        "threeMonth": "3 meses antes",
-        "oneYear": "1 año antes",
-        "custom": "Personalizado",
-        "noAlert": "No recibir alertas"
       }
     },
     "themes": {
@@ -191,7 +168,7 @@
             "number": "Número de expediente CAF"
           },
           "payment_proof_family_allowance": {
-            "number":"Número de expediente CAF"
+            "number": "Número de expediente CAF"
           },
           "vehicle": {
             "licenseNumber": "Matrícula del vehículo",

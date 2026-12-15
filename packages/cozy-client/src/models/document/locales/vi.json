@@ -3,21 +3,6 @@
     "foreign": "Nước ngoài"
   },
   "Scan": {
-    "scan_a_doc": "Quét tài liệu",
-    "save_doc": "Lưu tài liệu",
-    "filename": "Tên tệp",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "qualify": "Mô tả",
-    "apply": "Áp dụng",
-    "error": {
-      "offline": "Hiện bạn đang ngoại tuyến nên không thể dùng chức năng này. Vui lòng thử lại sau.",
-      "uploading": "Đang có một tệp được tải lên. Vui lòng chờ tải lên xong rồi thử lại.",
-      "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
-    },
-    "successful": {
-      "qualified_ok": "Đã mô tả tệp thành công!"
-    },
     "items": {
       "accommodation_proof": "Giấy xác nhận chỗ ở",
       "appliance_invoice": "Hóa đơn đồ gia dụng",
@@ -95,7 +80,7 @@
       "phone_invoice": "Hóa đơn điện thoại",
       "pregnancy_medical_certificate": "Giấy xác nhận mang thai",
       "prescription": "Đơn thuốc",
-      "real_estate_insurance" : "Giấy chứng nhận bảo hiểm bất động sản",
+      "real_estate_insurance": "Giấy chứng nhận bảo hiểm bất động sản",
       "real_estate_tax": "Thuế bất động sản",
       "receipt": "Biên nhận",
       "rent_receipt": "Biên nhận tiền thuê nhà",
@@ -127,21 +112,13 @@
       "work_quote": "Báo giá thi công",
       "work_study": "Công việc & Học tập"
     },
-    "attributes":{
+    "attributes": {
       "contractType": {
         "cdi": "Không xác định thời hạn",
         "cdd": "Xác định thời hạn",
         "alternate": "Vừa học vừa làm",
         "internship": "Thực tập",
         "other": "Khác"
-      },
-      "noticePeriod": {
-        "oneWeek": "Trước 1 tuần",
-        "oneMonth": "Trước 1 tháng",
-        "threeMonth": "Trước 3 tháng",
-        "oneYear": "Trước 1 năm",
-        "custom": "Tùy chỉnh",
-        "noAlert": "Không nhận cảnh báo"
       }
     },
     "themes": {
@@ -191,7 +168,7 @@
             "number": "Số hồ sơ CAF"
           },
           "payment_proof_family_allowance": {
-            "number":"Số hồ sơ CAF"
+            "number": "Số hồ sơ CAF"
           },
           "vehicle": {
             "licenseNumber": "Biển số xe",
