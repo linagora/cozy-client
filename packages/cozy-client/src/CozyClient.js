@@ -1054,8 +1054,13 @@ client.query(Q('io.cozy.bills'))`)
       generation = ++this._nextQueryGeneration
       this._queryGenerations.set(queryId, generation)
     }
+    // The cursor of a page requested during a refresh is already obsolete:
+    // the caller still gets the page, the store ignores it.
+    const isPageDuringRefresh = Boolean(
+      isPagination && existingQuery?.isFetching
+    )
     const requestKey = isPagination
-      ? stringify({ definition, queryId, generation })
+      ? stringify({ definition, queryId, generation, isPageDuringRefresh })
       : stringify(definition)
     const backgroundFetching =
       options.backgroundFetching !== undefined
@@ -1071,10 +1076,6 @@ client.query(Q('io.cozy.bills'))`)
           return pendingRequest
         }
       }
-      // The cursor of a page requested during a refresh is already obsolete.
-      if (isPagination && existingQuery.isFetching) {
-        return this._promiseCache.get(() => requestKey)
-      }
     }
     if (!this.disableStoreForQueries) {
       this.ensureQueryExists(queryId, definition, options)
@@ -1084,10 +1085,11 @@ client.query(Q('io.cozy.bills'))`)
       }
     }
     const isStalePage = () =>
-      isPagination && generation !== this._queryGenerations.get(queryId)
+      isPageDuringRefresh ||
+      (isPagination && generation !== this._queryGenerations.get(queryId))
 
     try {
-      if (!this.disableStoreForQueries) {
+      if (!this.disableStoreForQueries && !isPageDuringRefresh) {
         this.dispatch(loadQuery(queryId, { backgroundFetching }))
       }
 

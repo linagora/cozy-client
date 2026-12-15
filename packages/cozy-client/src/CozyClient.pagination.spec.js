@@ -144,7 +144,7 @@ describe('query pagination during a refresh', () => {
     expect(state.hasMore).toBe(false)
   })
 
-  it('does not request a page while a background refresh is running', async () => {
+  it('keeps a page requested during a background refresh out of the store', async () => {
     const { client, query, documents, requests } = setup()
     const refresh = client.query(query, { as: 'todos' })
     expect(client.getQueryFromState('todos').isFetching).toBe(true)
@@ -152,19 +152,41 @@ describe('query pagination during a refresh', () => {
     const pageDuringRefresh = client.query(query.offsetBookmark('page2'), {
       as: 'todos'
     })
-    expect(requests).toHaveLength(1)
-    await pageDuringRefresh
-
     requests[0].resolve({ data: [documents[0]], next: true, bookmark: 'page2' })
     await refresh
+    requests[1].resolve({ data: [documents[2]], next: false })
+    expect(await pageDuringRefresh).toEqual({
+      data: [documents[2]],
+      next: false
+    })
+    expect(client.getQueryFromState('todos').data).toEqual([documents[0]])
+
     const nextPage = client.query(query.offsetBookmark('page2'), {
       as: 'todos'
     })
-    requests[1].resolve({ data: [documents[1]], next: false })
+    expect(requests).toHaveLength(3)
+    requests[2].resolve({ data: [documents[1]], next: false })
     await nextPage
 
     expect(client.getQueryFromState('todos').data).toEqual(
       documents.slice(0, 2)
     )
+  })
+
+  it('returns every document from queryAll when a refresh overlaps it', async () => {
+    const { client, query, documents, requests } = setup()
+    const flush = () => new Promise(resolve => setTimeout(resolve, 0))
+    const all = client.queryAll(query, { as: 'todos' })
+    requests[0].resolve({ data: [documents[0]], next: true, bookmark: 'page2' })
+    await flush()
+    const refresh = client.query(query, { as: 'todos' })
+    requests[1].resolve({ data: [documents[1]], next: true, bookmark: 'page3' })
+    await flush()
+    requests[3].resolve({ data: [documents[2]], next: false })
+
+    expect(await all).toEqual(documents)
+    requests[2].resolve({ data: [documents[0]], next: true, bookmark: 'page2' })
+    await refresh
+    expect(client.getQueryFromState('todos').data).toEqual([documents[0]])
   })
 })
