@@ -262,17 +262,13 @@ export const COUNTRIES_ISO = [
 /**
  * Check if a country code translation is valid
  *
- * @param {string} lang - Language of country names and nationalities
+ * @param {string} lang - Language of country names
  * @param {string} val - Country code
  * @returns {boolean} - True if the translation is valid, false otherwise
  */
 export const isValidCountryCodeTranslation = (lang, val) => {
   const { polyglot } = getLocalizer(lang)
-  return (
-    isCountryCodeAlpha2(val) &&
-    polyglot.has(`nationalities.${val}`) &&
-    polyglot.has(`countries.${val}`)
-  )
+  return isCountryCodeAlpha2(val) && polyglot.has(`countries.${val}`)
 }
 
 /**
@@ -312,9 +308,9 @@ export const checkCountryCode = code => {
 }
 
 /**
- * Get all countries with all their information (ISO codes, names, nationalities)
+ * Get all countries with all their information (ISO codes, names)
  *
- * @param {string} lang - Language of country names and nationalities
+ * @param {string} lang - Language of country names
  * @returns {import('../../types').Country[]} - List of countries
  */
 export const getAllCountries = lang => {
@@ -324,8 +320,7 @@ export const getAllCountries = lang => {
     code2: country.code2,
     code3: country.code3,
     number: country.number,
-    name: t(`countries.${country.code2}`),
-    nationality: t(`nationalities.${country.code2}`)
+    name: t(`countries.${country.code2}`)
   }))
 }
 
@@ -376,37 +371,6 @@ export const getAllCountryNames = lang => {
   const countries = getAllCountries(lang)
 
   return countries.map(country => country.name)
-}
-
-/**
- * Get country nationality by its ISO 3166-1 (alpha-2, alpha-3 or numeric code)
- *
- * @param {string|number} code - ISO 3166-1 alpha-2, alpha-3 or numeric code
- * @param {object} options - Options
- * @param {string} options.lang - Language of nationality
- * @returns {string|null} - Nationality or null if not found
- */
-export const getNationalityByCodeISO = (code, { lang } = { lang: 'en' }) => {
-  const country = getAllCountries(lang).find(findCountryByISOCode(code))
-
-  if (!country) {
-    logger.warn(`Nationality with code ${code} not found`)
-    return null
-  }
-
-  return country.nationality
-}
-
-/**
- * Get all nationalities
- *
- * @param {string} lang - Language of nationalities
- * @returns {string[]} - List of nationalities
- */
-export const getAllNationalities = lang => {
-  const countries = getAllCountries(lang)
-
-  return countries.map(country => country.nationality)
 }
 
 /**

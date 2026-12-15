@@ -2,7 +2,6 @@ import {
   checkCountryCode,
   getAllCountries,
   getAllCountryNames,
-  getAllNationalities,
   getCountryNameByCodeISO,
   getEmojiByCountry,
   isCountryCodeAlpha2,
@@ -57,15 +56,13 @@ describe('getAllCountries', () => {
           code2: 'FR',
           code3: 'FRA',
           number: '250',
-          name: 'France',
-          nationality: 'French'
+          name: 'France'
         },
         {
           code2: 'US',
           code3: 'USA',
           number: '840',
-          name: 'United States of America',
-          nationality: 'American'
+          name: 'United States of America'
         }
       ])
     )
@@ -79,15 +76,13 @@ describe('getAllCountries', () => {
           code2: 'FR',
           code3: 'FRA',
           number: '250',
-          name: 'France',
-          nationality: 'Français'
+          name: 'France'
         },
         {
           code2: 'US',
           code3: 'USA',
           number: '840',
-          name: "États-Unis d'Amérique",
-          nationality: 'Américain'
+          name: "États-Unis d'Amérique"
         }
       ])
     )
@@ -106,22 +101,6 @@ describe('getAllCountryNames', () => {
     const countryNames = getAllCountryNames('fr')
     expect(countryNames).toEqual(
       expect.arrayContaining(['Andorre', "États-Unis d'Amérique"])
-    )
-  })
-})
-
-describe('getAllNationalities', () => {
-  it('should return array of country names', () => {
-    const nationalities = getAllNationalities()
-    expect(nationalities).toEqual(
-      expect.arrayContaining(['French', 'American'])
-    )
-  })
-
-  it('should return array of country names in spécific lang', () => {
-    const nationalities = getAllNationalities('fr')
-    expect(nationalities).toEqual(
-      expect.arrayContaining(['Français', 'Américain'])
     )
   })
 })

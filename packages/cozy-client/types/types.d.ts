@@ -1918,9 +1918,5 @@ export type Country = {
      * - Country name
      */
     name: string;
-    /**
-     * - Nationality name
-     */
-    nationality: string;
 };
 import { QueryDefinition } from "./queries/dsl";
