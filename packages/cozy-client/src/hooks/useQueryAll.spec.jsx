@@ -157,7 +157,7 @@ describe('useQueryAll', () => {
   )
 
   it.each([[false, 'response'], [true, 'response'], [true, 'error']])(
-    'restarts pagination after a refresh overlaps page three with backgroundFetching=%s and an old %s',
+    'restarts pagination after a refresh overlaps page three with client backgroundFetching=%s and an old %s',
     async (backgroundFetching, outcome) => {
       const { documents, requests, Results, wrapper } = setupPagination({
         backgroundFetching

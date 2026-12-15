@@ -38,7 +38,7 @@ class PromiseCache {
       const response = await prom
       return response
     } finally {
-      this.pending[key] = null
+      delete this.pending[key]
     }
   }
   /**

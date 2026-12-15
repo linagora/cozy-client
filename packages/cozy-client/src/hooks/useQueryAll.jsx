@@ -31,7 +31,7 @@ const useQueryAll = (queryDefinition, options) => {
   useEffect(() => {
     const checkToFetchMore = async () => {
       // useQuery may have started a refresh since this render.
-      const queryState = client.getQueryFromState(as)
+      const queryState = client.getQueryFromState(as, { hydrated: false })
       if (
         enabled !== false &&
         queryState.fetchStatus === 'loaded' &&
