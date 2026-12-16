@@ -1,62 +1,58 @@
 [cozy-client](../README.md) / manifest
 
-# Namespace: manifest
+# manifest
 
 ## Variables
 
-### ROLE_IDENTIFIER
-
-• `Const` **ROLE_IDENTIFIER**: `"identifier"`
-
-*Defined in*
-
-[packages/cozy-client/src/models/manifest.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L6)
-
-***
-
 ### legacyLoginFields
 
-• `Const` **legacyLoginFields**: `string`\[]
+> `const` **legacyLoginFields**: `string`\[]
+
+Defined in: [models/manifest.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L11)
 
 Legacy login fields declared by some konnectors
 
-*Defined in*
+***
 
-[packages/cozy-client/src/models/manifest.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L11)
+### ROLE_IDENTIFIER
+
+> `const` **ROLE_IDENTIFIER**: `"identifier"` = `'identifier'`
+
+Defined in: [models/manifest.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L6)
 
 ## Functions
 
-### areTermsValid
+### areTermsValid()
 
-▸ **areTermsValid**(`terms`): `boolean`
+> **areTermsValid**(`terms`): `boolean`
+
+Defined in: [models/manifest.js:63](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L63)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `terms` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/manifest.js:63](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L63)
-
 ***
 
-### getIdentifier
+### getIdentifier()
 
-▸ **getIdentifier**(`fields?`): `string`
+> **getIdentifier**(`fields?`): `string`
+
+Defined in: [models/manifest.js:161](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L161)
 
 Returns the key for the field having the role=identifier attribute
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `fields` | `ManifestFields` | Konnector fields |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fields?` | `ManifestFields` | Konnector fields |
 
 *Returns*
 
@@ -64,64 +60,58 @@ Returns the key for the field having the role=identifier attribute
 
 The key for the identifier field, example 'login'
 
-*Defined in*
-
-[packages/cozy-client/src/models/manifest.js:161](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L161)
-
 ***
 
-### isPartnershipValid
+### isPartnershipValid()
 
-▸ **isPartnershipValid**(`partnership`): `boolean`
+> **isPartnershipValid**(`partnership`): `boolean`
+
+Defined in: [models/manifest.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L67)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `partnership` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/manifest.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L67)
-
 ***
 
-### sanitize
+### sanitize()
 
-▸ **sanitize**(`manifest`): `any`
+> **sanitize**(`manifest`): `SanitizedManifest`
+
+Defined in: [models/manifest.js:77](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L77)
 
 Normalize app manifest, retro-compatibility for old manifests
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `manifest` | `any` | app manifest to normalize |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `manifest` | `Manifest` | app manifest to normalize |
 
 *Returns*
 
-`any`
-
-*Defined in*
-
-[packages/cozy-client/src/models/manifest.js:77](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L77)
+`SanitizedManifest`
 
 ***
 
-### sanitizeCategories
+### sanitizeCategories()
 
-▸ **sanitizeCategories**(`categories`): `any`\[]
+> **sanitizeCategories**(`categories`): `any`\[]
+
+Defined in: [models/manifest.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L56)
 
 Filters unauthorized categories. Defaults to \['others'] if no suitable category.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `categories` | `any`\[] | Array of categories |
 
 *Returns*
@@ -130,22 +120,20 @@ Filters unauthorized categories. Defaults to \['others'] if no suitable category
 
 sanitized categories
 
-*Defined in*
-
-[packages/cozy-client/src/models/manifest.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L56)
-
 ***
 
-### sanitizeIdentifier
+### sanitizeIdentifier()
 
-▸ **sanitizeIdentifier**(`fields`): `ManifestFields`
+> **sanitizeIdentifier**(`fields`): `ManifestFields`
+
+Defined in: [models/manifest.js:130](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L130)
 
 Ensures that fields has at least one field with the role 'identifier'
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `fields` | `ManifestFields` | Manifest fields |
 
 *Returns*
@@ -153,7 +141,3 @@ Ensures that fields has at least one field with the role 'identifier'
 `ManifestFields`
 
 *   Sanitized manifest fields
-
-*Defined in*
-
-[packages/cozy-client/src/models/manifest.js:130](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/manifest.js#L130)

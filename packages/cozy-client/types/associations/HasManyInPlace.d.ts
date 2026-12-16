@@ -1,4 +1,5 @@
-export default HasManyInPlace;
+import { QueryDefinition } from '../queries/dsl';
+import Association from './Association';
 /**
  *
  * Used when related documents are stored directly under the attribute with
@@ -43,17 +44,25 @@ export default HasManyInPlace;
  *
  */
 declare class HasManyInPlace extends Association {
-    constructor(target: any, name: string, doctype: string, options: {
-        get: Function;
-        query: Function;
-        mutate: Function;
-        save: Function;
-        dispatch: Function;
-    });
+    /**
+     * Raw property
+     *
+     * @type {Array<string>}
+     */
+    get raw(): Array<string>;
     addById(id: any): void;
     removeById(id: any): void;
     existsById(id: any): boolean;
     getRelationship(): any;
     dehydrate(doc: any): any;
+    get data(): any[];
+    /**
+     * @param {import("../types").CozyClientDocument} document - Document to query
+     * @param {object} client - The CozyClient instance
+     * @param {Association} assoc - The query params
+     *
+     * @returns {import("../types").CozyClientDocument | QueryDefinition}
+     */
+    static query(document: import("../types").CozyClientDocument, client: object, assoc: Association): import("../types").CozyClientDocument | QueryDefinition;
 }
-import Association from "./Association";
+export default HasManyInPlace;

@@ -1,82 +1,80 @@
 [cozy-client](../README.md) / [models](models.md) / paper
 
-# Namespace: paper
+# paper
 
-[models](models.md).paper
-
-## Type aliases
+## Type Aliases
 
 ### IOCozyFile
 
-Ƭ **IOCozyFile**<>: `IOCozyFile`
+> **IOCozyFile** = `CozyClientDocument` & `FileDocument`
 
-*Defined in*
+Defined in: [types.js:645](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/types.js#L645)
 
-[packages/cozy-client/src/models/paper.js:19](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L19)
+An io.cozy.files document
+
+*Type Parameters*
+
+| Type Parameter |
+| ------ |
 
 ***
 
 ### MetadataQualificationType
 
-Ƭ **MetadataQualificationType**<>: `"date"` | `"information"` | `"contact"` | `"other"` | `"bills"`
+> **MetadataQualificationType** = `"date"` | `"information"` | `"contact"` | `"other"` | `"bills"`
 
-*Defined in*
+Defined in: [models/paper.js:287](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L287)
 
-[packages/cozy-client/src/models/paper.js:287](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L287)
+*Type Parameters*
+
+| Type Parameter |
+| ------ |
 
 ## Variables
 
 ### KNOWN_BILLS_ATTRIBUTES_NAMES
 
-• `Const` **KNOWN_BILLS_ATTRIBUTES_NAMES**: `string`\[]
+> `const` **KNOWN_BILLS_ATTRIBUTES_NAMES**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:58](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L58)
+Defined in: [models/paper.js:58](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L58)
 
 ***
 
 ### KNOWN_DATE_METADATA_NAMES
 
-• `Const` **KNOWN_DATE_METADATA_NAMES**: `string`\[]
+> `const` **KNOWN_DATE_METADATA_NAMES**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L32)
+Defined in: [models/paper.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L32)
 
 ***
 
 ### KNOWN_INFORMATION_METADATA_NAMES
 
-• `Const` **KNOWN_INFORMATION_METADATA_NAMES**: `string`\[]
+> `const` **KNOWN_INFORMATION_METADATA_NAMES**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:45](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L45)
+Defined in: [models/paper.js:45](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L45)
 
 ***
 
 ### KNOWN_OTHER_METADATA_NAMES
 
-• `Const` **KNOWN_OTHER_METADATA_NAMES**: `string`\[]
+> `const` **KNOWN_OTHER_METADATA_NAMES**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:57](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L57)
+Defined in: [models/paper.js:57](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L57)
 
 ## Functions
 
-### computeExpirationDate
+### computeExpirationDate()
 
-▸ **computeExpirationDate**(`file`): `Date`
+> **computeExpirationDate**(`file`): `Date`
 
-**`description`** Computes et returns the expiration date of the given file, or null if it is not expiring
+Defined in: [models/paper.js:133](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L133)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](#iocozyfile) | io.cozy.files document |
 
 *Returns*
 
@@ -84,23 +82,23 @@
 
 Expiration date
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:133](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L133)
+Computes et returns the expiration date of the given file, or null if it is not expiring
 
 ***
 
-### computeExpirationNoticeDate
+### computeExpirationNoticeDate()
 
-▸ **computeExpirationNoticeDate**(`file`): `Date`
+> **computeExpirationNoticeDate**(`file`): `Date`
 
-**`description`** Computes et returns the expiration notice date of the given file, or null if it is not expiring
+Defined in: [models/paper.js:169](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L169)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](#iocozyfile) | io.cozy.files document |
 
 *Returns*
 
@@ -108,23 +106,23 @@ Expiration date
 
 Expiration notice date
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:169](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L169)
+Computes et returns the expiration notice date of the given file, or null if it is not expiring
 
 ***
 
-### computeExpirationNoticeLink
+### computeExpirationNoticeLink()
 
-▸ **computeExpirationNoticeLink**(`file`): `string`
+> **computeExpirationNoticeLink**(`file`): `string`
 
-**`description`** Computes and returns the expiration notice link of the given file, or null if it has none
+Defined in: [models/paper.js:188](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L188)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](#iocozyfile) | io.cozy.files document |
 
 *Returns*
 
@@ -132,21 +130,23 @@ Expiration notice date
 
 Expiration notice link
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:188](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L188)
+Computes and returns the expiration notice link of the given file, or null if it has none
 
 ***
 
-### formatContactValue
+### formatContactValue()
 
-▸ **formatContactValue**(`contacts`): `string`
+> **formatContactValue**(`contacts`): `string`
+
+Defined in: [models/paper.js:459](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L459)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contacts` | `any`\[] | An array of contact |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contacts` | `IOCozyContact`\[] | An array of contact |
 
 *Returns*
 
@@ -154,22 +154,20 @@ Expiration notice link
 
 Formatted and translated value of an array of contact
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:459](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L459)
-
 ***
 
-### formatDateMetadataValue
+### formatDateMetadataValue()
 
-▸ **formatDateMetadataValue**(`value`, `options`): `string`
+> **formatDateMetadataValue**(`value`, `options`): `string`
+
+Defined in: [models/paper.js:337](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L337)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `value` | `string` | The value of a metadata of type date |
-| `options` | `Object` | Options |
+| `options` | { `f`: `Function`; `lang`: `string`; } | Options |
 | `options.f` | `Function` | Date formatting function |
 | `options.lang` | `string` | Lang requested for the translation |
 
@@ -179,22 +177,20 @@ Formatted and translated value of an array of contact
 
 Formatted and translated value for the metadata
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:337](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L337)
-
 ***
 
-### formatInformationMetadataValue
+### formatInformationMetadataValue()
 
-▸ **formatInformationMetadataValue**(`value`, `options`): `string`
+> **formatInformationMetadataValue**(`value`, `options`): `string`
+
+Defined in: [models/paper.js:380](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L380)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `value` | `string` | The value of a metadata of type information |
-| `options` | `Object` | Options |
+| `options` | { `lang`: `string`; `name`: `string`; `qualificationLabel`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 | `options.name` | `string` | The name of the metadata |
 | `options.qualificationLabel` | `string` | The qualification label of the metadata |
@@ -205,46 +201,44 @@ Formatted and translated value for the metadata
 
 Formatted and translated value for the metadata
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:380](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L380)
-
 ***
 
-### formatMetadataQualification
+### formatMetadataQualification()
 
-▸ **formatMetadataQualification**(`metadata`): { `name`: `string` ; `value`: `string`  }\[]
+> **formatMetadataQualification**(`metadata`): `object`\[]
 
-**`description`** Select and format displayable metadata of a paper
+Defined in: [models/paper.js:256](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L256)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `metadata` | `any` | An io.cozy.files metadata object |
 
 *Returns*
 
-{ `name`: `string` ; `value`: `string`  }\[]
+`object`\[]
 
-\[]} Array of displayable metadata
+Array of displayable metadata
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:256](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L256)
+Select and format displayable metadata of a paper
 
 ***
 
-### formatOtherMetadataValue
+### formatOtherMetadataValue()
 
-▸ **formatOtherMetadataValue**(`value`, `options`): `string`
+> **formatOtherMetadataValue**(`value`, `options`): `string`
+
+Defined in: [models/paper.js:434](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L434)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `value` | `string` | The value of a metadata of type other |
-| `options` | `Object` | Options |
+| `options` | { `lang`: `string`; `name`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 | `options.name` | `string` | The name of the metadata |
 
@@ -254,45 +248,43 @@ Formatted and translated value for the metadata
 
 Formatted and translated value for the metadata
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:434](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L434)
-
 ***
 
-### getMetadataQualificationType
+### getMetadataQualificationType()
 
-▸ **getMetadataQualificationType**(`metadataName`): [`MetadataQualificationType`](models.paper.md#metadataqualificationtype)
+> **getMetadataQualificationType**(`metadataName`): [`MetadataQualificationType`](#metadataqualificationtype)
 
-**`description`** Returns the type of the metatada from a metadata name
+Defined in: [models/paper.js:295](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L295)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `metadataName` | `string` | A metadata name |
 
 *Returns*
 
-[`MetadataQualificationType`](models.paper.md#metadataqualificationtype)
+[`MetadataQualificationType`](#metadataqualificationtype)
 
 The type of the metadata
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:295](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L295)
+Returns the type of the metatada from a metadata name
 
 ***
 
-### getTranslatedNameForContact
+### getTranslatedNameForContact()
 
-▸ **getTranslatedNameForContact**(`options`): `string`
+> **getTranslatedNameForContact**(`options`): `string`
+
+Defined in: [models/paper.js:449](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L449)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `options` | `Object` | Options |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options` | { `lang`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 
 *Returns*
@@ -301,22 +293,20 @@ The type of the metadata
 
 Translated name for contact
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:449](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L449)
-
 ***
 
-### getTranslatedNameForDateMetadata
+### getTranslatedNameForDateMetadata()
 
-▸ **getTranslatedNameForDateMetadata**(`name`, `options`): `string`
+> **getTranslatedNameForDateMetadata**(`name`, `options`): `string`
+
+Defined in: [models/paper.js:324](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L324)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `name` | `string` | The name of a metadata of type date like 'expirationDate' or 'shootingDate' |
-| `options` | `Object` | Options |
+| `options` | { `lang`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation like 'fr' or 'en' |
 
 *Returns*
@@ -325,22 +315,20 @@ Translated name for contact
 
 Translated name for the metadata
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:324](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L324)
-
 ***
 
-### getTranslatedNameForInformationMetadata
+### getTranslatedNameForInformationMetadata()
 
-▸ **getTranslatedNameForInformationMetadata**(`name`, `options`): `string`
+> **getTranslatedNameForInformationMetadata**(`name`, `options`): `string`
+
+Defined in: [models/paper.js:357](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L357)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `name` | `string` | The name of a metadata of type information like 'national_id_card' or 'fine' |
-| `options` | `Object` | Options |
+| `options` | { `lang`: `string`; `qualificationLabel`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 | `options.qualificationLabel` | `string` | The qualification label of the metadata |
 
@@ -350,22 +338,20 @@ Translated name for the metadata
 
 Translated name for the metadata
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:357](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L357)
-
 ***
 
-### getTranslatedNameForOtherMetadata
+### getTranslatedNameForOtherMetadata()
 
-▸ **getTranslatedNameForOtherMetadata**(`name`, `options`): `string`
+> **getTranslatedNameForOtherMetadata**(`name`, `options`): `string`
+
+Defined in: [models/paper.js:421](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L421)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `name` | `string` | The name of a metadata of type other like 'page' or 'qualification' |
-| `options` | `Object` | Options |
+| `options` | { `lang`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 
 *Returns*
@@ -374,187 +360,176 @@ Translated name for the metadata
 
 Translated name for the metadata
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:421](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L421)
-
 ***
 
-### isExpired
+### isExpired()
 
-▸ **isExpired**(`file`): `boolean`
+> **isExpired**(`file`): `boolean`
 
-**`description`** Tells if the given file is expiring and if today is after its expiration date
+Defined in: [models/paper.js:200](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L200)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](#iocozyfile) | io.cozy.files document |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:200](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L200)
+Tells if the given file is expiring and if today is after its expiration date
 
 ***
 
-### isExpiring
+### isExpiring()
 
-▸ **isExpiring**(`file`): `boolean`
+> **isExpiring**(`file`): `boolean`
 
-**`description`** Tells if a given file matches one of the known types of expiring papers
+Defined in: [models/paper.js:115](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L115)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](#iocozyfile) | io.cozy.files document |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:115](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L115)
+Tells if a given file matches one of the known types of expiring papers
 
 ***
 
-### isExpiringSoon
+### isExpiringSoon()
 
-▸ **isExpiringSoon**(`file`): `boolean`
+> **isExpiringSoon**(`file`): `boolean`
 
-**`description`** Tells if the given file is expiring and if today is between its expiration notice date and its expiration date
+Defined in: [models/paper.js:212](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L212)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](#iocozyfile) | io.cozy.files document |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/models/paper.js:212](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L212)
+Tells if the given file is expiring and if today is between its expiration notice date and its expiration date
 
 ***
 
-### isForeignPaper
+### isForeignPaper()
 
-▸ **isForeignPaper**(`file`): `boolean`
+> **isForeignPaper**(`file`): `boolean`
+
+Defined in: [models/paper.js:512](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L512)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](#iocozyfile) | io.cozy.files document |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:512](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L512)
-
 ***
 
-### makeExpirationDescription
+### makeExpirationDescription()
 
-▸ **makeExpirationDescription**(`expirationDate`, `options`): `string`
+> **makeExpirationDescription**(`expirationDate`, `options`): `string`
+
+Defined in: [models/paper.js:498](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L498)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `expirationDate` | `string` | Expiration date |
-| `options` | `Object` | Options |
+| `options` | { `lang`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:498](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L498)
-
 ***
 
-### makeExpiredMessage
+### makeExpiredMessage()
 
-▸ **makeExpiredMessage**(`options`): `string`
+> **makeExpiredMessage**(`options`): `string`
+
+Defined in: [models/paper.js:470](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L470)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `options` | `Object` | Options |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options` | { `lang`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:470](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L470)
-
 ***
 
-### makeExpiresInMessage
+### makeExpiresInMessage()
 
-▸ **makeExpiresInMessage**(`expirationDate`, `options`): `string`
+> **makeExpiresInMessage**(`expirationDate`, `options`): `string`
+
+Defined in: [models/paper.js:482](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L482)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `expirationDate` | `string` | Expiration date |
-| `options` | `Object` | Options |
+| `options` | { `lang`: `string`; } | Options |
 | `options.lang` | `string` | Lang requested for the translation |
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/paper.js:482](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L482)
-
 ***
 
-### makeMetadataQualification
+### makeMetadataQualification()
 
-▸ **makeMetadataQualification**(`params`): `Object`
+> **makeMetadataQualification**(`params`): `object`
+
+Defined in: [models/paper.js:231](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L231)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `params` | `Object` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `params` | { `knownMetadataPath`: `string`; `metadata`: `any`; `value?`: `string`; } | - |
 | `params.knownMetadataPath` | `string` | Path of the metadata |
 | `params.metadata` | `any` | An io.cozy.files metadata object |
-| `params.value` | `string` | - |
+| `params.value?` | `string` | Value of the metadata |
 
 *Returns*
 
-`Object`
+`object`
 
 displayable metadata
 
-| Name | Type |
-| :------ | :------ |
-| `name` | `string` |
-| `value` | `string` |
+##### name
 
-*Defined in*
+> **name**: `string`
 
-[packages/cozy-client/src/models/paper.js:231](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L231)
+##### value
+
+> **value**: `string`

@@ -6,4 +6,6 @@
  * @param {import("./typedefs").CertificationConfig} certificationConfig - Configuration to access the stores certification API
  * @returns {Promise<import("./typedefs").AttestationResult>} the app's attestation
  */
-export function getAppAttestationFromStore(nonce: string, certificationConfig: import("./typedefs").CertificationConfig): Promise<import("./typedefs").AttestationResult>;
+declare const validateAppMock: (nonce: string, certificationConfig: import("./typedefs").CertificationConfig) => Promise<import("./typedefs").AttestationResult>;
+export declare const getAppAttestationFromStore: typeof validateAppMock;
+export {};

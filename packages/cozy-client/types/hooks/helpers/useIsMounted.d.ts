@@ -1,2 +1,2 @@
+declare const useIsMounted: () => import("react").MutableRefObject<undefined>;
 export default useIsMounted;
-declare function useIsMounted(): import("react").MutableRefObject<undefined>;

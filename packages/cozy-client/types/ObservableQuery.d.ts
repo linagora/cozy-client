@@ -1,5 +1,5 @@
+export type HydratedQueryState = import('./types').QueryState;
 export default class ObservableQuery {
-    constructor(queryId: any, definition: any, client: any, options: any);
     queryId: any;
     definition: any;
     client: any;
@@ -7,15 +7,17 @@ export default class ObservableQuery {
     idCounter: number;
     lastResult: any;
     options: any;
+    _unsubscribeStore: any;
+    constructor(queryId: any, definition: any, client: any, options: any);
     handleStoreChange: () => void;
     /**
      * Returns the query from the store with hydrated documents.
      *
-     * @typedef {object} HydratedQueryState
+     * @typedef {import('./types').QueryState} HydratedQueryState
      *
      * @returns {HydratedQueryState}
      */
-    currentResult(): any;
+    currentResult(): HydratedQueryState;
     fetch(): any;
     /**
      * Generates and executes a query that is offsetted by the number of documents
@@ -25,7 +27,6 @@ export default class ObservableQuery {
     currentRawResult(): any;
     notifyObservers(): void;
     subscribeToStore(): void;
-    _unsubscribeStore: any;
     unsubscribeFromStore(): void;
     subscribe(callback: any): () => void;
     unsubscribe(callbackId: any): void;

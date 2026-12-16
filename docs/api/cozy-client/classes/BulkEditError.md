@@ -2,89 +2,109 @@
 
 # Class: BulkEditError
 
-## Hierarchy
+Defined in: [errors.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L3)
+
+## Extends
 
 *   `Error`
 
-    ↳ **`BulkEditError`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new BulkEditError**(`bulkResponse`, `updatedDocs`)
+> **new BulkEditError**(`bulkResponse`, `updatedDocs`): `BulkEditError`
+
+Defined in: [errors.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L10)
 
 Indicates that a bulk edit has (potentially partially) failed
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `bulkResponse` | `CouchDBBulkResult`\[] | CouchDB Bulk response |
 | `updatedDocs` | `CozyClientDocument`\[] | Docs with updated \_id and \_rev |
 
+*Returns*
+
+`BulkEditError`
+
 *Overrides*
 
-Error.constructor
-
-*Defined in*
-
-[packages/cozy-client/src/errors.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L10)
+`Error.constructor`
 
 ## Properties
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
+
+Defined in: [errors.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L12)
 
 *Inherited from*
 
-Error.name
-
-*Defined in*
-
-[packages/cozy-client/src/errors.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L12)
+`Error.name`
 
 ***
 
 ### results
 
-• **results**: { `doc`: `CozyClientDocument` ; `error`: `string` ; `id`: `string` ; `ok`: `boolean` ; `reason`: `string` ; `rev`: `string`  }\[]
+> **results**: `object`\[]
 
-*Defined in*
+Defined in: [errors.js:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L13)
 
-[packages/cozy-client/src/errors.js:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L13)
+#### doc
+
+> **doc**: `CozyClientDocument`
+
+#### error?
+
+> `optional` **error?**: `string`
+
+Name of the error, when the document could not be saved
+
+#### id
+
+> **id**: `string`
+
+#### ok
+
+> **ok**: `boolean`
+
+#### reason?
+
+> `optional` **reason?**: `string`
+
+Reason of the error, when the document could not be saved
+
+#### rev
+
+> **rev**: `string`
 
 ## Methods
 
-### getErrors
+### getErrors()
 
-▸ **getErrors**(): `CouchDBBulkResult` & { `doc`: `CozyClientDocument`  }\[]
+> **getErrors**(): (`CouchDBBulkResult` & `object`)\[]
+
+Defined in: [errors.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L32)
 
 Get bulk errors results
 
 *Returns*
 
-`CouchDBBulkResult` & { `doc`: `CozyClientDocument`  }\[]
-
-> }
-
-*Defined in*
-
-[packages/cozy-client/src/errors.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L32)
+(`CouchDBBulkResult` & `object`)\[]
 
 ***
 
-### getUpdatedDocuments
+### getUpdatedDocuments()
 
-▸ **getUpdatedDocuments**(): `CozyClientDocument`\[]
+> **getUpdatedDocuments**(): `CozyClientDocument`\[]
+
+Defined in: [errors.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L23)
 
 Get documents that have been correctly updated
 
 *Returns*
 
 `CozyClientDocument`\[]
-
-*Defined in*
-
-[packages/cozy-client/src/errors.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/errors.js#L23)

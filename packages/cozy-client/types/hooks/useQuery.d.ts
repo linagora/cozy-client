@@ -1,5 +1,4 @@
-export function useQueries(querySpecs: any): {};
-export default useQuery;
+import { QueryDefinition } from '../queries/dsl';
 /**
  * Fetches a queryDefinition and returns the queryState
  *
@@ -7,5 +6,6 @@ export default useQuery;
  * @param {import("../types").QueryOptions} options - Options created with Q()
  * @returns {import("../types").UseQueryReturnValue}
  */
-declare function useQuery(queryDefinition: QueryDefinition | (() => QueryDefinition), options: import("../types").QueryOptions): import("../types").UseQueryReturnValue;
-import { QueryDefinition } from "../queries/dsl";
+declare const useQuery: (queryDefinition: QueryDefinition | (() => QueryDefinition), options: import("../types").QueryOptions) => import("../types").UseQueryReturnValue;
+export declare const useQueries: (querySpecs: any) => {};
+export default useQuery;

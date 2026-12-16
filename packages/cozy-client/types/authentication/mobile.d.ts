@@ -1,1 +1,1 @@
-export function authFunction(): never;
+export declare const authFunction: () => never;

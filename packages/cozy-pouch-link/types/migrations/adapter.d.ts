@@ -1,7 +1,3 @@
-export function migratePouch({ dbName, fromAdapter, toAdapter }: MigrationParams): Promise<object>;
-/**
- * Migrate a PouchDB database to a new adapter.
- */
 export type MigrationParams = {
     /**
      * - The database name
@@ -16,3 +12,15 @@ export type MigrationParams = {
      */
     toAdapter?: string;
 };
+/**
+ * Migrate a PouchDB database to a new adapter.
+ *
+ * @typedef {object} MigrationParams
+ * @property {string} [dbName] - The database name
+ * @property {string} [fromAdapter] - The current adapter type, e.g. 'idb'
+ * @property {string} [toAdapter] - The new adapter type, e.g. 'indexeddb'
+ *
+ * @param {MigrationParams} params - The migration params
+ * @returns {Promise<object>} - The migrated pouch
+ */
+export declare const migratePouch: ({ dbName, fromAdapter, toAdapter }: MigrationParams) => Promise<object>;

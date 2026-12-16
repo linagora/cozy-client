@@ -1,5 +1,3 @@
-cozy-pouch-link
-
 # cozy-pouch-link
 
 ## Classes

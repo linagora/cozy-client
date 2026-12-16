@@ -1,43 +1,37 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [dacc](../modules/models.dacc.md) / Params
 
-# Interface: Params<>
+# Interface: Params
 
-[models](../modules/models.md).[dacc](../modules/models.dacc.md).Params
+Defined in: [models/dacc.js:94](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/dacc.js#L94)
 
 The unformatted DACC aggregate params
 
 ## Properties
 
-### endDate
+### endDate?
 
-• **endDate**: `string`
+> `optional` **endDate?**: `string`
+
+Defined in: [models/dacc.js:97](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/dacc.js#L97)
 
 The measure end date
 
-*Defined in*
-
-[packages/cozy-client/src/models/dacc.js:97](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/dacc.js#L97)
-
 ***
 
-### measureName
+### measureName?
 
-• **measureName**: `string`
+> `optional` **measureName?**: `string`
+
+Defined in: [models/dacc.js:95](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/dacc.js#L95)
 
 The measure name
 
-*Defined in*
-
-[packages/cozy-client/src/models/dacc.js:95](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/dacc.js#L95)
-
 ***
 
-### startDate
+### startDate?
 
-• **startDate**: `string`
+> `optional` **startDate?**: `string`
+
+Defined in: [models/dacc.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/dacc.js#L96)
 
 The measure start date
-
-*Defined in*
-
-[packages/cozy-client/src/models/dacc.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/dacc.js#L96)

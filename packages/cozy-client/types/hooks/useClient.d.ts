@@ -1,8 +1,8 @@
-export default useClient;
+import CozyClient from '../CozyClient';
 /**
  * Returns the cozy client from the context
  *
  * @returns {CozyClient|null} - Current cozy client
  */
-declare function useClient(): CozyClient | null;
-import CozyClient from "../CozyClient";
+declare const useClient: () => CozyClient | null;
+export default useClient;

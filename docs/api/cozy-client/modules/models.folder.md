@@ -1,45 +1,67 @@
 [cozy-client](../README.md) / [models](models.md) / folder
 
-# Namespace: folder
-
-[models](models.md).folder
+# folder
 
 ## Variables
 
 ### MAGIC_FOLDERS
 
-• `Const` **MAGIC_FOLDERS**: `Object`
+> `const` **MAGIC_FOLDERS**: `object`
 
-*Type declaration*
+Defined in: [models/folder.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L11)
 
-| Name | Type |
-| :------ | :------ |
-| `ADMINISTRATIVE` | `string` |
-| `COACH_CO2` | `string` |
-| `HOME` | `string` |
-| `MAIL` | `string` |
-| `NOTES` | `string` |
-| `PAPERS` | `string` |
-| `PHOTOS` | `string` |
-| `PHOTOS_BACKUP` | `string` |
-| `PHOTOS_UPLOAD` | `string` |
+*Type Declaration*
 
-*Defined in*
+##### ADMINISTRATIVE
 
-[packages/cozy-client/src/models/folder.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L11)
+> **ADMINISTRATIVE**: `string`
+
+##### COACH_CO2
+
+> **COACH_CO2**: `string`
+
+##### HOME
+
+> **HOME**: `string`
+
+##### MAIL
+
+> **MAIL**: `string`
+
+##### NOTES
+
+> **NOTES**: `string`
+
+##### PAPERS
+
+> **PAPERS**: `string`
+
+##### PHOTOS
+
+> **PHOTOS**: `string`
+
+##### PHOTOS_BACKUP
+
+> **PHOTOS_BACKUP**: `string`
+
+##### PHOTOS_UPLOAD
+
+> **PHOTOS_UPLOAD**: `string`
 
 ## Functions
 
-### createFolderWithReference
+### createFolderWithReference()
 
-▸ **createFolderWithReference**(`client`, `path`, `document`): `Promise`<`IOCozyFolder`>
+> **createFolderWithReference**(`client`, `path`, `document`): `Promise`<`IOCozyFolder`>
+
+Defined in: [models/folder.js:72](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L72)
 
 Create a folder with a reference to the given document
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | cozy-client instance |
 | `path` | `string` | Folder path |
 | `document` | `CozyClientDocument` | Document to make reference to. Any doctype. |
@@ -50,22 +72,20 @@ Create a folder with a reference to the given document
 
 Folder document
 
-*Defined in*
-
-[packages/cozy-client/src/models/folder.js:72](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L72)
-
 ***
 
-### ensureMagicFolder
+### ensureMagicFolder()
 
-▸ **ensureMagicFolder**(`client`, `id`, `path`): `Promise`<`IOCozyFolder`>
+> **ensureMagicFolder**(`client`, `id`, `path`): `Promise`<`IOCozyFolder`>
+
+Defined in: [models/folder.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L32)
 
 Returns a "Magic Folder", given its id. See https://docs.cozy.io/en/cozy-doctypes/docs/io.cozy.apps/#special-iocozyapps-doctypes
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | cozy-client instance |
 | `id` | `string` | Magic Folder id. `CozyFolder.magicFolders` contains the ids of folders that can be magic folders. |
 | `path` | `string` | Default path to use if magic folder does not exist |
@@ -76,22 +96,20 @@ Returns a "Magic Folder", given its id. See https://docs.cozy.io/en/cozy-doctype
 
 Folder document
 
-*Defined in*
-
-[packages/cozy-client/src/models/folder.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L32)
-
 ***
 
-### getReferencedFolder
+### getReferencedFolder()
 
-▸ **getReferencedFolder**(`client`, `document`): `Promise`<`IOCozyFolder`>
+> **getReferencedFolder**(`client`, `document`): `Promise`<`IOCozyFolder`>
+
+Defined in: [models/folder.js:93](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L93)
 
 Returns the most recent folder referenced by the given document
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | cozy-client instance |
 | `document` | `CozyClientDocument` | Document to get references from |
 
@@ -100,7 +118,3 @@ Returns the most recent folder referenced by the given document
 `Promise`<`IOCozyFolder`>
 
 Folder referenced by the given document
-
-*Defined in*
-
-[packages/cozy-client/src/models/folder.js:93](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/folder.js#L93)

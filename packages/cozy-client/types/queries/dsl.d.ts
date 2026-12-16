@@ -1,81 +1,3 @@
-export function Q(doctype: import('../types').Doctype): QueryDefinition;
-export function isAGetByIdQuery(queryDefinition: QueryDefinition): boolean;
-export function createDocument(document: any): {
-    mutationType: string;
-    document: any;
-};
-export function createDocuments(documents: any): {
-    mutationType: string;
-    documents: any;
-};
-export function updateDocument(document: any): {
-    mutationType: string;
-    document: any;
-};
-export function updateDocuments(documents: any): {
-    mutationType: string;
-    documents: any;
-};
-export function deleteDocument(document: any): {
-    mutationType: string;
-    document: any;
-};
-export function deleteDocuments(documents: any): {
-    mutationType: string;
-    documents: any;
-};
-export function addReferencesTo(document: any, referencedDocuments: any): {
-    mutationType: string;
-    referencedDocuments: any;
-    document: any;
-};
-export function removeReferencesTo(document: any, referencedDocuments: any): {
-    mutationType: string;
-    referencedDocuments: any;
-    document: any;
-};
-export function addReferencedBy(document: any, referencedDocuments: any): {
-    mutationType: string;
-    referencedDocuments: any;
-    document: any;
-};
-export function removeReferencedBy(document: any, referencedDocuments: any): {
-    mutationType: string;
-    referencedDocuments: any;
-    document: any;
-};
-export function uploadFile(file: any, dirPath: any): {
-    mutationType: string;
-    file: any;
-    dirPath: any;
-};
-export function getDoctypeFromOperation(operation: any): any;
-export namespace Mutations {
-    export { createDocument };
-    export { createDocuments };
-    export { updateDocument };
-    export { updateDocuments };
-    export { deleteDocument };
-    export { deleteDocuments };
-    export { addReferencesTo };
-    export { removeReferencesTo };
-    export { addReferencedBy };
-    export { removeReferencedBy };
-    export { uploadFile };
-}
-export namespace MutationTypes {
-    export { CREATE_DOCUMENT };
-    export { CREATE_DOCUMENTS };
-    export { UPDATE_DOCUMENT };
-    export { UPDATE_DOCUMENTS };
-    export { DELETE_DOCUMENT };
-    export { DELETE_DOCUMENTS };
-    export { ADD_REFERENCES_TO };
-    export { REMOVE_REFERENCES_TO };
-    export { ADD_REFERENCED_BY };
-    export { REMOVE_REFERENCED_BY };
-    export { UPLOAD_FILE };
-}
 export type PartialQueryDefinition = {
     indexedFields?: any[];
     sort?: any[];
@@ -83,8 +5,8 @@ export type PartialQueryDefinition = {
     partialFilter?: object;
     fields?: any[];
 };
-export type MangoSelector = any;
-export type MangoPartialFilter = any;
+export type MangoSelector = Record<string, any>;
+export type MangoPartialFilter = Record<string, any>;
 /**
  * @typedef PartialQueryDefinition
  *
@@ -95,10 +17,14 @@ export type MangoPartialFilter = any;
  * @property {Array} [fields]
  */
 /**
- * @typedef {object} MangoSelector
+ * A Mango selector: its keys are the fields to match and the Mango operators
+ *
+ * @typedef {Record<string, any>} MangoSelector
  */
 /**
- * @typedef {object} MangoPartialFilter
+ * A Mango selector applied when the index is built
+ *
+ * @typedef {Record<string, any>} MangoPartialFilter
  */
 /**
  * Chainable API to create query definitions to retrieve documents
@@ -106,7 +32,22 @@ export type MangoPartialFilter = any;
  *
  * @augments {object}
  */
-export class QueryDefinition {
+declare class QueryDefinition {
+    doctype: string;
+    id: string;
+    ids: string[];
+    selector: MangoSelector;
+    fields: string[];
+    indexedFields: string[];
+    partialFilter: MangoPartialFilter;
+    sort: object[];
+    includes: string[];
+    referenced: import("../types").CozyClientDocument;
+    limit: number;
+    skip: number;
+    cursor: import("../types").CouchDBViewCursor;
+    bookmark: string;
+    sharingId: string;
     /**
      * @class
      *
@@ -120,7 +61,7 @@ export class QueryDefinition {
      * @param {MangoPartialFilter} [options.partialFilter] - The partial index definition to filter docs.
      * @param {Array<object>} [options.sort] - The sorting params.
      * @param {Array<string>} [options.includes] - The docs to include.
-     * @param {string|null} [options.referenced] - The referenced document.
+     * @param {import('../types').CozyClientDocument|null} [options.referenced] - The referenced document.
      * @param {number|null} [options.limit] - The document's limit to return.
      * @param {number|null} [options.skip] - The number of docs to skip.
      * @param {import('../types').CouchDBViewCursor} [options.cursor] - The cursor to paginate views.
@@ -128,37 +69,22 @@ export class QueryDefinition {
      * @param {string} [options.sharingId] - The id of the sharing
      */
     constructor(options?: {
-        doctype: import('../types').Doctype;
-        id: import('../types').DocId | null;
-        ids: Array<import('../types').DocId>;
-        selector: MangoSelector;
-        fields: Array<string>;
-        indexedFields: Array<string>;
-        partialFilter: MangoPartialFilter;
-        sort: Array<object>;
-        includes: Array<string>;
-        referenced: string | null;
-        limit: number | null;
-        skip: number | null;
-        cursor: import('../types').CouchDBViewCursor;
-        bookmark: string;
-        sharingId: string;
+        doctype?: import('../types').Doctype;
+        id?: import('../types').DocId | null;
+        ids?: Array<import('../types').DocId>;
+        selector?: MangoSelector;
+        fields?: Array<string>;
+        indexedFields?: Array<string>;
+        partialFilter?: MangoPartialFilter;
+        sort?: Array<object>;
+        includes?: Array<string>;
+        referenced?: import('../types').CozyClientDocument | null;
+        limit?: number | null;
+        skip?: number | null;
+        cursor?: import('../types').CouchDBViewCursor;
+        bookmark?: string;
+        sharingId?: string;
     });
-    doctype: string;
-    id: string;
-    ids: string[];
-    selector: any;
-    fields: string[];
-    indexedFields: string[];
-    partialFilter: any;
-    sort: any[];
-    includes: string[];
-    referenced: string;
-    limit: number;
-    skip: number;
-    cursor: import("../types").CouchDBViewCursor;
-    bookmark: string;
-    sharingId: string;
     /**
      * Checks if the sort order matches the index' fields order.
      *
@@ -290,10 +216,10 @@ export class QueryDefinition {
     /**
      * Use the [file reference system](https://docs.cozy.io/en/cozy-stack/references-docs-in-vfs/)
      *
-     * @param {object} document The reference document
+     * @param {import('../types').CozyClientDocument} document The reference document
      * @returns {QueryDefinition}  The QueryDefinition object.
      */
-    referencedBy(document: object): QueryDefinition;
+    referencedBy(document: import('../types').CozyClientDocument): QueryDefinition;
     /**
      * Use a sharingId to query documents coming from a sharing
      *
@@ -316,13 +242,13 @@ export class QueryDefinition {
         doctype: string;
         id: string;
         ids: string[];
-        selector: any;
+        selector: MangoSelector;
         fields: string[];
         indexedFields: string[];
-        partialFilter: any;
-        sort: any[];
+        partialFilter: MangoPartialFilter;
+        sort: object[];
         includes: string[];
-        referenced: string;
+        referenced: import("../types").CozyClientDocument;
         limit: number;
         skip: number;
         cursor: import("../types").CouchDBViewCursor;
@@ -330,15 +256,102 @@ export class QueryDefinition {
         sharingId: string;
     };
 }
-declare const CREATE_DOCUMENT: "CREATE_DOCUMENT";
-declare const CREATE_DOCUMENTS: "CREATE_DOCUMENTS";
-declare const UPDATE_DOCUMENT: "UPDATE_DOCUMENT";
-declare const UPDATE_DOCUMENTS: "UPDATE_DOCUMENTS";
-declare const DELETE_DOCUMENT: "DELETE_DOCUMENT";
-declare const DELETE_DOCUMENTS: "DELETE_DOCUMENTS";
-declare const ADD_REFERENCES_TO: "ADD_REFERENCES_TO";
-declare const REMOVE_REFERENCES_TO: "REMOVE_REFERENCES_TO";
-declare const ADD_REFERENCED_BY: "ADD_REFERENCED_BY";
-declare const REMOVE_REFERENCED_BY: "REMOVE_REFERENCED_BY";
-declare const UPLOAD_FILE: "UPLOAD_FILE";
-export {};
+/**
+ * Helper to create a QueryDefinition. Recommended way to create
+ * query definitions.
+ *
+ * @param {import('../types').Doctype} doctype - Doctype of the query definition
+ *
+ * @example
+ * ```
+ * import { Q } from 'cozy-client'
+ *
+ * const qDef = Q('io.cozy.todos').where({ _id: '1234' })
+ * ```
+ */
+export declare const Q: (doctype: import('../types').Doctype) => QueryDefinition;
+/**
+ * Check if the query is a getById() query
+ *
+ * @param {QueryDefinition} queryDefinition The query definition
+ *
+ * @returns {boolean}
+ */
+export declare const isAGetByIdQuery: (queryDefinition: QueryDefinition) => boolean;
+export declare const createDocument: (document: any) => {
+    mutationType: string;
+    document: any;
+};
+export declare const createDocuments: (documents: any) => {
+    mutationType: string;
+    documents: any;
+};
+export declare const updateDocument: (document: any) => {
+    mutationType: string;
+    document: any;
+};
+export declare const updateDocuments: (documents: any) => {
+    mutationType: string;
+    documents: any;
+};
+export declare const deleteDocument: (document: any) => {
+    mutationType: string;
+    document: any;
+};
+export declare const deleteDocuments: (documents: any) => {
+    mutationType: string;
+    documents: any;
+};
+export declare const addReferencesTo: (document: any, referencedDocuments: any) => {
+    mutationType: string;
+    referencedDocuments: any;
+    document: any;
+};
+export declare const removeReferencesTo: (document: any, referencedDocuments: any) => {
+    mutationType: string;
+    referencedDocuments: any;
+    document: any;
+};
+export declare const addReferencedBy: (document: any, referencedDocuments: any) => {
+    mutationType: string;
+    referencedDocuments: any;
+    document: any;
+};
+export declare const removeReferencedBy: (document: any, referencedDocuments: any) => {
+    mutationType: string;
+    referencedDocuments: any;
+    document: any;
+};
+export declare const uploadFile: (file: any, dirPath: any) => {
+    mutationType: string;
+    file: any;
+    dirPath: any;
+};
+export declare const getDoctypeFromOperation: (operation: any) => any;
+export declare const Mutations: {
+    createDocument: typeof createDocument;
+    createDocuments: typeof createDocuments;
+    updateDocument: typeof updateDocument;
+    updateDocuments: typeof updateDocuments;
+    deleteDocument: typeof deleteDocument;
+    deleteDocuments: typeof deleteDocuments;
+    addReferencesTo: typeof addReferencesTo;
+    removeReferencesTo: typeof removeReferencesTo;
+    addReferencedBy: typeof addReferencedBy;
+    removeReferencedBy: typeof removeReferencedBy;
+    uploadFile: typeof uploadFile;
+};
+export declare const MutationTypes: {
+    CREATE_DOCUMENT: string;
+    CREATE_DOCUMENTS: string;
+    UPDATE_DOCUMENT: string;
+    UPDATE_DOCUMENTS: string;
+    DELETE_DOCUMENT: string;
+    DELETE_DOCUMENTS: string;
+    ADD_REFERENCES_TO: string;
+    REMOVE_REFERENCES_TO: string;
+    ADD_REFERENCED_BY: string;
+    REMOVE_REFERENCED_BY: string;
+    UPLOAD_FILE: string;
+};
+export { QueryDefinition };

@@ -1,53 +1,45 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [applications](../modules/models.applications.md) / EntrypointTitle
 
-# Interface: EntrypointTitle<>
+# Interface: EntrypointTitle
 
-[models](../modules/models.md).[applications](../modules/models.applications.md).EntrypointTitle
+Defined in: [models/applications.js:123](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L123)
 
 ## Properties
 
-### en
+### en?
 
-• **en**: `string`
+> `optional` **en?**: `string`
+
+Defined in: [models/applications.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L124)
 
 English title
 
-*Defined in*
-
-[packages/cozy-client/src/models/applications.js:122](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L122)
-
 ***
 
-### fr
+### fr?
 
-• **fr**: `string`
+> `optional` **fr?**: `string`
+
+Defined in: [models/applications.js:125](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L125)
 
 French title
 
-*Defined in*
-
-[packages/cozy-client/src/models/applications.js:123](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L123)
-
 ***
 
-### ru
+### ru?
 
-• **ru**: `string`
+> `optional` **ru?**: `string`
+
+Defined in: [models/applications.js:126](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L126)
 
 Russian title
 
-*Defined in*
-
-[packages/cozy-client/src/models/applications.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L124)
-
 ***
 
-### vi
+### vi?
 
-• **vi**: `string`
+> `optional` **vi?**: `string`
+
+Defined in: [models/applications.js:127](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L127)
 
 Vietnamese title
-
-*Defined in*
-
-[packages/cozy-client/src/models/applications.js:125](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/applications.js#L125)

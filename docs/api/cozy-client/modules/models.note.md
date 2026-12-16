@@ -1,8 +1,6 @@
 [cozy-client](../README.md) / [models](models.md) / note
 
-# Namespace: note
-
-[models](models.md).note
+# note
 
 ## Interfaces
 
@@ -10,19 +8,21 @@
 
 ## Functions
 
-### fetchURL
+### fetchURL()
 
-▸ **fetchURL**(`client`, `file`, `[options]?`): `Promise`<`string`>
+> **fetchURL**(`client`, `file`, `options?`): `Promise`<`string`>
+
+Defined in: [models/note.js:39](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L39)
 
 Fetch and build an URL to open a note.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `client` | `any` | CozyClient instance |
-| `file` | `any` | io.cozy.file object |
-| `[options]` | [`FetchURLOptions`](../interfaces/models.note.FetchURLOptions.md) | Options |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `client` | [`CozyClient`](../classes/CozyClient.md) | CozyClient instance |
+| `file` | `CozyClientDocument` | io.cozy.file object |
+| `options?` | [`FetchURLOptions`](../interfaces/models.note.FetchURLOptions.md) | Options |
 
 *Returns*
 
@@ -30,49 +30,41 @@ Fetch and build an URL to open a note.
 
 url
 
-*Defined in*
-
-[packages/cozy-client/src/models/note.js:39](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L39)
-
 ***
 
-### generatePrivateUrl
+### generatePrivateUrl()
 
-▸ **generatePrivateUrl**(`notesAppUrl`, `file`, `options?`): `string`
+> **generatePrivateUrl**(`notesAppUrl`, `file`, `options?`): `string`
+
+Defined in: [models/note.js:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L16)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `notesAppUrl` | `string` | URL to the Notes App (https://notes.foo.mycozy.cloud) |
-| `file` | `any` | io.cozy.files object |
-| `options` | `Object` | - |
+| `file` | `CozyClientDocument` | io.cozy.files object |
+| `options?` | { } | - |
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/note.js:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L16)
-
 ***
 
-### generateUrlForNote
+### generateUrlForNote()
 
-▸ **generateUrlForNote**(`notesAppUrl`, `file`): `string`
+> **generateUrlForNote**(`notesAppUrl`, `file`): `string`
+
+Defined in: [models/note.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L25)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `notesAppUrl` | `any` |
 | `file` | `any` |
 
 *Returns*
 
 `string`
-
-*Defined in*
-
-[packages/cozy-client/src/models/note.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L25)

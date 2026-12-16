@@ -1,8 +1,6 @@
 [cozy-client](../README.md) / [models](models.md) / ai
 
-# Namespace: ai
-
-[models](models.md).ai
+# ai
 
 ## Interfaces
 
@@ -16,19 +14,21 @@
 
 ## Functions
 
-### chatCompletion
+### chatCompletion()
 
-▸ **chatCompletion**(`client`, `messages`, `options?`): `Promise`<[`ChatCompletionResponse`](../interfaces/models.ai.ChatCompletionResponse.md)>
+> **chatCompletion**(`client`, `messages`, `options?`): `Promise`<[`ChatCompletionResponse`](../interfaces/models.ai.ChatCompletionResponse.md)>
+
+Defined in: [models/ai.js:112](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L112)
 
 Generate AI chat completion
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | Instance of CozyClient |
 | `messages` | [`ChatMessage`](../interfaces/models.ai.ChatMessage.md)\[] | Array of message objects with role and content |
-| `options` | [`ChatCompletionOptions`](../interfaces/models.ai.ChatCompletionOptions.md) | - |
+| `options?` | [`ChatCompletionOptions`](../interfaces/models.ai.ChatCompletionOptions.md) | Additional options |
 
 *Returns*
 
@@ -36,22 +36,20 @@ Generate AI chat completion
 
 AI response following OpenAI chat completion format
 
-*Defined in*
-
-[packages/cozy-client/src/models/ai.js:112](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L112)
-
 ***
 
-### extractText
+### extractText()
 
-▸ **extractText**(`client`, `fileBlob`, `fileMetadata`): `Promise`<`string`>
+> **extractText**(`client`, `fileBlob`, `fileMetadata`): `Promise`<`string`>
+
+Defined in: [models/ai.js:72](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L72)
 
 Extract text from a file using AI tools
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | Instance of CozyClient |
 | `fileBlob` | `Blob` | File content as Blob |
 | `fileMetadata` | [`FileMetadata`](../interfaces/models.ai.FileMetadata.md) | File metadata (name, mime) |
@@ -61,7 +59,3 @@ Extract text from a file using AI tools
 `Promise`<`string`>
 
 Extracted text content
-
-*Defined in*
-
-[packages/cozy-client/src/models/ai.js:72](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L72)

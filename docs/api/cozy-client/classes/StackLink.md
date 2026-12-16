@@ -2,69 +2,71 @@
 
 # Class: StackLink
 
+Defined in: [links/StackLink.js:71](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L71)
+
 Transfers queries and mutations to a remote stack
 
-## Hierarchy
+## Extends
 
 *   [`CozyLink`](CozyLink.md)
 
-    ↳ **`StackLink`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new StackLink**(`[options]?`)
+> **new StackLink**(`options?`): `StackLink`
+
+Defined in: [links/StackLink.js:75](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L75)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `[options]` | `StackLinkOptions` | Options |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | `StackLinkOptions` | Options |
+
+*Returns*
+
+`StackLink`
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[constructor](CozyLink.md#constructor)
-
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:75](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L75)
+[`CozyLink`](CozyLink.md).[`constructor`](CozyLink.md#constructor)
 
 ## Properties
 
 ### isOnline
 
-• **isOnline**: `any`
+> **isOnline**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:83](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L83)
+Defined in: [links/StackLink.js:83](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L83)
 
 ***
 
 ### performanceApi
 
-• **performanceApi**: `PerformanceAPI`
+> **performanceApi**: `PerformanceAPI`
 
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:86](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L86)
+Defined in: [links/StackLink.js:86](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L86)
 
 ***
 
 ### stackClient
 
-• **stackClient**: `any`
+> **stackClient**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:82](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L82)
+Defined in: [links/StackLink.js:82](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L82)
 
 ## Accessors
 
 ### name
 
-• `get` **name**(): `string`
+*Get Signature*
+
+> **get** **name**(): `string`
+
+Defined in: [links/StackLink.js:89](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L89)
+
+Stable name used to target this link via the `forceLink` query option.
 
 *Returns*
 
@@ -72,22 +74,20 @@ Transfers queries and mutations to a remote stack
 
 *Overrides*
 
-CozyLink.name
-
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:89](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L89)
+[`CozyLink`](CozyLink.md).[`name`](CozyLink.md#name)
 
 ## Methods
 
-### executeMutation
+### executeMutation()
 
-▸ **executeMutation**(`mutation`, `options`, `result`, `forward`): `Promise`<`any`>
+> **executeMutation**(`mutation`, `options`, `result`, `forward`): `Promise`<`any`>
+
+Defined in: [links/StackLink.js:229](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L229)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `mutation` | `any` |
 | `options` | `any` |
 | `result` | `any` |
@@ -97,44 +97,40 @@ CozyLink.name
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:228](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L228)
-
 ***
 
-### executeQuery
+### executeQuery()
 
-▸ **executeQuery**(`query`): `Promise`<`any`>
+> **executeQuery**(`query`): `Promise`<`QueryResult`>
+
+Defined in: [links/StackLink.js:154](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L154)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `query` | [`QueryDefinition`](QueryDefinition.md) | Query to execute |
 
 *Returns*
 
-`Promise`<`any`>
-
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:154](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L154)
+`Promise`<`QueryResult`>
 
 ***
 
-### persistCozyData
+### persistCozyData()
 
-▸ **persistCozyData**(`data`, `forward`): `Promise`<`any`>
+> **persistCozyData**(`data`, `forward`): `Promise`<`any`>
+
+Defined in: [links/StackLink.js:146](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L146)
 
 Persist the given data into the links storage
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `data` | `any` |
-| `forward` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `data` | `any` | The document to persist |
+| `forward` | `any` | The next persistCozyData of the chain |
 
 *Returns*
 
@@ -142,48 +138,44 @@ Persist the given data into the links storage
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[persistCozyData](CozyLink.md#persistcozydata)
-
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:146](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L146)
+[`CozyLink`](CozyLink.md).[`persistCozyData`](CozyLink.md#persistcozydata)
 
 ***
 
-### registerClient
+### registerClient()
 
-▸ **registerClient**(`client`): `void`
+> **registerClient**(`client`): `void`
+
+Defined in: [links/StackLink.js:93](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L93)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `client` | `any` |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:93](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L93)
-
 ***
 
-### request
+### request()
 
-▸ **request**(`operation`, `options`, `result`, `forward`): `Promise`<`any`>
+> **request**(`operation`, `options`, `result`, `forward`): `Promise`<`any`>
+
+Defined in: [links/StackLink.js:101](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L101)
 
 Request the given operation from the link
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `operation` | `any` |
-| `options` | `any` |
-| `result` | `any` |
-| `forward` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `operation` | `any` | The operation to request |
+| `options` | `any` | The request options |
+| `result` | `any` | The result from the previous request of the chain |
+| `forward` | `any` | The next request of the chain |
 
 *Returns*
 
@@ -191,17 +183,15 @@ Request the given operation from the link
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[request](CozyLink.md#request)
-
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:101](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L101)
+[`CozyLink`](CozyLink.md).[`request`](CozyLink.md#request)
 
 ***
 
-### reset
+### reset()
 
-▸ **reset**(): `Promise`<`void`>
+> **reset**(): `Promise`<`void`>
+
+Defined in: [links/StackLink.js:97](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L97)
 
 Reset the link data
 
@@ -211,8 +201,4 @@ Reset the link data
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[reset](CozyLink.md#reset)
-
-*Defined in*
-
-[packages/cozy-client/src/links/StackLink.js:97](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/StackLink.js#L97)
+[`CozyLink`](CozyLink.md).[`reset`](CozyLink.md#reset)

@@ -1,8 +1,39 @@
-export function getReplicationURL(uri: string, token: any, doctype: string, replicationOptions?: {
-    driveId: string;
-}): string;
-export default PouchLink;
-export type CozyPouchDocument = any;
+import { CozyLink } from 'cozy-client';
+import { PouchLocalStorage } from './localStorage';
+import PouchDBQueryEngine from './db/pouchdb/pouchdb';
+/**
+ * Constructs the replication URL for a given doctype and replication options.
+ *
+ * @param {string} uri - The base URI of the Cozy instance.
+ * @param {Object} token - The authentication token object, must have a toBasicAuth() method.
+ * @param {string} doctype - The doctype for which to construct the replication URL.
+ * @param {import('./types').DoctypeReplicationOptions} [replicationOptions] - Additional replication options. Its driveId, if present, indicates replication is for a shared drive and which one.
+ * @returns {string} The fully constructed replication URL.
+ */
+export declare const getReplicationURL: (uri: string, token: any, doctype: string, replicationOptions?: import('./types').DoctypeReplicationOptions) => string;
+declare const doNothing: (operation: any, result?: any) => void;
+export type MigrationParams = {
+    /**
+     * - The current adapter type, e.g. 'idb'
+     */
+    fromAdapter?: string;
+    /**
+     * - The new adapter type, e.g. 'indexeddb'
+     */
+    toAdapter?: string;
+    /**
+     * - The Cozy URL
+     */
+    url?: string;
+    /**
+     * - The PouchDB plugins
+     */
+    plugins?: Array<object>;
+};
+export type CozyPouchDocument = import('cozy-client/types/types').CozyClientDocument & {
+    cozyPouchData?: any;
+    rev?: string;
+};
 export type ReplicationStatus = "idle" | "replicating";
 export type PouchLinkOptions = {
     /**
@@ -36,7 +67,7 @@ export type PouchLinkOptions = {
     /**
      * A mapping from doctypes to replication options. All pouch replication options can be used, as well as the "strategy" option that determines which way the replication is done (can be "sync", "fromRemote" or "toRemote")
      */
-    doctypesReplicationOptions: Record<string, object>;
+    doctypesReplicationOptions: Record<string, import('./types').DoctypeReplicationOptions>;
     /**
      * Platform specific adapters and methods
      */
@@ -44,10 +75,10 @@ export type PouchLinkOptions = {
     /**
      * - The performance API that can be used to measure performances
      */
-    performanceApi?: any;
+    performanceApi?: import('cozy-client/types/performances/types').PerformanceAPI;
 };
 /**
- * @typedef {import('cozy-client/src/types').CozyClientDocument & { cozyPouchData: any }} CozyPouchDocument *
+ * @typedef {import('cozy-client/types/types').CozyClientDocument & { cozyPouchData?: any, rev?: string }} CozyPouchDocument *
  * @typedef {"idle"|"replicating"} ReplicationStatus
  */
 /**
@@ -59,9 +90,9 @@ export type PouchLinkOptions = {
  * @property {number} [replicationInterval] Milliseconds between periodic replications
  * @property {string[]} doctypes Doctypes to replicate
  * @property {boolean} isReadOnly Whether or not the link is read-only and should forward any write operation
- * @property {Record<string, object>} doctypesReplicationOptions A mapping from doctypes to replication options. All pouch replication options can be used, as well as the "strategy" option that determines which way the replication is done (can be "sync", "fromRemote" or "toRemote")
+ * @property {Record<string, import('./types').DoctypeReplicationOptions>} doctypesReplicationOptions A mapping from doctypes to replication options. All pouch replication options can be used, as well as the "strategy" option that determines which way the replication is done (can be "sync", "fromRemote" or "toRemote")
  * @property {import('./types').LinkPlatform} platform Platform specific adapters and methods
- * @property {import('cozy-client/src/performances/types').PerformanceAPI} [performanceApi] - The performance API that can be used to measure performances
+ * @property {import('cozy-client/types/performances/types').PerformanceAPI} [performanceApi] - The performance API that can be used to measure performances
  */
 /**
  * Link to be passed to a `CozyClient` instance to support CouchDB. It instantiates
@@ -69,6 +100,33 @@ export type PouchLinkOptions = {
  * to respond to queries and mutations.
  */
 declare class PouchLink extends CozyLink {
+    options: NonNullable<{
+        replicationInterval: number;
+    } & PouchLinkOptions>;
+    doctypes: string[];
+    doctypesReplicationOptions: Record<string, import("./types").DoctypeReplicationOptions>;
+    indexes: {};
+    /** @private Cache of per-drive logical-typed query engines, keyed by `dbDoctype::logicalDoctype`. */
+    _driveQueryEngines;
+    storage: PouchLocalStorage;
+    initialSync: boolean;
+    periodicSync: boolean;
+    /** @type {Record<string, ReplicationStatus>} - Stores replication states per doctype */
+    replicationStatus: Record<string, ReplicationStatus>;
+    /** @private */
+    startReplicationDebounced;
+    /** @type {import('cozy-client/types/performances/types').PerformanceAPI} */
+    performanceApi: import('cozy-client/types/performances/types').PerformanceAPI;
+    client: any;
+    queryEngine: import("./db/dbInterface").default | typeof PouchDBQueryEngine;
+    pouches: any;
+    /**
+     * constructor - Initializes a new PouchLink
+     *
+     * @param {PouchLinkOptions} [opts={}]
+     */
+    constructor(opts?: PouchLinkOptions);
+    get name(): string;
     /**
      * Return the PouchDB adapter name.
      * Should be IndexedDB for newest adapters.
@@ -78,41 +136,14 @@ declare class PouchLink extends CozyLink {
      */
     static getPouchAdapterName: (localStorage: import('./types').LocalStorage) => Promise<string>;
     /**
-     * constructor - Initializes a new PouchLink
-     *
-     * @param {PouchLinkOptions} [opts={}]
-     */
-    constructor(opts?: PouchLinkOptions);
-    options: {
-        replicationInterval: number;
-    } & PouchLinkOptions;
-    doctypes: string[];
-    doctypesReplicationOptions: Record<string, any>;
-    indexes: {};
-    /** @private Cache of per-drive logical-typed query engines, keyed by `dbDoctype::logicalDoctype`. */
-    private _driveQueryEngines;
-    storage: PouchLocalStorage;
-    initialSync: boolean;
-    periodicSync: boolean;
-    /** @type {Record<string, ReplicationStatus>} - Stores replication states per doctype */
-    replicationStatus: Record<string, ReplicationStatus>;
-    /** @private */
-    private startReplicationDebounced;
-    /** @type {import('cozy-client/src/performances/types').PerformanceAPI} */
-    performanceApi: any;
-    /**
      * Get the authenticated replication URL for a specific doctype
      *
      * @param {string} doctype - The document type to replicate (e.g., 'io.cozy.files')
-     * @param {object} [replicationOptions={}] - Replication options
-     * @param {string} [replicationOptions.driveId] - The ID of the shared drive to replicate (for shared drives)
+     * @param {import('./types').DoctypeReplicationOptions} [replicationOptions={}] - Replication options. Its driveId is the ID of the shared drive to replicate (for shared drives)
      * @returns {string} The authenticated replication URL
      */
-    getReplicationURL(doctype: string, replicationOptions?: {
-        driveId: string;
-    }): string;
+    getReplicationURL(doctype: string, replicationOptions?: import('./types').DoctypeReplicationOptions): string;
     registerClient(client: any): Promise<void>;
-    client: any;
     /**
      * Migrate the current adapter
      *
@@ -124,27 +155,9 @@ declare class PouchLink extends CozyLink {
      *
      * @param {MigrationParams} params - Migration params
      */
-    migrateAdapter({ fromAdapter, toAdapter, url, plugins }: {
-        /**
-         * - The current adapter type, e.g. 'idb'
-         */
-        fromAdapter?: string;
-        /**
-         * - The new adapter type, e.g. 'indexeddb'
-         */
-        toAdapter?: string;
-        /**
-         * - The Cozy URL
-         */
-        url?: string;
-        /**
-         * - The PouchDB plugins
-         */
-        plugins?: Array<object>;
-    }): Promise<void>;
+    migrateAdapter({ fromAdapter, toAdapter, url, plugins }: MigrationParams): Promise<void>;
     onLogin(): Promise<void>;
-    queryEngine: import("./db/dbInterface").default | typeof PouchDBQueryEngine;
-    pouches: PouchManager;
+    reset(): Promise<void>;
     /**
      * Receives PouchDB updates (documents grouped by doctype).
      * Normalizes the data (.id -> ._id, .rev -> _rev).
@@ -171,8 +184,8 @@ declare class PouchLink extends CozyLink {
      * @param {boolean|null} [options.waitForReplications=true] - Whether the others replication process should be waited
      * @returns {void}
      */
-    public startReplication({ waitForReplications }?: {
-        waitForReplications: boolean | null;
+    startReplication({ waitForReplications }?: {
+        waitForReplications?: boolean | null;
     }): void;
     /**
      * Debounced version of startReplication() method
@@ -184,8 +197,8 @@ declare class PouchLink extends CozyLink {
      * @param {boolean|null} [options.waitForReplications=true] - Whether the others replication process should be waited
      * @returns {void}
      */
-    public startReplicationWithDebounce({ waitForReplications }?: {
-        waitForReplications: boolean | null;
+    startReplicationWithDebounce({ waitForReplications }?: {
+        waitForReplications?: boolean | null;
     }): void;
     /**
      * User of the link can call this to stop ongoing replications.
@@ -196,23 +209,26 @@ declare class PouchLink extends CozyLink {
      * @public
      * @returns {void}
      */
-    public stopReplication(): void;
+    stopReplication(): void;
     onSyncError(error: any): Promise<void>;
-    getSyncInfo(doctype: any): import("./types").SyncInfo;
+    getSyncInfo(doctype: any): any;
     /**
      * Returns the registered physical doctype for a given logical doctype and query options.
      *
      * @param {any} logicalDoctype - The logical doctype
-     * @param {object} [options] - Optional query options
+     * @param {{ driveId?: string }} [options] - Optional query options
      */
-    getDbDoctype(logicalDoctype: any, options?: object): any;
+    getDbDoctype(logicalDoctype: any, options?: {
+        driveId?: string;
+    }): any;
     /**
      * @param {any} doctype - The doctype
-     * @param {object} [options] - Optional query options
+     * @param {import('cozy-client/types/types').QueryOptions} [options] - Optional query options
      */
-    getQueryEngineFromDoctype(doctype: any, options?: object): any;
+    getQueryEngineFromDoctype(doctype: any, options?: import('cozy-client/types/types').QueryOptions): any;
     getPouch(doctype: any): any;
     supportsOperation(operation: any, options: any): boolean;
+    request(operation: any, options: any, result?: any, forward?: typeof doNothing): Promise<any>;
     /**
      * Get PouchDB changes
      * See https://pouchdb.com/api.html#changes
@@ -231,6 +247,14 @@ declare class PouchLink extends CozyLink {
      */
     getDbInfo(doctype: string): Promise<import('./types').PouchDBInfo>;
     /**
+     *   We persist in the local Pouch database all the documents that do not
+     *   exist on the remote Couch database.
+     *
+     *   Those documents are computed by the cozy-stack then are sent to the
+     *   client using JSON-API format
+     */
+    persistCozyData(doc: any, forward?: typeof doNothing): Promise<any>;
+    /**
      *
      * Check if there is warmup queries for this doctype
      * and return if those queries are already warmed up or not
@@ -241,10 +265,10 @@ declare class PouchLink extends CozyLink {
     needsToWaitWarmup(doctype: string): Promise<boolean>;
     hasIndex(name: any): boolean;
     /**
-     * @param {object} operation - The query operation
-     * @param {object} [options] - Optional query options
+     * @param {import('cozy-client').QueryDefinition | ReturnType<import('cozy-client').QueryDefinition['toDefinition']>} operation - The query operation: a QueryDefinition, or its plain form given by `toDefinition()` (used for warmup queries)
+     * @param {import('cozy-client/types/types').QueryOptions} [options] - Optional query options
      */
-    executeQuery({ doctype, selector, sort, fields, limit, id, ids, skip, indexedFields, partialFilter, sharingId }: object, options?: object): Promise<any>;
+    executeQuery({ doctype, selector, sort, fields, limit, id, ids, skip, indexedFields, partialFilter, sharingId }: import('cozy-client').QueryDefinition | ReturnType<import('cozy-client').QueryDefinition['toDefinition']>, options?: import('cozy-client/types/types').QueryOptions): Promise<any>;
     executeMutation(mutation: any, options: any, result: any, forward: any): Promise<any>;
     createDocument(mutation: any): Promise<any>;
     createDocuments(mutation: any): Promise<any[]>;
@@ -262,12 +286,12 @@ declare class PouchLink extends CozyLink {
      * already managed, so the list stays free of duplicates.
      *
      * @param {string} doctype - The name of the doctype to add.
-     * @param {Object} replicationOptions - The replication options for the doctype.
+     * @param {import('./types').DoctypeReplicationOptions} replicationOptions - The replication options for the doctype.
      * @param {Object} options - The replication options for the doctype.
      * @param {boolean} [options.shouldStartReplication=true] - Whether the replication should be started.
      */
-    addDoctype(doctype: string, replicationOptions: any, options: {
-        shouldStartReplication: boolean;
+    addDoctype(doctype: string, replicationOptions: import('./types').DoctypeReplicationOptions, options: {
+        shouldStartReplication?: boolean;
     }): Promise<void>;
     /**
      * Removes a doctype from the list of managed doctypes, deletes its replication options,
@@ -278,7 +302,4 @@ declare class PouchLink extends CozyLink {
     removeDoctype(doctype: string): Promise<void>;
     getSharedDriveDoctypes(): string[];
 }
-import { CozyLink } from "cozy-client";
-import { PouchLocalStorage } from "./localStorage";
-import PouchDBQueryEngine from "./db/pouchdb/pouchdb";
-import PouchManager from "./PouchManager";
+export default PouchLink;

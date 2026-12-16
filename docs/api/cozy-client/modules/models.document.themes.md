@@ -1,15 +1,11 @@
 [cozy-client](../README.md) / [models](models.md) / [document](models.document.md) / themes
 
-# Namespace: themes
-
-[models](models.md).[document](models.document.md).themes
+# themes
 
 ## Variables
 
 ### themesList
 
-• `Const` **themesList**: `ThemesList`
+> `const` **themesList**: `ThemesList`
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/documentTypeData.js:36](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/documentTypeData.js#L36)
+Defined in: [models/document/documentTypeData.js:36](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/documentTypeData.js#L36)

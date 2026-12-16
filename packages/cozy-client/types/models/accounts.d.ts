@@ -1,3 +1,2 @@
-import { getMutedErrors } from "./account";
-import { muteError } from "./account";
+import { getMutedErrors, muteError } from './account';
 export { getMutedErrors, muteError };

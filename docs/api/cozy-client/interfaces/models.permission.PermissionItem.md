@@ -1,51 +1,43 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [permission](../modules/models.permission.md) / PermissionItem
 
-# Interface: PermissionItem<>
+# Interface: PermissionItem
 
-[models](../modules/models.md).[permission](../modules/models.permission.md).PermissionItem
+Defined in: [models/permission.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L22)
 
 ## Properties
 
 ### selector
 
-• **selector**: `string`
+> **selector**: `string`
+
+Defined in: [models/permission.js:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L24)
 
 defaults to `id`
-
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L24)
 
 ***
 
 ### type
 
-• **type**: `string`
+> **type**: `string`
+
+Defined in: [models/permission.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L26)
 
 a couch db database like 'io.cozy.files'
-
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L26)
 
 ***
 
 ### values
 
-• **values**: `string`\[]
+> **values**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L25)
+Defined in: [models/permission.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L25)
 
 ***
 
 ### verbs
 
-• **verbs**: [`PermissionVerb`](../modules/models.permission.md#permissionverb)\[]
+> **verbs**: [`PermissionVerb`](../modules/models.permission.md#permissionverb)\[]
+
+Defined in: [models/permission.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L23)
 
 ALL, GET, PUT, PATCH, DELETE, POST…
-
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L23)

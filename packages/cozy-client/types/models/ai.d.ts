@@ -1,5 +1,4 @@
-export function extractText(client: CozyClient, fileBlob: Blob, fileMetadata: FileMetadata): Promise<string>;
-export function chatCompletion(client: CozyClient, messages: ChatMessage[], options?: ChatCompletionOptions): Promise<ChatCompletionResponse>;
+import CozyClient from '../CozyClient';
 export type FileMetadata = {
     /**
      * - File name
@@ -146,4 +145,75 @@ export type ChatCompletionOptions = {
      */
     frequency_penalty?: number;
 };
-import CozyClient from "../CozyClient";
+/**
+ * @typedef {object} FileMetadata
+ * @property {string} name - File name
+ * @property {string} mime - File MIME type
+ */
+/**
+ * @typedef {object} ChatMessage
+ * @property {string} role - Role of the message sender (e.g., 'system', 'user', 'assistant')
+ * @property {string} content - Content of the message
+ */
+/**
+ * @typedef {object} ChatCompletionMessage
+ * @property {string} content - Message content
+ * @property {string} role - Message role
+ * @property {*} [tool_calls] - Tool calls (if any)
+ * @property {*} [function_call] - Function call (if any)
+ */
+/**
+ * @typedef {object} ChatCompletionChoice
+ * @property {string} finish_reason - Reason for finishing
+ * @property {number} index - Choice index
+ * @property {ChatCompletionMessage} message - Message content
+ */
+/**
+ * @typedef {object} ChatCompletionUsage
+ * @property {number} completion_tokens - Number of tokens in completion
+ * @property {number} prompt_tokens - Number of tokens in prompt
+ * @property {number} total_tokens - Total tokens used
+ * @property {*} [completion_tokens_details] - Completion tokens details
+ * @property {*} [prompt_tokens_details] - Prompt tokens details
+ */
+/**
+ * @typedef {object} ChatCompletionResponse
+ * @property {string} id - Completion ID
+ * @property {number} created - Creation timestamp
+ * @property {string|null} model - Model used (may be null)
+ * @property {string} object - Object type
+ * @property {string|null} system_fingerprint - System fingerprint
+ * @property {ChatCompletionChoice[]} choices - Array of completion choices
+ * @property {ChatCompletionUsage} usage - Token usage statistics
+ * @property {string|null} [service_tier] - Service tier
+ * @property {*} [prompt_logprobs] - Prompt log probabilities
+ * @property {string} [extra] - Extra data (e.g., sources)
+ */
+/**
+ * @typedef {object} ChatCompletionOptions
+ * @property {boolean} [stream=false] - Whether to stream the response
+ * @property {string} [model] - Optional model to use
+ * @property {number} [temperature] - Temperature for randomness (0-2)
+ * @property {number} [top_p] - Top-p sampling
+ * @property {number} [max_tokens] - Maximum tokens to generate
+ * @property {number} [presence_penalty] - Presence penalty
+ * @property {number} [frequency_penalty] - Frequency penalty
+ */
+/**
+ * Extract text from a file using AI tools
+ *
+ * @param {CozyClient} client - Instance of CozyClient
+ * @param {Blob} fileBlob - File content as Blob
+ * @param {FileMetadata} fileMetadata - File metadata (name, mime)
+ * @returns {Promise<string>} Extracted text content
+ */
+export declare const extractText: (client: CozyClient, fileBlob: Blob, fileMetadata: FileMetadata) => Promise<string>;
+/**
+ * Generate AI chat completion
+ *
+ * @param {CozyClient} client - Instance of CozyClient
+ * @param {ChatMessage[]} messages - Array of message objects with role and content
+ * @param {ChatCompletionOptions} [options={}] - Additional options
+ * @returns {Promise<ChatCompletionResponse>} AI response following OpenAI chat completion format
+ */
+export declare const chatCompletion: (client: CozyClient, messages: ChatMessage[], options?: ChatCompletionOptions) => Promise<ChatCompletionResponse>;

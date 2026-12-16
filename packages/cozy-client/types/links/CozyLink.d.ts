@@ -1,5 +1,9 @@
 export default class CozyLink {
-    constructor(requestHandler: any, persistHandler: any);
+    /**
+     * @param {any} [requestHandler] - Replaces `request` when it is a function; any other value is ignored
+     * @param {any} [persistHandler] - Replaces `persistCozyData` when it is a function; any other value is ignored
+     */
+    constructor(requestHandler?: any, persistHandler?: any);
     /**
      * Request the given operation from the link
      *
@@ -29,6 +33,6 @@ export default class CozyLink {
      *
      * @returns {string|undefined}
      */
-    get name(): string;
+    get name(): string | undefined;
 }
-export function chain(links: any): any;
+export declare const chain: (links: any) => any;

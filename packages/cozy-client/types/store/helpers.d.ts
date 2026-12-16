@@ -1,1 +1,1 @@
-export function properId(doc: any): any;
+export declare const properId: (doc: any) => any;

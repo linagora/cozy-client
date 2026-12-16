@@ -1,3 +1,4 @@
-export namespace reactNativeInAppBrowser {
-    const InAppBrowser: {};
-}
+declare const reactNativeInAppBrowser: {
+    InAppBrowser: {};
+};
+export { reactNativeInAppBrowser };

@@ -1,6 +1,6 @@
 [cozy-client](../README.md) / models
 
-# Namespace: models
+# models
 
 ## Namespaces
 
@@ -31,18 +31,14 @@
 
 ### accounts
 
-• `Const` **accounts**: [`account`](models.account.md) = `account`
+> `const` **accounts**: [`account`](models.account.md) = `account`
 
-*Defined in*
-
-[packages/cozy-client/src/models/index.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L26)
+Defined in: [models/index.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L26)
 
 ***
 
 ### triggers
 
-• `Const` **triggers**: [`trigger`](models.trigger.md) = `trigger`
+> `const` **triggers**: [`trigger`](models.trigger.md) = `trigger`
 
-*Defined in*
-
-[packages/cozy-client/src/models/index.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L25)
+Defined in: [models/index.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L25)

@@ -1,12 +1,9 @@
-cozy-client
-
 # cozy-client
 
 ## Namespaces
 
 *   [manifest](modules/manifest.md)
 *   [models](modules/models.md)
-*   [useMutation](modules/useMutation.md)
 
 ## Classes
 
@@ -31,179 +28,415 @@ cozy-client
 *   [StackLink](classes/StackLink.md)
 *   [WebFlagshipLink](classes/WebFlagshipLink.md)
 
-## Properties
-
-### RealTimeQueries
-
-• **RealTimeQueries**: `MemoExoticComponent`<(`options`: { `doctype`: `string`  }) => `null`>
-
 ## Variables
-
-### MutationTypes
-
-• `Const` **MutationTypes**: `Object`
-
-*Type declaration*
-
-| Name | Type |
-| :------ | :------ |
-| `ADD_REFERENCED_BY` | `string` |
-| `ADD_REFERENCES_TO` | `string` |
-| `CREATE_DOCUMENT` | `string` |
-| `CREATE_DOCUMENTS` | `string` |
-| `DELETE_DOCUMENT` | `string` |
-| `DELETE_DOCUMENTS` | `string` |
-| `REMOVE_REFERENCED_BY` | `string` |
-| `REMOVE_REFERENCES_TO` | `string` |
-| `UPDATE_DOCUMENT` | `string` |
-| `UPDATE_DOCUMENTS` | `string` |
-| `UPLOAD_FILE` | `string` |
-
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:572](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L572)
-
-***
-
-### Mutations
-
-• `Const` **Mutations**: `Object`
-
-*Type declaration*
-
-| Name | Type |
-| :------ | :------ |
-| `addReferencedBy` | (`document`: `any`, `referencedDocuments`: `any`) => { `document`: `any` ; `mutationType`: `string` = MutationTypes.ADD_REFERENCED_BY; `referencedDocuments`: `any`  } |
-| `addReferencesTo` | (`document`: `any`, `referencedDocuments`: `any`) => { `document`: `any` ; `mutationType`: `string` = MutationTypes.ADD_REFERENCES_TO; `referencedDocuments`: `any`  } |
-| `createDocument` | (`document`: `any`) => { `document`: `any` ; `mutationType`: `string` = MutationTypes.CREATE_DOCUMENT } |
-| `createDocuments` | (`documents`: `any`) => { `documents`: `any` ; `mutationType`: `string` = MutationTypes.CREATE_DOCUMENTS } |
-| `deleteDocument` | (`document`: `any`) => { `document`: `any` ; `mutationType`: `string` = MutationTypes.DELETE_DOCUMENT } |
-| `deleteDocuments` | (`documents`: `any`) => { `documents`: `any` ; `mutationType`: `string` = MutationTypes.DELETE_DOCUMENTS } |
-| `removeReferencedBy` | (`document`: `any`, `referencedDocuments`: `any`) => { `document`: `any` ; `mutationType`: `string` = MutationTypes.REMOVE_REFERENCED_BY; `referencedDocuments`: `any`  } |
-| `removeReferencesTo` | (`document`: `any`, `referencedDocuments`: `any`) => { `document`: `any` ; `mutationType`: `string` = MutationTypes.REMOVE_REFERENCES_TO; `referencedDocuments`: `any`  } |
-| `updateDocument` | (`document`: `any`) => { `document`: `any` ; `mutationType`: `string` = MutationTypes.UPDATE_DOCUMENT } |
-| `updateDocuments` | (`documents`: `any`) => { `documents`: `any` ; `mutationType`: `string` = MutationTypes.UPDATE_DOCUMENTS } |
-| `uploadFile` | (`file`: `any`, `dirPath`: `any`) => { `dirPath`: `any` ; `file`: `any` ; `mutationType`: `string` = MutationTypes.UPLOAD_FILE } |
-
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:558](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L558)
-
-***
 
 ### defaultPerformanceApi
 
-• `Const` **defaultPerformanceApi**: `PerformanceAPI`
+> `const` **defaultPerformanceApi**: `PerformanceAPI`
 
-*Defined in*
-
-[packages/cozy-client/src/performances/defaultPerformanceApi.js:2](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/performances/defaultPerformanceApi.js#L2)
+Defined in: [performances/defaultPerformanceApi.js:2](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/performances/defaultPerformanceApi.js#L2)
 
 ***
 
 ### fetchPolicies
 
-• `Const` **fetchPolicies**: `Object`
+> `const` **fetchPolicies**: `object`
+
+Defined in: [policies.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/policies.js#L11)
 
 Use those fetch policies with `<Query />` to limit the number of re-fetch.
 
-**`example`**
+*Type Declaration*
+
+##### noFetch
+
+> **noFetch**: () => `boolean`
+
+Fetch policy that deactivates any fetching.
+
+*Returns*
+
+`boolean`
+
+##### olderThan
+
+> **olderThan**: (`delay`) => `Function`
+
+Returns a fetchPolicy that will only re-fetch queries that are older
+than `<delay>` ms.
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `delay` | `number` | Milliseconds since the query has been fetched |
+
+*Returns*
+
+`Function`
+
+Fetch policy to be used with `<Query />`
+
+*Example*
 
     import { fetchPolicies } from 'cozy-client'
     const olderThan30s = fetchPolicies.olderThan(30 * 1000)
     <Query fetchPolicy={olderThan30s} />
 
-*Type declaration*
-
-| Name | Type |
-| :------ | :------ |
-| `noFetch` | () => `boolean` |
-| `olderThan` | (`delay`: `number`) => `Function` |
-
-*Defined in*
-
-[packages/cozy-client/src/policies.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/policies.js#L11)
-
 ***
 
-### useMutation
+### Mutations
 
-• `Const` **useMutation**: `Object`
+> `const` **Mutations**: `object`
 
-#### Call signature
+Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L562)
 
-▸ (`__namedParameters?`): `UseMutationReturnValue`
+*Type Declaration*
 
-This hook manages the state during the saving of a document
+##### addReferencedBy
+
+> **addReferencedBy**: (`document`, `referencedDocuments`) => `object`
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `__namedParameters` | `Object` |
-| `__namedParameters.onError` | `any` |
-| `__namedParameters.onSuccess` | `any` |
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+| `referencedDocuments` | `any` |
 
 *Returns*
 
-`UseMutationReturnValue`
+`object`
 
-*Type declaration*
+###### document
 
-| Name | Type |
-| :------ | :------ |
-| `propTypes` | { `onError`: `Requireable`<(...`args`: `any`\[]) => `any`> = PropTypes.func; `onSuccess`: `Requireable`<(...`args`: `any`\[]) => `any`> = PropTypes.func } |
-| `propTypes.onError` | `Requireable`<(...`args`: `any`\[]) => `any`> |
-| `propTypes.onSuccess` | `Requireable`<(...`args`: `any`\[]) => `any`> |
+> **document**: `any`
 
-*Defined in*
+###### mutationType
 
-[packages/cozy-client/src/hooks/useMutation.jsx:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useMutation.jsx#L11)
+> **mutationType**: `string` = `MutationTypes.ADD_REFERENCED_BY`
+
+###### referencedDocuments
+
+> **referencedDocuments**: `any`
+
+##### addReferencesTo
+
+> **addReferencesTo**: (`document`, `referencedDocuments`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+| `referencedDocuments` | `any` |
+
+*Returns*
+
+`object`
+
+###### document
+
+> **document**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.ADD_REFERENCES_TO`
+
+###### referencedDocuments
+
+> **referencedDocuments**: `any`
+
+##### createDocument
+
+> **createDocument**: (`document`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+
+*Returns*
+
+`object`
+
+###### document
+
+> **document**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.CREATE_DOCUMENT`
+
+##### createDocuments
+
+> **createDocuments**: (`documents`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `documents` | `any` |
+
+*Returns*
+
+`object`
+
+###### documents
+
+> **documents**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.CREATE_DOCUMENTS`
+
+##### deleteDocument
+
+> **deleteDocument**: (`document`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+
+*Returns*
+
+`object`
+
+###### document
+
+> **document**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.DELETE_DOCUMENT`
+
+##### deleteDocuments
+
+> **deleteDocuments**: (`documents`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `documents` | `any` |
+
+*Returns*
+
+`object`
+
+###### documents
+
+> **documents**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.DELETE_DOCUMENTS`
+
+##### removeReferencedBy
+
+> **removeReferencedBy**: (`document`, `referencedDocuments`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+| `referencedDocuments` | `any` |
+
+*Returns*
+
+`object`
+
+###### document
+
+> **document**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.REMOVE_REFERENCED_BY`
+
+###### referencedDocuments
+
+> **referencedDocuments**: `any`
+
+##### removeReferencesTo
+
+> **removeReferencesTo**: (`document`, `referencedDocuments`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+| `referencedDocuments` | `any` |
+
+*Returns*
+
+`object`
+
+###### document
+
+> **document**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.REMOVE_REFERENCES_TO`
+
+###### referencedDocuments
+
+> **referencedDocuments**: `any`
+
+##### updateDocument
+
+> **updateDocument**: (`document`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+
+*Returns*
+
+`object`
+
+###### document
+
+> **document**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.UPDATE_DOCUMENT`
+
+##### updateDocuments
+
+> **updateDocuments**: (`documents`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `documents` | `any` |
+
+*Returns*
+
+`object`
+
+###### documents
+
+> **documents**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.UPDATE_DOCUMENTS`
+
+##### uploadFile
+
+> **uploadFile**: (`file`, `dirPath`) => `object`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `file` | `any` |
+| `dirPath` | `any` |
+
+*Returns*
+
+`object`
+
+###### dirPath
+
+> **dirPath**: `any`
+
+###### file
+
+> **file**: `any`
+
+###### mutationType
+
+> **mutationType**: `string` = `MutationTypes.UPLOAD_FILE`
+
+***
+
+### MutationTypes
+
+> `const` **MutationTypes**: `object`
+
+Defined in: [queries/dsl.js:576](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L576)
+
+*Type Declaration*
+
+##### ADD_REFERENCED_BY
+
+> **ADD_REFERENCED_BY**: `string`
+
+##### ADD_REFERENCES_TO
+
+> **ADD_REFERENCES_TO**: `string`
+
+##### CREATE_DOCUMENT
+
+> **CREATE_DOCUMENT**: `string`
+
+##### CREATE_DOCUMENTS
+
+> **CREATE_DOCUMENTS**: `string`
+
+##### DELETE_DOCUMENT
+
+> **DELETE_DOCUMENT**: `string`
+
+##### DELETE_DOCUMENTS
+
+> **DELETE_DOCUMENTS**: `string`
+
+##### REMOVE_REFERENCED_BY
+
+> **REMOVE_REFERENCED_BY**: `string`
+
+##### REMOVE_REFERENCES_TO
+
+> **REMOVE_REFERENCES_TO**: `string`
+
+##### UPDATE_DOCUMENT
+
+> **UPDATE_DOCUMENT**: `string`
+
+##### UPDATE_DOCUMENTS
+
+> **UPDATE_DOCUMENTS**: `string`
+
+##### UPLOAD_FILE
+
+> **UPLOAD_FILE**: `string`
+
+***
+
+### RealTimeQueries
+
+> **RealTimeQueries**: `MemoExoticComponent`<(`options`) => `null`>
+
+Defined in: [RealTimeQueries.jsx:64](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/RealTimeQueries.jsx#L64)
 
 ***
 
 ### webPerformanceApi
 
-• `Const` **webPerformanceApi**: `PerformanceAPI`
+> `const` **webPerformanceApi**: `PerformanceAPI`
 
-*Defined in*
-
-[packages/cozy-client/src/performances/webPerformanceApi.js:42](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/performances/webPerformanceApi.js#L42)
+Defined in: [performances/webPerformanceApi.js:42](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/performances/webPerformanceApi.js#L42)
 
 ## Functions
 
-### Q
+### cancelable()
 
-▸ **Q**(`doctype`): [`QueryDefinition`](classes/QueryDefinition.md)
+> **cancelable**(`promise`): `CancelablePromise`
 
-Helper to create a QueryDefinition. Recommended way to create
-query definitions.
-
-**`example`**
-
-    import { Q } from 'cozy-client'
-
-    const qDef = Q('io.cozy.todos').where({ _id: '1234' })
-
-*Parameters*
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `doctype` | `string` | Doctype of the query definition |
-
-*Returns*
-
-[`QueryDefinition`](classes/QueryDefinition.md)
-
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:433](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L433)
-
-***
-
-### cancelable
-
-▸ **cancelable**(`promise`): `CancelablePromise`
+Defined in: [utils.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L18)
 
 Wraps a promise so that it can be canceled
 
@@ -211,8 +444,8 @@ Rejects with canceled: true as soon as cancel is called
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `promise` | `Promise`<`any`> | Promise |
 
 *Returns*
@@ -221,15 +454,13 @@ Rejects with canceled: true as soon as cancel is called
 
 *   Promise with .cancel method
 
-*Defined in*
-
-[packages/cozy-client/src/utils.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L17)
-
 ***
 
-### createFakeClient
+### createFakeClient()
 
-▸ **createFakeClient**(`options?`): [`CozyClient`](classes/CozyClient.md)
+> **createFakeClient**(`options?`): [`CozyClient`](classes/CozyClient.md)
+
+Defined in: [mock.js:92](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/mock.js#L92)
 
 Creates a client with pre-filled store
 This can be useful for demo in documentation (e.g. storybook)
@@ -239,27 +470,25 @@ This can be useful for demo in documentation (e.g. storybook)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `options` | `Object` | Options |
-| `options.clientFunctions` | `any` | - |
-| `options.clientOptions` | `any` | - |
-| `options.queries` | `any` | - |
-| `options.remote` | `any` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `clientFunctions?`: `any`; `clientOptions?`: `any`; `queries?`: `any`; `remote?`: `any`; } | Options |
+| `options.clientFunctions?` | `any` | Functions to overide client functions useful for testing |
+| `options.clientOptions?` | `any` | Options passed to the client |
+| `options.queries?` | `any` | Prefill queries inside the store |
+| `options.remote?` | `any` | Mock data from the server |
 
 *Returns*
 
 [`CozyClient`](classes/CozyClient.md)
 
-*Defined in*
-
-[packages/cozy-client/src/mock.js:92](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/mock.js#L92)
-
 ***
 
-### createMockClient
+### createMockClient()
 
-▸ **createMockClient**(`options?`): [`CozyClient`](classes/CozyClient.md)
+> **createMockClient**(`options?`): [`CozyClient`](classes/CozyClient.md)
+
+Defined in: [mock.js:48](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/mock.js#L48)
 
 Creates a client suitable for use in tests
 
@@ -268,27 +497,25 @@ Creates a client suitable for use in tests
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `options` | `Object` | Options |
-| `options.clientFunctions` | `any` | - |
-| `options.clientOptions` | `any` | - |
-| `options.queries` | `any` | - |
-| `options.remote` | `any` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `clientFunctions?`: `any`; `clientOptions?`: `any`; `queries?`: `any`; `remote?`: `any`; } | Options |
+| `options.clientFunctions?` | `any` | Functions to overide client functions |
+| `options.clientOptions?` | `any` | Options passed to the client |
+| `options.queries?` | `any` | Prefill queries inside the store |
+| `options.remote?` | `any` | Mock data from the server |
 
 *Returns*
 
 [`CozyClient`](classes/CozyClient.md)
 
-*Defined in*
-
-[packages/cozy-client/src/mock.js:48](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/mock.js#L48)
-
 ***
 
-### deconstructCozyWebLinkWithSlug
+### deconstructCozyWebLinkWithSlug()
 
-▸ **deconstructCozyWebLinkWithSlug**(`webLink`, `subDomainType?`): `CozyLinkData`
+> **deconstructCozyWebLinkWithSlug**(`webLink`, `subDomainType?`): `CozyLinkData`
+
+Defined in: [helpers/urlHelper.js:64](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L64)
 
 Deconstruct the given link in order to retrieve useful data like Cozy's name, domain, or slug
 
@@ -296,10 +523,10 @@ The given link MUST contain a slug
 
 *Parameters*
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
 | `webLink` | `string` | `undefined` | link to deconstruct. It should be a link from a Cozy and containing a slug |
-| `subDomainType` | `SubdomainType` | `'flat'` | - |
+| `subDomainType?` | `SubdomainType` | `'flat'` | whether the cozy is using flat or nested subdomains. |
 
 *Returns*
 
@@ -307,24 +534,20 @@ The given link MUST contain a slug
 
 Deconstructed link
 
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:64](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L64)
-
 ***
 
-### deconstructRedirectLink
+### deconstructRedirectLink()
 
-▸ **deconstructRedirectLink**(`redirectLink`): `RedirectLinkData`
+> **deconstructRedirectLink**(`redirectLink`): `RedirectLinkData`
+
+Defined in: [helpers/urlHelper.js:131](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L131)
 
 Deconstruct the given redirect link in order to retrieve slug, pathname and hash
 
-**`throws`** {InvalidRedirectLinkError} Thrown when the slug is invalid or the hash is not a path inside the app (it must start with a single '/', also once dot segments are resolved, and contain no backslash, tab or newline)
-
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `redirectLink` | `string` | redirect link to deconstruct (i.e. 'drive/public/#/folder/SOME_ID') |
 
 *Returns*
@@ -333,130 +556,122 @@ Deconstruct the given redirect link in order to retrieve slug, pathname and hash
 
 Deconstructed link
 
-*Defined in*
+*Throws*
 
-[packages/cozy-client/src/helpers/urlHelper.js:131](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L131)
+Thrown when the slug is invalid or the hash is not a path inside the app (it must start with a single '/', also once dot segments are resolved, and contain no backslash, tab or newline)
 
 ***
 
-### dehydrate
+### dehydrate()
 
-▸ **dehydrate**(`document`): `Object`
+> **dehydrate**(`document`): `object`
+
+Defined in: [helpers/dehydrateHelper.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/dehydrateHelper.js#L3)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `document` | `any` |
 
 *Returns*
 
-`Object`
-
-*Defined in*
-
-[packages/cozy-client/src/helpers/dehydrateHelper.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/dehydrateHelper.js#L3)
+`object`
 
 ***
 
-### dispatchCreate
+### dispatchCreate()
 
-▸ **dispatchCreate**(`client`, `doctype`, `couchDBDoc`, `options?`): `Promise`<`void`>
+> **dispatchCreate**(`client`, `doctype`, `couchDBDoc`, `options?`): `Promise`<`void`>
+
+Defined in: [store/realtime.js:80](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L80)
 
 Dispatches a create action for a document to update CozyClient store from realtime callbacks.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `client` | `any` | CozyClient instance |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `client` | [`CozyClient`](classes/CozyClient.md) | CozyClient instance |
 | `doctype` | `string` | Doctype of the document to create |
 | `couchDBDoc` | `CouchDBDocument` | Document to create |
-| `options` | `DispatchOptions` | - |
+| `options?` | `DispatchOptions` | Options |
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/store/realtime.js:80](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L80)
-
 ***
 
-### dispatchDelete
+### dispatchDelete()
 
-▸ **dispatchDelete**(`client`, `doctype`, `couchDBDoc`, `options?`): `Promise`<`void`>
+> **dispatchDelete**(`client`, `doctype`, `couchDBDoc`, `options?`): `Promise`<`void`>
+
+Defined in: [store/realtime.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L124)
 
 Dispatches a delete action for a document to update CozyClient store from realtime callbacks.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `client` | `any` | CozyClient instance |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `client` | [`CozyClient`](classes/CozyClient.md) | CozyClient instance |
 | `doctype` | `string` | Doctype of the document to create |
 | `couchDBDoc` | `CouchDBDocument` | Document to create |
-| `options` | `DispatchOptions` | - |
+| `options?` | `DispatchOptions` | Options |
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/store/realtime.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L124)
-
 ***
 
-### dispatchUpdate
+### dispatchUpdate()
 
-▸ **dispatchUpdate**(`client`, `doctype`, `couchDBDoc`, `options?`): `Promise`<`void`>
+> **dispatchUpdate**(`client`, `doctype`, `couchDBDoc`, `options?`): `Promise`<`void`>
+
+Defined in: [store/realtime.js:102](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L102)
 
 Dispatches a update action for a document to update CozyClient store from realtime callbacks.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `client` | `any` | CozyClient instance |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `client` | [`CozyClient`](classes/CozyClient.md) | CozyClient instance |
 | `doctype` | `string` | Doctype of the document to create |
 | `couchDBDoc` | `CouchDBDocument` | Document to create |
-| `options` | `DispatchOptions` | - |
+| `options?` | `DispatchOptions` | Options |
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/store/realtime.js:102](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L102)
-
 ***
 
-### ensureFirstSlash
+### ensureFirstSlash()
 
-▸ **ensureFirstSlash**(`path`): `any`
+> **ensureFirstSlash**(`path`): `any`
+
+Defined in: [helpers/urlHelper.js:1](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L1)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `path` | `any` |
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:1](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L1)
-
 ***
 
-### fetchRegistrationDetails
+### fetchRegistrationDetails()
 
-▸ **fetchRegistrationDetails**(`url`): `Promise`<`RegistrationDetails`>
+> **fetchRegistrationDetails**(`url`): `Promise`<`RegistrationDetails`>
+
+Defined in: [helpers/urlHelper.js:434](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L434)
 
 registrationDetails - Get the root URL and prelogin info of a Cozy from more
 precise ones
@@ -502,8 +717,8 @@ const details = await fetchRegistrationDetails(new URL(`https://alice.someoidcpa
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `url` | `URL` | The URL from which we'll try to get the root Cozy URL |
 
 *Returns*
@@ -512,15 +727,13 @@ const details = await fetchRegistrationDetails(new URL(`https://alice.someoidcpa
 
 The root Cozy URL
 
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:434](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L434)
-
 ***
 
-### generateWebLink
+### generateWebLink()
 
-▸ **generateWebLink**(`options`): `string`
+> **generateWebLink**(`options`): `string`
+
+Defined in: [helpers/urlHelper.js:27](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L27)
 
 generateWebLink - Construct a link to a web app
 
@@ -531,15 +744,15 @@ example.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `options` | `Object` | Object of options |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options` | { `cozyUrl`: `string`; `hash?`: `string`; `pathname?`: `string`; `searchParams?`: `any`\[]; `slug?`: `string`; `subDomainType?`: `string`; } | Object of options |
 | `options.cozyUrl` | `string` | Base URL of the cozy, eg. cozy.tools or test.mycozy.cloud |
-| `options.hash` | `string` | - |
-| `options.pathname` | `string` | - |
-| `options.searchParams` | `any`\[] | - |
-| `options.slug` | `string` | - |
-| `options.subDomainType` | `string` | - |
+| `options.hash?` | `string` | Path inside the app, eg. /files/test.jpg |
+| `options.pathname?` | `string` | Path to a specific part of the app, eg. /public |
+| `options.searchParams?` | `any`\[] | Array of search parameters as \[key, value] arrays, eg. \['username', 'bob'] |
+| `options.slug?` | `string` | Slug of the app |
+| `options.subDomainType?` | `string` | Whether the cozy is using flat or nested subdomains. Defaults to flat. |
 
 *Returns*
 
@@ -547,40 +760,36 @@ example.
 
 Generated URL
 
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:27](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L27)
-
 ***
 
-### getDoctypeFromOperation
+### getDoctypeFromOperation()
 
-▸ **getDoctypeFromOperation**(`operation`): `any`
+> **getDoctypeFromOperation**(`operation`): `any`
+
+Defined in: [queries/dsl.js:534](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L534)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `operation` | `any` |
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:530](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L530)
-
 ***
 
-### getQueryFromState
+### getQueryFromState()
 
-▸ **getQueryFromState**(`state`, `queryId`): `any`
+> **getQueryFromState**(`state`, `queryId`): `any`
+
+Defined in: [store/stateHelpers.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/stateHelpers.js#L22)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `state` | `any` |
 | `queryId` | `any` |
 
@@ -588,23 +797,21 @@ Generated URL
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/store/stateHelpers.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/stateHelpers.js#L22)
-
 ***
 
-### getReferencedBy
+### getReferencedBy()
 
-▸ **getReferencedBy**(`file`, `referencedBy`): `Reference`\[]
+> **getReferencedBy**(`file`, `referencedBy`): `Reference`\[]
+
+Defined in: [associations/helpers.js:134](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L134)
 
 Get array of reference by an specific doctype
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](modules/models.paper.md#iocozyfile) | io.cozy.files document |
 | `referencedBy` | `string` | Doctype where document is referenced |
 
 *Returns*
@@ -613,23 +820,21 @@ Get array of reference by an specific doctype
 
 Array of references found
 
-*Defined in*
-
-[packages/cozy-client/src/associations/helpers.js:134](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L134)
-
 ***
 
-### getReferencedById
+### getReferencedById()
 
-▸ **getReferencedById**(`file`, `referencedBy`, `referencedId`): `Reference`\[]
+> **getReferencedById**(`file`, `referencedBy`, `referencedId`): `Reference`\[]
+
+Defined in: [associations/helpers.js:148](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L148)
 
 Get array of reference by an specific doctype and a specific Id of that reference
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](modules/models.paper.md#iocozyfile) | io.cozy.files document |
 | `referencedBy` | `string` | Doctype where document is referenced |
 | `referencedId` | `string` | Id of the referenced document |
 
@@ -639,59 +844,53 @@ Get array of reference by an specific doctype and a specific Id of that referenc
 
 Array of the reference found
 
-*Defined in*
-
-[packages/cozy-client/src/associations/helpers.js:148](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L148)
-
 ***
 
-### hasQueriesBeenLoaded
+### hasQueriesBeenLoaded()
 
-▸ **hasQueriesBeenLoaded**(`queriesResults`): `boolean`
+> **hasQueriesBeenLoaded**(`queriesResults`): `boolean`
+
+Defined in: [utils.js:68](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L68)
 
 Returns whether queries have been loaded at least once
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `queriesResults` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/utils.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L67)
-
 ***
 
-### hasQueryBeenLoaded
+### hasQueryBeenLoaded()
 
-▸ **hasQueryBeenLoaded**(`col`): `any`
+> **hasQueryBeenLoaded**(`col`): `any`
+
+Defined in: [utils.js:52](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L52)
 
 Returns whether a query has been loaded at least once
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `col` | `any` |
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/utils.js:51](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L51)
-
 ***
 
-### isInAppPath
+### isInAppPath()
 
-▸ **isInAppPath**(`path`): `boolean`
+> **isInAppPath**(`path`): `boolean`
+
+Defined in: [helpers/urlHelper.js:110](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L110)
 
 Check that a path taken from a URL (a query parameter, the hash of a
 redirect link) stays inside the app once given to a router's navigate()
@@ -703,8 +902,8 @@ and '/\host' to another origin, and URL parsing drops tabs and newlines
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `path` | `any` | Path to check |
 
 *Returns*
@@ -713,68 +912,62 @@ and '/\host' to another origin, and URL parsing drops tabs and newlines
 
 true if the path is a non-empty string that stays inside the app, false otherwise (including an empty or missing path)
 
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:110](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L110)
-
 ***
 
-### isQueriesLoading
+### isQueriesLoading()
 
-▸ **isQueriesLoading**(`queriesResults`): `boolean`
+> **isQueriesLoading**(`queriesResults`): `boolean`
+
+Defined in: [utils.js:59](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L59)
 
 Returns whether the result of queries are loading
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `queriesResults` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/utils.js:58](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L58)
-
 ***
 
-### isQueryLoading
+### isQueryLoading()
 
-▸ **isQueryLoading**(`col`): `boolean`
+> **isQueryLoading**(`col`): `boolean`
+
+Defined in: [utils.js:41](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L41)
 
 Returns whether the result of a query (given via queryConnect or Query)
 is loading.
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `col` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/utils.js:40](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/utils.js#L40)
-
 ***
 
-### isReferencedBy
+### isReferencedBy()
 
-▸ **isReferencedBy**(`file`, `referencedBy`): `boolean`
+> **isReferencedBy**(`file`, `referencedBy`): `boolean`
+
+Defined in: [associations/helpers.js:102](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L102)
 
 Checks if the file is referenced by a specific doctype
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](modules/models.paper.md#iocozyfile) | io.cozy.files document |
 | `referencedBy` | `string` | Doctype where document is referenced |
 
 *Returns*
@@ -783,23 +976,21 @@ Checks if the file is referenced by a specific doctype
 
 If a reference is found
 
-*Defined in*
-
-[packages/cozy-client/src/associations/helpers.js:102](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L102)
-
 ***
 
-### isReferencedById
+### isReferencedById()
 
-▸ **isReferencedById**(`file`, `referencedBy`, `referencedId`): `boolean`
+> **isReferencedById**(`file`, `referencedBy`, `referencedId`): `boolean`
+
+Defined in: [associations/helpers.js:117](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L117)
 
 Checks if the file is referenced by a specific doctype and a specific Id of that reference
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `file` | `IOCozyFile` | io.cozy.files document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | [`IOCozyFile`](modules/models.paper.md#iocozyfile) | io.cozy.files document |
 | `referencedBy` | `string` | Doctype where document is referenced |
 | `referencedId` | `string` | Id of the referenced document |
 
@@ -809,24 +1000,45 @@ Checks if the file is referenced by a specific doctype and a specific Id of that
 
 If a reference is found
 
-*Defined in*
-
-[packages/cozy-client/src/associations/helpers.js:117](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/helpers.js#L117)
-
 ***
 
-### queryConnect
+### Q()
 
-▸ **queryConnect**(`querySpecs`): `Function`
+> **Q**(`doctype`): [`QueryDefinition`](classes/QueryDefinition.md)
 
-**`function`**
+Defined in: [queries/dsl.js:437](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L437)
 
-**`description`** HOC creator to connect component to several queries in a declarative manner
+Helper to create a QueryDefinition. Recommended way to create
+query definitions.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doctype` | `string` | Doctype of the query definition |
+
+*Returns*
+
+[`QueryDefinition`](classes/QueryDefinition.md)
+
+*Example*
+
+    import { Q } from 'cozy-client'
+
+    const qDef = Q('io.cozy.todos').where({ _id: '1234' })
+
+***
+
+### queryConnect()
+
+> **queryConnect**(`querySpecs`): `Function`
+
+Defined in: [hoc.jsx:74](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hoc.jsx#L74)
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `querySpecs` | `any` | Definition of the queries |
 
 *Returns*
@@ -835,69 +1047,67 @@ If a reference is found
 
 *   HOC to apply to a component
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/hoc.jsx:74](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hoc.jsx#L74)
+HOC creator to connect component to several queries in a declarative manner
 
 ***
 
-### queryConnectFlat
+### queryConnectFlat()
 
-▸ **queryConnectFlat**(`querySpecs`): `Function`
+> **queryConnectFlat**(`querySpecs`): `Function`
 
-**`function`**
+Defined in: [hoc.jsx:90](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hoc.jsx#L90)
 
-**`description`** HOC creator to connect component to several queries in a declarative manner
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `querySpecs` | `any` | Definition of the queries |
+
+*Returns*
+
+`Function`
+
+*   HOC to apply to a component
+
+*Description*
+
+HOC creator to connect component to several queries in a declarative manner
 The only difference with queryConnect is that it does not wrap the component in N component
 if there are N queries, only 1 extra level of nesting is introduced.
 
-*Parameters*
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `querySpecs` | `any` | Definition of the queries |
-
-*Returns*
-
-`Function`
-
-*   HOC to apply to a component
-
-*Defined in*
-
-[packages/cozy-client/src/hoc.jsx:90](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hoc.jsx#L90)
-
 ***
 
-### resolveForceLink
+### resolveForceLink()
 
-▸ **resolveForceLink**(`options`): `string`
+> **resolveForceLink**(`options?`): `string`
+
+Defined in: [links/forceLink.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/forceLink.js#L18)
+
+**`Internal`**
 
 Resolves the effective forceLink target, mapping the deprecated forceStack option onto forceLink:'stack'.
 
-**`internal`**
-
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `options` | `Object` |
-| `options.forceLink?` | `string` |
-| `options.forceStack?` | `boolean` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `forceLink?`: `string`; `forceStack?`: `boolean`; } | Query options |
+| `options.forceLink?` | `string` | - |
+| `options.forceStack?` | `boolean` | - |
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/links/forceLink.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/forceLink.js#L18)
-
 ***
 
-### rootCozyUrl
+### rootCozyUrl()
 
-▸ **rootCozyUrl**(`url`): `Promise`<`URL`>
+> **rootCozyUrl**(`url`): `Promise`<`URL`>
+
+Defined in: [helpers/urlHelper.js:305](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L305)
 
 rootCozyUrl - Get the root URL of a Cozy from more precise ones
 
@@ -937,8 +1147,8 @@ const rootCozyUrl = await rootCozyUrl(new URL(userInput))
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `url` | `URL` | The URL from which we'll try to get the root Cozy URL |
 
 *Returns*
@@ -947,86 +1157,87 @@ const rootCozyUrl = await rootCozyUrl(new URL(userInput))
 
 The root Cozy URL
 
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:305](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L305)
-
 ***
 
-### useAppLinkWithStoreFallback
+### useAppLinkWithStoreFallback()
 
-▸ **useAppLinkWithStoreFallback**(`slug`, `client`, `path?`): `Object`
+> **useAppLinkWithStoreFallback**(`slug`, `client`, `path?`): `object`
+
+Defined in: [hooks/useAppLinkWithStoreFallback.jsx:9](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useAppLinkWithStoreFallback.jsx#L9)
 
 *Parameters*
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
 | `slug` | `any` | `undefined` |
 | `client` | `any` | `undefined` |
-| `path` | `string` | `''` |
+| `path?` | `string` | `''` |
 
 *Returns*
 
-`Object`
+`object`
 
-| Name | Type |
-| :------ | :------ |
-| `fetchStatus` | `string` |
-| `isInstalled` | `boolean` |
-| `url` | `any` |
+##### fetchStatus
 
-*Defined in*
+> **fetchStatus**: `string`
 
-[packages/cozy-client/src/hooks/useAppLinkWithStoreFallback.jsx:9](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useAppLinkWithStoreFallback.jsx#L9)
+##### isInstalled
+
+> **isInstalled**: `boolean`
+
+##### url
+
+> **url**: `any`
 
 ***
 
-### useAppsInMaintenance
+### useAppsInMaintenance()
 
-▸ **useAppsInMaintenance**(): `"io.cozy.apps"`\[]
+> **useAppsInMaintenance**(): `AppInMaintenance`\[]
+
+Defined in: [hooks/useAppsInMaintenance.jsx:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useAppsInMaintenance.jsx#L18)
 
 Returns all apps in maintenance
 
 *Returns*
 
-`"io.cozy.apps"`\[]
+`AppInMaintenance`\[]
 
 An array with all apps in maintenance
 
-*Defined in*
-
-[packages/cozy-client/src/hooks/useAppsInMaintenance.jsx:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useAppsInMaintenance.jsx#L12)
-
 ***
 
-### useCapabilities
+### useCapabilities()
 
-▸ **useCapabilities**(`client`): `Object`
+> **useCapabilities**(`client`): `object`
+
+Defined in: [hooks/useCapabilities.jsx:5](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useCapabilities.jsx#L5)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `client` | `any` |
 
 *Returns*
 
-`Object`
+`object`
 
-| Name | Type |
-| :------ | :------ |
-| `capabilities` | `undefined` |
-| `fetchStatus` | `string` |
+##### capabilities
 
-*Defined in*
+> **capabilities**: `undefined`
 
-[packages/cozy-client/src/hooks/useCapabilities.jsx:5](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useCapabilities.jsx#L5)
+##### fetchStatus
+
+> **fetchStatus**: `string`
 
 ***
 
-### useClient
+### useClient()
 
-▸ **useClient**(): [`CozyClient`](classes/CozyClient.md)
+> **useClient**(): [`CozyClient`](classes/CozyClient.md)
+
+Defined in: [hooks/useClient.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useClient.js#L10)
 
 Returns the cozy client from the context
 
@@ -1036,59 +1247,59 @@ Returns the cozy client from the context
 
 *   Current cozy client
 
-*Defined in*
-
-[packages/cozy-client/src/hooks/useClient.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useClient.js#L10)
-
 ***
 
-### useFetchHomeShortcuts
+### useFetchHomeShortcuts()
 
-▸ **useFetchHomeShortcuts**(): `any`\[]
+> **useFetchHomeShortcuts**(): `any`\[]
+
+Defined in: [hooks/useFetchHomeShortcuts.jsx:7](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useFetchHomeShortcuts.jsx#L7)
 
 *Returns*
 
 `any`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/hooks/useFetchHomeShortcuts.jsx:7](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useFetchHomeShortcuts.jsx#L7)
-
 ***
 
-### useFetchShortcut
+### useFetchShortcut()
 
-▸ **useFetchShortcut**(`client`, `id`, `driveId`): `Object`
+> **useFetchShortcut**(`client`, `id`, `driveId?`): `object`
+
+Defined in: [hooks/useFetchShortcut.jsx:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useFetchShortcut.jsx#L24)
 
 Fetch a shortcut and the icon to display for it.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](classes/CozyClient.md) | A CozyClient instance |
 | `id` | `string` | The shortcut file id |
-| `driveId` | `string` | - |
+| `driveId?` | `string` | Id of the shared drive the shortcut belongs to |
 
 *Returns*
 
-`Object`
+`object`
 
-| Name | Type |
-| :------ | :------ |
-| `fetchStatus` | `string` |
-| `shortcutImg` | `any` |
-| `shortcutInfos` | `any` |
+##### fetchStatus
 
-*Defined in*
+> **fetchStatus**: `string`
 
-[packages/cozy-client/src/hooks/useFetchShortcut.jsx:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useFetchShortcut.jsx#L16)
+##### shortcutImg
+
+> **shortcutImg**: `any`
+
+##### shortcutInfos
+
+> **shortcutInfos**: `any`
 
 ***
 
-### useInstanceInfo
+### useInstanceInfo()
 
-▸ **useInstanceInfo**(): `InstanceInfo`
+> **useInstanceInfo**(): `InstanceInfo`
+
+Defined in: [hooks/useInstanceInfo.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useInstanceInfo.js#L11)
 
 Retrieve intance info like context, uuid, disk usage etc
 
@@ -1096,65 +1307,81 @@ Retrieve intance info like context, uuid, disk usage etc
 
 `InstanceInfo`
 
-*Defined in*
-
-[packages/cozy-client/src/hooks/useInstanceInfo.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useInstanceInfo.js#L11)
-
 ***
 
-### useQueries
+### useMutation()
 
-▸ **useQueries**(`querySpecs`): `Object`
+> **useMutation**(`__namedParameters?`): `UseMutationReturnValue`
+
+Defined in: [hooks/useMutation.jsx:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useMutation.jsx#L11)
+
+This hook manages the state during the saving of a document
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters?` | { `onError?`: `any`; `onSuccess?`: `any`; } |
+| `__namedParameters.onError?` | `any` |
+| `__namedParameters.onSuccess?` | `any` |
+
+*Returns*
+
+`UseMutationReturnValue`
+
+***
+
+### useQueries()
+
+> **useQueries**(`querySpecs`): `object`
+
+Defined in: [hooks/useQuery.js:95](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useQuery.js#L95)
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
 | `querySpecs` | `any` |
 
 *Returns*
 
-`Object`
-
-*Defined in*
-
-[packages/cozy-client/src/hooks/useQuery.js:95](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useQuery.js#L95)
+`object`
 
 ***
 
-### useQuery
+### useQuery()
 
-▸ **useQuery**(`queryDefinition`, `options`): `UseQueryReturnValue`
+> **useQuery**(`queryDefinition`, `options`): `UseQueryReturnValue`
+
+Defined in: [hooks/useQuery.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useQuery.js#L30)
 
 Fetches a queryDefinition and returns the queryState
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `queryDefinition` | [`QueryDefinition`](classes/QueryDefinition.md) | () => [`QueryDefinition`](classes/QueryDefinition.md) | Definition created with Q() |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `queryDefinition` | [`QueryDefinition`](classes/QueryDefinition.md) | (() => [`QueryDefinition`](classes/QueryDefinition.md)) | Definition created with Q() |
 | `options` | `QueryOptions` | Options created with Q() |
 
 *Returns*
 
 `UseQueryReturnValue`
 
-*Defined in*
-
-[packages/cozy-client/src/hooks/useQuery.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useQuery.js#L30)
-
 ***
 
-### useQueryAll
+### useQueryAll()
 
-▸ **useQueryAll**(`queryDefinition`, `options`): `UseQueryReturnValue`
+> **useQueryAll**(`queryDefinition`, `options`): `UseQueryReturnValue`
+
+Defined in: [hooks/useQueryAll.jsx:14](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useQueryAll.jsx#L14)
 
 Fetches a queryDefinition and run fetchMore on the query until the query is fully loaded
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `queryDefinition` | [`QueryDefinition`](classes/QueryDefinition.md) | Definition created with Q() |
 | `options` | `QueryOptions` | Options created with Q() |
 
@@ -1162,15 +1389,13 @@ Fetches a queryDefinition and run fetchMore on the query until the query is full
 
 `UseQueryReturnValue`
 
-*Defined in*
-
-[packages/cozy-client/src/hooks/useQueryAll.jsx:14](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useQueryAll.jsx#L14)
-
 ***
 
-### useSettings
+### useSettings()
 
-▸ **useSettings**<`T`>(`slug`, `keys`): `UseSettingsReturnValue`<`T`>
+> **useSettings**<`T`>(`slug`, `keys`): `UseSettingsReturnValue`<`T`>
+
+Defined in: [hooks/useSetting.js:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useSetting.js#L24)
 
 Query the cozy-app settings corresponding to the given slug and
 return:
@@ -1180,16 +1405,16 @@ return:
 *   the query that manages the state during the fetching of the setting
 *   the mutation that manages the state during the saving of the setting
 
-#### Type parameters
+*Type Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends `string` |
+| Type Parameter | Description |
+| ------ | ------ |
+| <a id="type-parameter-t"></a> `T` *extends* `string` |  |
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `slug` | `string` | the cozy-app's slug containing the setting (special cases are: 'instance' for global settings and 'passwords' for bitwarden settings) |
 | `keys` | `T`\[] | The name of the setting to retrieve |
 
@@ -1197,24 +1422,18 @@ return:
 
 `UseSettingsReturnValue`<`T`>
 
-*Defined in*
-
-[packages/cozy-client/src/hooks/useSetting.js:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useSetting.js#L24)
-
 ***
 
-### withClient
+### withClient()
 
-▸ **withClient**(`WrappedComponent`): `Function`
+> **withClient**(`WrappedComponent`): `Function`
 
-**`function`**
-
-**`description`** HOC to provide client from context as prop
+Defined in: [hoc.jsx:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hoc.jsx#L16)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `WrappedComponent` | `Component`<`any`, `any`, `any`> | wrapped component |
 
 *Returns*
@@ -1223,48 +1442,42 @@ return:
 
 *   Component that will receive client as prop
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/hoc.jsx:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hoc.jsx#L16)
+HOC to provide client from context as prop
 
 ***
 
-### withMutation
+### withMutation()
 
-▸ **withMutation**(`mutation`, `options?`): `Function`
+> **withMutation**(`mutation`, `options?`): `Function`
+
+Defined in: [withMutation.jsx:8](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/withMutation.jsx#L8)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `mutation` | `any` |
-| `options` | `Object` |
+| `options?` | { } |
 
 *Returns*
 
 `Function`
 
-*Defined in*
-
-[packages/cozy-client/src/withMutation.jsx:8](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/withMutation.jsx#L8)
-
 ***
 
-### withMutations
+### ~~withMutations()~~
 
-▸ **withMutations**(...`mutations`): `Function`
+> **withMutations**(...`mutations`): `Function`
 
-**`function`**
-
-**`description`** HOC to provide mutations to components. Needs client in context or as prop.
-
-**`deprecated`** Prefer to use withClient and access directly the client.
+Defined in: [withMutations.jsx:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/withMutations.jsx#L24)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `...mutations` | `Function`\[] | One ore more mutations, which are function taking CozyClient as parameter and returning an object containing one or more mutations as attributes. |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| ...`mutations` | `Function`\[] | One ore more mutations, which are function taking CozyClient as parameter and returning an object containing one or more mutations as attributes. |
 
 *Returns*
 
@@ -1272,6 +1485,10 @@ return:
 
 *   Component that will receive mutations as props
 
-*Defined in*
+*Description*
 
-[packages/cozy-client/src/withMutations.jsx:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/withMutations.jsx#L24)
+HOC to provide mutations to components. Needs client in context or as prop.
+
+*Deprecated*
+
+Prefer to use withClient and access directly the client.

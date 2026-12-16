@@ -1,4 +1,5 @@
-export default PouchManager;
+import { PouchLocalStorage } from './localStorage';
+import Loop from './loop';
 /**
  * Handles the lifecycle of several pouches
  *
@@ -6,7 +7,6 @@ export default PouchManager;
  * - Replicates periodically
  */
 declare class PouchManager {
-    constructor(doctypes: any, options: any);
     options: any;
     doctypes: any;
     storage: PouchLocalStorage;
@@ -19,44 +19,20 @@ declare class PouchManager {
     loopStops: number;
     /** @type {Promise<Loop | void> | null} */
     pendingLoopStart: Promise<Loop | void> | null;
-    init(): Promise<void>;
     pouches: {};
     doctypesReplicationOptions: any;
     /** @type {Record<string, import('./types').SyncInfo>} - Stores synchronization info per doctype */
     syncedDoctypes: Record<string, import('./types').SyncInfo>;
-    warmedUpQueries: any;
+    warmedUpQueries: {};
     getReplicationURL: any;
     listenerLaunched: boolean;
     ensureDatabasesExistDone: boolean;
-    /**
-     * Starts periodic syncing of the pouches
-     *
-     * When the databases cannot be reached, the loop is not started and the
-     * error goes through `onError`, like an error during a replication: it
-     * needs to be started again by the owner of PouchManager.
-     *
-     * Calls made while a start is pending share that start. A stop gives up
-     * the pending start: it will not build the loop, and the next call starts
-     * afresh.
-     *
-     * @returns {Promise<Loop | void>}
-     */
-    startReplicationLoop(): Promise<Loop | void>;
-    /** Stop periodic syncing of the pouches */
-    stopReplicationLoop(): void;
-    /**
-     * Starts replication
-     *
-     * @param {object} options - The options
-     * @param {boolean|null} [options.waitForReplications=true] - Whether the others replication process should be waited
-     * @returns {Promise<any>} the replication result
-     */
-    replicateOnce({ waitForReplications }?: {
-        waitForReplications: boolean | null;
-    }): Promise<any>;
     executeQuery: any;
     /** @type {import('./types').CancelablePromise[]} - Stores replication promises */
     replications: import('./types').CancelablePromise[];
+    replicationLoop: Loop;
+    constructor(doctypes: any, options: any);
+    init(): Promise<void>;
     addListeners(): void;
     removeListeners(): void;
     destroy(): Promise<(import("./utils").FulfilledPromise | import("./utils").RejectedPromise)[]>;
@@ -71,17 +47,42 @@ declare class PouchManager {
      */
     ensureDatabasesExist(): Promise<void>;
     /**
+     * Starts periodic syncing of the pouches
+     *
+     * When the databases cannot be reached, the loop is not started and the
+     * error goes through `onError`, like an error during a replication: it
+     * needs to be started again by the owner of PouchManager.
+     *
+     * Calls made while a start is pending share that start. A stop gives up
+     * the pending start: it will not build the loop, and the next call starts
+     * afresh.
+     *
+     * @returns {Promise<Loop | void>}
+     */
+    startReplicationLoop(): Promise<Loop | void>;
+    /**
      * @private
      * @returns {Promise<Loop | void>}
      */
     private doStartReplicationLoop;
-    replicationLoop: Loop;
+    /** Stop periodic syncing of the pouches */
+    stopReplicationLoop(): void;
     /**
      * If a replication is currently ongoing, will start a replication
      * just after it has finished. Otherwise it will start a replication
      * immediately
      */
     syncImmediately(): void;
+    /**
+     * Starts replication
+     *
+     * @param {object} options - The options
+     * @param {boolean|null} [options.waitForReplications=true] - Whether the others replication process should be waited
+     * @returns {Promise<any>} the replication result
+     */
+    replicateOnce({ waitForReplications }?: {
+        waitForReplications?: boolean | null;
+    }): Promise<any>;
     handleReplicationError(err: any): void;
     cancelCurrentReplications(): void;
     waitForCurrentReplications(): Promise<void> | Promise<(import("./utils").FulfilledPromise | import("./utils").RejectedPromise)[]>;
@@ -119,9 +120,9 @@ declare class PouchManager {
      * creates a new PouchDB instance for it, and sets up the query engine.
      *
      * @param {string} doctype - The name of the doctype to add.
-     * @param {Object} replicationOptions - The replication options for the doctype.
+     * @param {import('./types').DoctypeReplicationOptions} replicationOptions - The replication options for the doctype.
      */
-    addDoctype(doctype: string, replicationOptions: any): Promise<void>;
+    addDoctype(doctype: string, replicationOptions: import('./types').DoctypeReplicationOptions): Promise<void>;
     /**
      * Removes a doctype from the list of managed doctypes, deletes its replication options,
      * destroys its PouchDB instance, and removes it from the pouches.
@@ -141,5 +142,4 @@ declare class PouchManager {
      */
     persistDatabasesNames(): Promise<void>;
 }
-import { PouchLocalStorage } from "./localStorage";
-import Loop from "./loop";
+export default PouchManager;

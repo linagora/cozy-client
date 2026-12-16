@@ -1,10 +1,5 @@
-export function getHasManyItem(doc: object, relName: string, relItemId: string): any;
-export function getHasManyItems(doc: any, relName: any): any;
-export function setHasManyItem(doc: object, relName: string, relItemId: string, relItemAttrs: object): any;
-export function removeHasManyItem(doc: object, relName: string, relItemId: string): any;
-export function updateHasManyItem(doc: object, relName: string, relItemId: string, updater: Function): any;
-export function updateRelationship(doc: any, relName: any, updateFn: any): any;
-export default HasMany;
+import { QueryDefinition } from '../queries/dsl';
+import Association from './Association';
 export type Relationship = {
     /**
      * - name of the relationship
@@ -67,13 +62,11 @@ export type Relation = {
  * ```
  */
 declare class HasMany extends Association {
-    constructor(target: any, name: string, doctype: string, options: {
-        get: Function;
-        query: Function;
-        mutate: Function;
-        save: Function;
-        dispatch: Function;
-    });
+    get raw(): any;
+    /**
+     * Returns store documents
+     */
+    get data(): any;
     get hasMore(): any;
     /**
      * Returns the total number of documents in the relationship.
@@ -130,5 +123,65 @@ declare class HasMany extends Association {
     updateRelationship(target: any, updateFn: any): any;
     updateRelationshipData: (getUpdatedRelationshipData: any) => (dispatch: any, getState: any) => void;
     dehydrate(doc: any): any;
+    /**
+     * @param {import("../types").CozyClientDocument} document - Document to query
+     * @param {object} client - The CozyClient instance
+     * @param {Association} assoc - The query params
+     *
+     * @returns {import("../types").CozyClientDocument | QueryDefinition}
+     */
+    static query(document: import("../types").CozyClientDocument, client: object, assoc: Association): import("../types").CozyClientDocument | QueryDefinition;
 }
-import Association from "./Association";
+declare namespace HasMany {
+    var _a: (doc: any, relName: any, relItemId: any) => any;
+    export { _a as getHasManyItem };
+    export var _b: (doc: any, relName: any) => any;
+    export { _b as getHasManyItems };
+    export var _c: (doc: any, relName: any, relItemId: any, relItemAttrs: any) => any;
+    export { _c as setHasManyItem };
+    export var _d: (doc: any, relName: any, relItemId: any) => any;
+    export { _d as removeHasManyItem };
+    export var _e: (doc: any, relName: any, relItemId: any, updater: any) => any;
+    export { _e as updateHasManyItem };
+    export var _f: (doc: any, relName: any, updateFn: any) => any;
+    export { _f as updateRelationship };
+}
+/**
+ * Gets a relationship item with the relationship name and id
+ *
+ * @param {object} doc - Document to be updated
+ * @param {string} relName - Name of the relationship
+ * @param {string} relItemId - Id of the relationship item
+ */
+export declare const getHasManyItem: (doc: any, relName: any, relItemId: any) => any;
+export declare const getHasManyItems: (doc: any, relName: any) => any;
+/**
+ * Sets a relationship item with the relationship name and id
+ *
+ * @param {object} doc - Document to be updated
+ * @param {string} relName - Name of the relationship
+ * @param {string} relItemId - Id of the relationship item
+ * @param {object} relItemAttrs - Attributes to be set (at least _id and _type)
+ */
+export declare const setHasManyItem: (doc: any, relName: any, relItemId: any, relItemAttrs: any) => any;
+/**
+ * Remove one relationship item
+ *
+ * @param {object} doc - Document to be updated
+ * @param {string} relName - Name of the relationship
+ * @param {string} relItemId - Id of the relationship item
+ */
+export declare const removeHasManyItem: (doc: any, relName: any, relItemId: any) => any;
+/**
+ * Updates a relationship item with the relationship name and id
+ *
+ * @param {object} doc - Document to be updated
+ * @param {string} relName - Name of the relationship
+ * @param {string} relItemId - Id of the relationship item
+ * @param {Function} updater - receives the current relationship item and should
+ * return an updated version. Merge should be used in the updater
+ * if previous relationship item fields are to be kept.
+ */
+export declare const updateHasManyItem: (doc: any, relName: any, relItemId: any, updater: any) => any;
+export declare const updateRelationship: (doc: any, relName: any, updateFn: any) => any;
+export default HasMany;

@@ -1,22 +1,20 @@
-export namespace platformWeb {
-    export { storage };
-    export { events };
-    export { PouchDB as pouchAdapter };
-    export { isOnline };
-}
-declare namespace storage {
-    export { getItem };
-    export { setItem };
-    export { removeItem };
-    export { destroy };
-}
-declare namespace events {
-    function addEventListener(eventName: any, handler: any): void;
-    function removeEventListener(eventName: any, handler: any): void;
-}
-declare function isOnline(): Promise<boolean>;
-declare function getItem(key: any): Promise<string>;
-declare function setItem(key: any, value: any): Promise<void>;
-declare function removeItem(key: any): Promise<void>;
-declare function destroy(): Promise<void>;
+declare const getItem: (key: any) => Promise<string>;
+declare const setItem: (key: any, value: any) => Promise<void>;
+declare const removeItem: (key: any) => Promise<void>;
+declare const destroy: () => Promise<void>;
+declare const isOnline: () => Promise<boolean>;
+export declare const platformWeb: {
+    storage: {
+        getItem: typeof getItem;
+        setItem: typeof setItem;
+        removeItem: typeof removeItem;
+        destroy: typeof destroy;
+    };
+    events: {
+        addEventListener: (eventName: any, handler: any) => void;
+        removeEventListener: (eventName: any, handler: any) => void;
+    };
+    pouchAdapter: any;
+    isOnline: typeof isOnline;
+};
 export {};

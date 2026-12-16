@@ -1,2 +1,2 @@
+declare const useFetchHomeShortcuts: () => any[];
 export default useFetchHomeShortcuts;
-declare function useFetchHomeShortcuts(): any[];

@@ -2,7 +2,7 @@
 
 # Class: Qualification
 
-[models](../modules/models.md).[document](../modules/models.document.md).Qualification
+Defined in: [models/document/qualification.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L25)
 
 This class is used to create document Qualification, i.e. metadata
 attributes used to describe the document.
@@ -14,86 +14,78 @@ the checkValueAttributes method.
 
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new Qualification**(`label`, `attributes?`)
+> **new Qualification**(`label`, `attributes?`): `Qualification`
+
+Defined in: [models/document/qualification.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L30)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `label` | `string` | The qualification label |
-| `attributes` | `QualificationAttributes` | Qualification's attributes |
+| `attributes?` | `QualificationAttributes` | Qualification's attributes |
 
-*Defined in*
+*Returns*
 
-[packages/cozy-client/src/models/document/qualification.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L30)
+`Qualification`
 
 ## Properties
 
 ### icon
 
-• **icon**: `string`
+> **icon**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:38](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L38)
+Defined in: [models/document/qualification.js:38](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L38)
 
 ***
 
 ### label
 
-• **label**: `string`
+> **label**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:42](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L42)
+Defined in: [models/document/qualification.js:42](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L42)
 
 ***
 
 ### purpose
 
-• **purpose**: `string`
+> **purpose**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:48](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L48)
+Defined in: [models/document/qualification.js:48](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L48)
 
 ***
 
 ### sourceCategory
 
-• **sourceCategory**: `string`
+> **sourceCategory**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L56)
+Defined in: [models/document/qualification.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L56)
 
 ***
 
 ### sourceSubCategory
 
-• **sourceSubCategory**: `string`
+> **sourceSubCategory**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:64](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L64)
+Defined in: [models/document/qualification.js:64](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L64)
 
 ***
 
 ### subjects
 
-• **subjects**: `string`\[]
+> **subjects**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:71](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L71)
+Defined in: [models/document/qualification.js:71](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L71)
 
 ## Methods
 
-### checkAttributes
+### checkAttributes()
 
-▸ **checkAttributes**(`attributes`): `void`
+> **checkAttributes**(`attributes`): `void`
+
+Defined in: [models/document/qualification.js:91](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L91)
 
 Check the given qualification attributes respects the following rules:
 
@@ -108,176 +100,158 @@ Check the given qualification attributes respects the following rules:
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `attributes` | `any` | The qualification attributes to check |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `attributes` | `QualificationAttributes` | The qualification attributes to check |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:91](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L91)
-
 ***
 
-### setIcon
+### setIcon()
 
-▸ **setIcon**(`icon`): [`Qualification`](models.document.Qualification.md)
+> **setIcon**(`icon`): `Qualification`
+
+Defined in: [models/document/qualification.js:223](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L223)
 
 Set icon to the qualification.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `icon` | `string` | The icon to set. |
 
 *Returns*
 
-[`Qualification`](models.document.Qualification.md)
+`Qualification`
 
 The Qualification object.
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:223](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L223)
-
 ***
 
-### setPurpose
+### setPurpose()
 
-▸ **setPurpose**(`purpose`): [`Qualification`](models.document.Qualification.md)
+> **setPurpose**(`purpose`): `Qualification`
+
+Defined in: [models/document/qualification.js:174](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L174)
 
 Set purpose to the qualification.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `purpose` | `any`\[] | The purpose to set. |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `purpose` | `string` | The purpose to set. |
 
 *Returns*
 
-[`Qualification`](models.document.Qualification.md)
+`Qualification`
 
 The Qualification object.
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:174](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L174)
-
 ***
 
-### setSourceCategory
+### setSourceCategory()
 
-▸ **setSourceCategory**(`sourceCategory`): [`Qualification`](models.document.Qualification.md)
+> **setSourceCategory**(`sourceCategory`): `Qualification`
+
+Defined in: [models/document/qualification.js:184](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L184)
 
 Set sourceCategory to the qualification.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `sourceCategory` | `any`\[] | The sourceCategory to set. |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `sourceCategory` | `string` | The sourceCategory to set. |
 
 *Returns*
 
-[`Qualification`](models.document.Qualification.md)
+`Qualification`
 
 The Qualification object.
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:184](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L184)
-
 ***
 
-### setSourceSubCategory
+### setSourceSubCategory()
 
-▸ **setSourceSubCategory**(`sourceSubCategory`): [`Qualification`](models.document.Qualification.md)
+> **setSourceSubCategory**(`sourceSubCategory`): `Qualification`
+
+Defined in: [models/document/qualification.js:197](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L197)
 
 Set sourceSubCategory to the qualification.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `sourceSubCategory` | `any`\[] | The sourceSubCategory to set. |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `sourceSubCategory` | `string` | The sourceSubCategory to set. |
 
 *Returns*
 
-[`Qualification`](models.document.Qualification.md)
+`Qualification`
 
 The Qualification object.
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:197](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L197)
-
 ***
 
-### setSubjects
+### setSubjects()
 
-▸ **setSubjects**(`subjects`): [`Qualification`](models.document.Qualification.md)
+> **setSubjects**(`subjects`): `Qualification`
+
+Defined in: [models/document/qualification.js:210](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L210)
 
 Set subjects to the qualification.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `subjects` | `any`\[] | The subjects to set. |
 
 *Returns*
 
-[`Qualification`](models.document.Qualification.md)
+`Qualification`
 
 The Qualification object.
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:210](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L210)
-
 ***
 
-### toQualification
+### toQualification()
 
-▸ **toQualification**(): `any`
+> **toQualification**(): `QualificationAttributes`
+
+Defined in: [models/document/qualification.js:235](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L235)
 
 Returns the qualification attributes
 
 *Returns*
 
-`any`
+`QualificationAttributes`
 
 The qualification attributes
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:235](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L235)
-
 ***
 
-### getByLabel
+### getByLabel()
 
-▸ `Static` **getByLabel**(`label`): [`Qualification`](models.document.Qualification.md)
+> `static` **getByLabel**(`label`): `Qualification`
+
+Defined in: [models/document/qualification.js:253](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L253)
 
 Returns the qualification associated to a label.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `label` | `string` | The label to qualify |
 
 *Returns*
 
-[`Qualification`](models.document.Qualification.md)
+`Qualification`
 
 *   The qualification
-
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:253](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L253)

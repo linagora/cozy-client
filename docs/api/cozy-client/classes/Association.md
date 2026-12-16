@@ -2,15 +2,18 @@
 
 # Class: Association
 
+Defined in: [associations/Association.js:75](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L75)
+
+**`Interface`**
+
 Associations are used by components to access related store documents that are
 linked in a document. They are also responsible for building the `QueryDefinition` that is
 used by the client to automatically fetch relationship data.
 
 Hydrated documents used by components come with Association instances.
 
-**`interface`**
+## Description
 
-**`description`**
 Example: The schema defines an `author` relationship :
 
 ```js
@@ -72,153 +75,148 @@ Each different type of Association may change:
     `hydratedDoc[relationshipName].data`.
 *   `get query`: how to build the query to fetch related documents
 
-## Hierarchy
+## Extended by
 
-*   **`Association`**
-
-    ↳ [`HasMany`](HasMany.md)
-
-    ↳ [`HasOne`](HasOne.md)
-
-    ↳ [`HasOneInPlace`](HasOneInPlace.md)
-
-    ↳ [`HasManyInPlace`](HasManyInPlace.md)
+*   [`HasMany`](HasMany.md)
+*   [`HasOne`](HasOne.md)
+*   [`HasOneInPlace`](HasOneInPlace.md)
+*   [`HasManyInPlace`](HasManyInPlace.md)
 
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new Association**(`target`, `name`, `doctype`, `options`)
+> **new Association**(`target`, `name`, `doctype`, `options`): `Association`
+
+Defined in: [associations/Association.js:87](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L87)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `target` | `any` | Original object containing raw data |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `target` | `CozyClientDocument` | Original object containing raw data |
 | `name` | `string` | Attribute under which the association is stored |
 | `doctype` | `string` | Doctype of the documents managed by the association |
-| `options` | `Object` | Options passed from the client |
+| `options` | { `dispatch`: `Function`; `get`: `Function`; `mutate`: `Function`; `query`: `Function`; `save`: `Function`; } | Options passed from the client |
 | `options.dispatch` | `Function` | Store's dispatch, comes from the client |
 | `options.get` | `Function` | Get a document from the store |
 | `options.mutate` | `Function` | Execute client mutate |
 | `options.query` | `Function` | Execute client query |
 | `options.save` | `Function` | Execute client save |
 
-*Defined in*
+*Returns*
 
-[packages/cozy-client/src/associations/Association.js:87](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L87)
+`Association`
 
 ## Properties
 
 ### dispatch
 
-• **dispatch**: `Function`
+> **dispatch**: `Function`
+
+Defined in: [associations/Association.js:144](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L144)
 
 Dispatch an action on the store.
-
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:144](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L144)
 
 ***
 
 ### doctype
 
-• **doctype**: `string`
+> **doctype**: `string`
+
+Defined in: [associations/Association.js:109](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L109)
 
 Doctype of the relationship
 
-**`example`** 'io.cozy.authors'
+*Example*
 
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:109](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L109)
+```ts
+'io.cozy.authors'
+```
 
 ***
 
 ### get
 
-• **get**: `Function`
+> **get**: `Function`
+
+Defined in: [associations/Association.js:116](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L116)
 
 Returns the document from the store
-
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:116](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L116)
 
 ***
 
 ### mutate
 
-• **mutate**: `Function`
+> **mutate**: `Function`
+
+Defined in: [associations/Association.js:131](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L131)
+
+**`Function`**
 
 Performs a mutation on the relationship.
-
-**`function`**
-
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:131](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L131)
 
 ***
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
+
+Defined in: [associations/Association.js:101](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L101)
 
 The name of the relationship.
 
-**`example`** 'author'
+*Example*
 
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:101](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L101)
+```ts
+'author'
+```
 
 ***
 
 ### query
 
-• **query**: `Function`
+> **query**: `Function`
+
+Defined in: [associations/Association.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L124)
+
+**`Function`**
 
 Performs a query to retrieve relationship documents.
 
-**`param`**
+*Param*
 
-**`function`**
-
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L124)
+**queryDefinition**
 
 ***
 
 ### save
 
-• **save**: `Function`
+> **save**: `Function`
+
+Defined in: [associations/Association.js:138](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L138)
 
 Saves the relationship in store.
-
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:138](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L138)
 
 ***
 
 ### target
 
-• **target**: `any`
+> **target**: `CozyClientDocument`
+
+Defined in: [associations/Association.js:94](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L94)
 
 The original document declaring the relationship
-
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:94](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L94)
 
 ## Accessors
 
 ### data
 
-• `get` **data**(): `any`
+*Get Signature*
+
+> **get** **data**(): `any`
+
+Defined in: [associations/Association.js:218](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L218)
 
 Returns the document(s) from the store
 
@@ -255,15 +253,15 @@ Derived `Association`s need to implement this method.
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:218](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L218)
-
 ***
 
 ### raw
 
-• `get` **raw**(): `any`
+*Get Signature*
+
+> **get** **raw**(): `any`
+
+Defined in: [associations/Association.js:180](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L180)
 
 Returns the raw relationship data as stored in the original document
 
@@ -298,30 +296,24 @@ Derived `Association`s need to implement this method.
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:180](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L180)
-
 ## Methods
 
-### query
+### query()
 
-▸ `Static` **query**(`document`, `client`, `assoc`): `CozyClientDocument` | [`QueryDefinition`](QueryDefinition.md)
+> `static` **query**(`document`, `client`, `assoc`): `CozyClientDocument` | [`QueryDefinition`](QueryDefinition.md)
+
+Defined in: [associations/Association.js:231](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L231)
 
 Derived `Association`s need to implement this method.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `document` | `CozyClientDocument` | Document to query |
 | `client` | `any` | The CozyClient instance |
-| `assoc` | [`Association`](Association.md) | Association containing info on how to build the query to fetch related documents |
+| `assoc` | `Association` | Association containing info on how to build the query to fetch related documents |
 
 *Returns*
 
 `CozyClientDocument` | [`QueryDefinition`](QueryDefinition.md)
-
-*Defined in*
-
-[packages/cozy-client/src/associations/Association.js:231](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/Association.js#L231)

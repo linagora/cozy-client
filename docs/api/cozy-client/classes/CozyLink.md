@@ -2,38 +2,42 @@
 
 # Class: CozyLink
 
-## Hierarchy
+Defined in: [links/CozyLink.js:1](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L1)
 
-*   **`CozyLink`**
+## Extended by
 
-    ↳ [`StackLink`](StackLink.md)
-
-    ↳ [`WebFlagshipLink`](WebFlagshipLink.md)
-
-    ↳ [`DataProxyLink`](DataProxyLink.md)
+*   [`StackLink`](StackLink.md)
+*   [`WebFlagshipLink`](WebFlagshipLink.md)
+*   [`DataProxyLink`](DataProxyLink.md)
 
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new CozyLink**(`requestHandler`, `persistHandler`)
+> **new CozyLink**(`requestHandler?`, `persistHandler?`): `CozyLink`
+
+Defined in: [links/CozyLink.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L6)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `requestHandler` | `any` |
-| `persistHandler` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `requestHandler?` | `any` | Replaces `request` when it is a function; any other value is ignored |
+| `persistHandler?` | `any` | Replaces `persistCozyData` when it is a function; any other value is ignored |
 
-*Defined in*
+*Returns*
 
-[packages/cozy-client/src/links/CozyLink.js:2](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L2)
+`CozyLink`
 
 ## Accessors
 
 ### name
 
-• `get` **name**(): `string`
+*Get Signature*
+
+> **get** **name**(): `string`
+
+Defined in: [links/CozyLink.js:54](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L54)
 
 Stable name used to target this link via the `forceLink` query option.
 
@@ -41,22 +45,20 @@ Stable name used to target this link via the `forceLink` query option.
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/links/CozyLink.js:50](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L50)
-
 ## Methods
 
-### persistCozyData
+### persistCozyData()
 
-▸ **persistCozyData**(`data`, `forward`): `Promise`<`any`>
+> **persistCozyData**(`data`, `forward`): `Promise`<`any`>
+
+Defined in: [links/CozyLink.js:36](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L36)
 
 Persist the given data into the links storage
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `data` | `any` | The document to persist |
 | `forward` | `any` | The next persistCozyData of the chain |
 
@@ -64,22 +66,20 @@ Persist the given data into the links storage
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/links/CozyLink.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L32)
-
 ***
 
-### request
+### request()
 
-▸ **request**(`operation`, `options`, `result`, `forward`): `Promise`<`any`>
+> **request**(`operation`, `options`, `result`, `forward`): `Promise`<`any`>
+
+Defined in: [links/CozyLink.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L25)
 
 Request the given operation from the link
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `operation` | `any` | The operation to request |
 | `options` | `any` | The request options |
 | `result` | `any` | The result from the previous request of the chain |
@@ -89,22 +89,16 @@ Request the given operation from the link
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/links/CozyLink.js:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L21)
-
 ***
 
-### reset
+### reset()
 
-▸ **reset**(): `Promise`<`any`>
+> **reset**(): `Promise`<`any`>
+
+Defined in: [links/CozyLink.js:45](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L45)
 
 Reset the link data
 
 *Returns*
 
 `Promise`<`any`>
-
-*Defined in*
-
-[packages/cozy-client/src/links/CozyLink.js:41](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L41)

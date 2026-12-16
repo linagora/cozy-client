@@ -1,8 +1,5 @@
-export default Schema;
-export type DoctypeSchema = any;
-export type SchemaDefinition = {
-    [x: string]: any;
-};
+export type DoctypeSchema = Record<string, any>;
+export type SchemaDefinition = Record<string, DoctypeSchema>;
 /**
  * Stores information on a particular doctype.
  *
@@ -25,13 +22,17 @@ export type SchemaDefinition = {
  * ```
  */
 declare class Schema {
+    byDoctype: {};
+    client: {
+        collection: (doctype: string) => import('./types').DocumentCollection;
+    };
     /**
      * @param  {SchemaDefinition} schemaDefinition - Schema for the application documents
-     * @param  {object} client - An instance of cozy client (optional)
+     * @param  {{ collection: (doctype: string) => import('./types').DocumentCollection }} client - An instance of cozy client (optional)
      */
-    constructor(schemaDefinition?: SchemaDefinition, client?: object);
-    byDoctype: {};
-    client: any;
+    constructor(schemaDefinition?: SchemaDefinition, client?: {
+        collection: (doctype: string) => import('./types').DocumentCollection;
+    });
     /**
      * @param {SchemaDefinition} schemaDefinition - Additional schema to merge to current schema
      */
@@ -55,5 +56,6 @@ declare class Schema {
      * Validates a document considering the descriptions in schema.attributes.
      */
     validate(document: any): Promise<{}>;
-    validateAttribute(document: any, attrName: any, attrProps: any): Promise<true | "must be unique">;
+    validateAttribute(document: any, attrName: any, attrProps: any): Promise<"must be unique" | true>;
 }
+export default Schema;

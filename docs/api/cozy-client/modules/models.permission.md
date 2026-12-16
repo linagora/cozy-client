@@ -1,8 +1,6 @@
 [cozy-client](../README.md) / [models](models.md) / permission
 
-# Namespace: permission
-
-[models](models.md).permission
+# permission
 
 ## Interfaces
 
@@ -10,28 +8,33 @@
 *   [Permission](../interfaces/models.permission.Permission.md)
 *   [PermissionItem](../interfaces/models.permission.PermissionItem.md)
 
-## Type aliases
+## Type Aliases
 
 ### PermissionVerb
 
-Ƭ **PermissionVerb**<>: `"ALL"` | `"GET"` | `"PATCH"` | `"POST"` | `"PUT"` | `"DELETE"`
+> **PermissionVerb** = `"ALL"` | `"GET"` | `"PATCH"` | `"POST"` | `"PUT"` | `"DELETE"`
 
-*Defined in*
+Defined in: [models/permission.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L18)
 
-[packages/cozy-client/src/models/permission.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L18)
+*Type Parameters*
+
+| Type Parameter |
+| ------ |
 
 ## Functions
 
-### fetchOwn
+### fetchOwn()
 
-▸ **fetchOwn**(`client`): `Promise`<[`PermissionItem`](../interfaces/models.permission.PermissionItem.md)\[]>
+> **fetchOwn**(`client`): `Promise`<[`PermissionItem`](../interfaces/models.permission.PermissionItem.md)\[]>
+
+Defined in: [models/permission.js:53](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L53)
 
 Fetches the list of permissions blocks
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | - |
 
 *Returns*
@@ -40,42 +43,38 @@ Fetches the list of permissions blocks
 
 list of permissions
 
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:53](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L53)
-
 ***
 
-### isDocumentReadOnly
+### isDocumentReadOnly()
 
-▸ **isDocumentReadOnly**(`args`): `Promise`<`boolean`>
+> **isDocumentReadOnly**(`args`): `Promise`<`boolean`>
+
+Defined in: [models/permission.js:129](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L129)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `args` | `any` |
 
 *Returns*
 
 `Promise`<`boolean`>
 
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:129](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L129)
-
 ***
 
-### isForType
+### isForType()
 
-▸ **isForType**(`permission`, `type`): `boolean`
+> **isForType**(`permission`, `type`): `boolean`
+
+Defined in: [models/permission.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L67)
 
 Checks if the permission item is about a specific doctype
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `permission` | [`PermissionItem`](../interfaces/models.permission.PermissionItem.md) | - |
 | `type` | `string` | doctype |
 
@@ -83,15 +82,13 @@ Checks if the permission item is about a specific doctype
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L67)
-
 ***
 
-### isShortcutCreatedOnTheRecipientCozy
+### isShortcutCreatedOnTheRecipientCozy()
 
-▸ **isShortcutCreatedOnTheRecipientCozy**(`permission`): `boolean`
+> **isShortcutCreatedOnTheRecipientCozy**(`permission`): `boolean`
+
+Defined in: [models/permission.js:167](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L167)
 
 When a cozy to cozy sharing is created Cozy's stack creates a
 shortcut in `/Inbox of sharing` on the recipient's cozy to have a
@@ -104,20 +101,12 @@ This method is here to tell us if the shortcut's file is created
 on the recipient's cozy. It can be used to make an UI distinction between the
 both situation.
 
-**`property`** {object} data Permission document
-
-**`property`** {Array} included Member information from the sharing
-
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `permission` | [`Permission`](../interfaces/models.permission.Permission.md) | From getOwnPermissions mainly |
 
 *Returns*
 
 `boolean`
-
-*Defined in*
-
-[packages/cozy-client/src/models/permission.js:167](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/permission.js#L167)

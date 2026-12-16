@@ -1,4 +1,14 @@
-export default DatabaseQueryEngine;
+/**
+ * @typedef {object} FindParams
+ * @property {object} selector - The mango selector
+ * @property {object} partialFilter - Following the mango selector syntax, used to filter out documents at indexing time
+ * @property {Array} sort - The mango sort
+ * @property {string} doctype - The doctype
+ * @property {Array<string>} indexedFields - Array of indexed field name
+ * @property {number} limit - Maximum number of documents to return
+ * @property {number} skip - Number of documents to skip
+ * @property {boolean} recreateIndex - Whether or not an existing index should be recreated
+ */
 export type FindParams = {
     /**
      * - The mango selector
@@ -56,17 +66,6 @@ export type QueryResponseSingleDoc = {
     data: object;
 };
 /**
- * @typedef {object} FindParams
- * @property {object} selector - The mango selector
- * @property {object} partialFilter - Following the mango selector syntax, used to filter out documents at indexing time
- * @property {Array} sort - The mango sort
- * @property {string} doctype - The doctype
- * @property {Array<string>} indexedFields - Array of indexed field name
- * @property {number} limit - Maximum number of documents to return
- * @property {number} skip - Number of documents to skip
- * @property {boolean} recreateIndex - Whether or not an existing index should be recreated
- */
-/**
  * @typedef {object} AllDocsParams
  * @property {number} limit - Maximum number of documents to return
  * @property {number} skip - Number of documents to skip
@@ -115,3 +114,4 @@ declare class DatabaseQueryEngine {
      */
     getByIds(ids: Array<string>): Promise<QueryResponse>;
 }
+export default DatabaseQueryEngine;

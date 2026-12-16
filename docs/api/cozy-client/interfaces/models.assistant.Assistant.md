@@ -1,102 +1,86 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [assistant](../modules/models.assistant.md) / Assistant
 
-# Interface: Assistant<>
+# Interface: Assistant
 
-[models](../modules/models.md).[assistant](../modules/models.assistant.md).Assistant
+Defined in: [models/assistant.js:9](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L9)
 
 ## Properties
 
-### apiKey
+### apiKey?
 
-• **apiKey**: `string`
+> `optional` **apiKey?**: `string`
+
+Defined in: [models/assistant.js:15](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L15)
 
 API key for authentication
-
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:15](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L15)
 
 ***
 
 ### baseUrl
 
-• **baseUrl**: `string`
+> **baseUrl**: `string`
+
+Defined in: [models/assistant.js:14](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L14)
 
 Provider's base URL
 
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:14](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L14)
-
 ***
 
-### icon
+### icon?
 
-• **icon**: `string`
+> `optional` **icon?**: `string`
+
+Defined in: [models/assistant.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L12)
 
 Optional icon for the assistant
-
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L12)
 
 ***
 
 ### model
 
-• **model**: `string`
+> **model**: `string`
+
+Defined in: [models/assistant.js:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L13)
 
 Model identifier
-
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L13)
 
 ***
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
+
+Defined in: [models/assistant.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L10)
 
 Name of the assistant
-
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L10)
 
 ***
 
 ### prompt
 
-• **prompt**: `string`
+> **prompt**: `string`
+
+Defined in: [models/assistant.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L11)
 
 Prompt for the assistant
-
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L11)
 
 ***
 
 ### providerId
 
-• **providerId**: `string`
+> **providerId**: `string`
+
+Defined in: [models/assistant.js:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L16)
 
 ID of the provider
 
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L16)
-
 ***
 
-### providerName
+### providerName?
 
-• **providerName**: `string`
+> `optional` **providerName?**: `string`
+
+Defined in: [models/assistant.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L17)
 
 Display name of the provider, used to
 name the account. Defaults to the provider id.
-
-*Defined in*
-
-[packages/cozy-client/src/models/assistant.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L17)

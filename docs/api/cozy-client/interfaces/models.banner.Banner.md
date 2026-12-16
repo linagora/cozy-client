@@ -1,187 +1,157 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [banner](../modules/models.banner.md) / Banner
 
-# Interface: Banner<>
+# Interface: Banner
 
-[models](../modules/models.md).[banner](../modules/models.banner.md).Banner
+Defined in: [models/banner.js:15](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L15)
 
 An io.cozy.banners document
 
 ## Properties
 
-### \_id
+### \_id?
 
-• **\_id**: `string`
+> `optional` **\_id?**: `string`
+
+Defined in: [models/banner.js:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L16)
 
 Identifier of the document
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:16](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L16)
 
 ***
 
 ### bannerId
 
-• **bannerId**: `string`
+> **bannerId**: `string`
+
+Defined in: [models/banner.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L17)
 
 Identifier of the banner itself
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L17)
 
 ***
 
 ### category
 
-• **category**: `string`
+> **category**: `string`
+
+Defined in: [models/banner.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L18)
 
 What the banner is about
 
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L18)
-
 ***
 
-### cta
+### cta?
 
-• **cta**: [`BannerCta`](models.banner.BannerCta.md)
+> `optional` **cta?**: [`BannerCta`](models.banner.BannerCta.md)
+
+Defined in: [models/banner.js:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L24)
 
 Optional call to action
 
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:24](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L24)
-
 ***
 
-### dismissedAt
+### dismissedAt?
 
-• **dismissedAt**: `string`
+> `optional` **dismissedAt?**: `string`
+
+Defined in: [models/banner.js:27](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L27)
 
 When the user dismissed it
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:27](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L27)
 
 ***
 
 ### dismissible
 
-• **dismissible**: `boolean`
+> **dismissible**: `boolean`
+
+Defined in: [models/banner.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L26)
 
 Whether the client offers a dismiss control
 
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L26)
-
 ***
 
-### endsAt
+### endsAt?
 
-• **endsAt**: `string`
+> `optional` **endsAt?**: `string`
+
+Defined in: [models/banner.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L30)
 
 End of the validity window, exclusive
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L30)
 
 ***
 
 ### lang
 
-• **lang**: `string`
+> **lang**: `string`
+
+Defined in: [models/banner.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L23)
 
 BCP 47 tag of the language `text` and `cta.label` are in
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L23)
 
 ***
 
 ### priority
 
-• **priority**: `number`
+> **priority**: `number`
+
+Defined in: [models/banner.js:28](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L28)
 
 Sort order, highest first
 
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:28](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L28)
-
 ***
 
-### secondaryCta
+### secondaryCta?
 
-• **secondaryCta**: [`BannerCta`](models.banner.BannerCta.md)
+> `optional` **secondaryCta?**: [`BannerCta`](models.banner.BannerCta.md)
+
+Defined in: [models/banner.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L25)
 
 Optional lesser action, needs a cta
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L25)
 
 ***
 
 ### severity
 
-• **severity**: `"info"` | `"warning"` | `"error"`
+> **severity**: `"info"` | `"warning"` | `"error"`
+
+Defined in: [models/banner.js:19](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L19)
 
 How loudly to render it
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:19](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L19)
 
 ***
 
 ### startsAt
 
-• **startsAt**: `string`
+> **startsAt**: `string`
+
+Defined in: [models/banner.js:29](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L29)
 
 Start of the validity window, inclusive
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:29](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L29)
 
 ***
 
 ### surface
 
-• **surface**: `"banner"` | `"modal"`
+> **surface**: `"banner"` | `"modal"`
+
+Defined in: [models/banner.js:20](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L20)
 
 Where to render it
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:20](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L20)
 
 ***
 
 ### text
 
-• **text**: `string`
+> **text**: `string`
+
+Defined in: [models/banner.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L22)
 
 The message, already localized
 
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L22)
-
 ***
 
-### title
+### title?
 
-• **title**: `string`
+> `optional` **title?**: `string`
+
+Defined in: [models/banner.js:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L21)
 
 Optional heading, used on the modal surface
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L21)

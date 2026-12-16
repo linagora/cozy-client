@@ -2,38 +2,38 @@
 
 # Class: InvalidProtocolError
 
-## Hierarchy
+Defined in: [helpers/urlHelper.js:154](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L154)
+
+## Extends
 
 *   `Error`
 
-    ↳ **`InvalidProtocolError`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new InvalidProtocolError**(`url`)
+> **new InvalidProtocolError**(`url`): `InvalidProtocolError`
+
+Defined in: [helpers/urlHelper.js:155](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L155)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `url` | `any` |
+
+*Returns*
+
+`InvalidProtocolError`
 
 *Overrides*
 
-Error.constructor
-
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:155](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L155)
+`Error.constructor`
 
 ## Properties
 
 ### url
 
-• **url**: `any`
+> **url**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/helpers/urlHelper.js:158](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L158)
+Defined in: [helpers/urlHelper.js:158](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/helpers/urlHelper.js#L158)

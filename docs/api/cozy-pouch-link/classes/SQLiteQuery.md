@@ -2,45 +2,49 @@
 
 # Class: SQLiteQuery
 
-## Hierarchy
+Defined in: [db/sqlite/sqliteDb.js:2](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/sqlite/sqliteDb.js#L2)
+
+## Extends
 
 *   `DatabaseQueryEngine`
 
-    ↳ **`SQLiteQuery`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new SQLiteQuery**(`pouchManager`, `doctype`)
+> **new SQLiteQuery**(`pouchManager`, `doctype`): `SQLiteQueryEngine`
+
+Defined in: [db/sqlite/sqliteDb.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/sqlite/sqliteDb.js#L3)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `pouchManager` | `any` |
 | `doctype` | `any` |
 
+*Returns*
+
+`SQLiteQueryEngine`
+
 *Overrides*
 
-DatabaseQueryEngine.constructor
-
-*Defined in*
-
-[db/sqlite/sqliteDb.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/sqlite/sqliteDb.js#L3)
+`DatabaseQueryEngine.constructor`
 
 ## Methods
 
-### allDocs
+### allDocs()
 
-▸ **allDocs**(`options`): `Promise`<`QueryResponse`>
+> **allDocs**(`options`): `Promise`<`QueryResponse`>
+
+Defined in: [db/dbInterface.js:55](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L55)
 
 Get all docs
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `options` | `AllDocsParams` | The all docs options |
 
 *Returns*
@@ -51,24 +55,22 @@ The found docs
 
 *Inherited from*
 
-DatabaseQueryEngine.allDocs
-
-*Defined in*
-
-[db/dbInterface.js:55](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L55)
+`DatabaseQueryEngine.allDocs`
 
 ***
 
-### find
+### find()
 
-▸ **find**(`options`): `Promise`<`QueryResponse`>
+> **find**(`options`): `Promise`<`QueryResponse`>
+
+Defined in: [db/dbInterface.js:45](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L45)
 
 Find docs with filtered query
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `options` | `FindParams` | The find options |
 
 *Returns*
@@ -79,24 +81,22 @@ The found docs
 
 *Inherited from*
 
-DatabaseQueryEngine.find
-
-*Defined in*
-
-[db/dbInterface.js:45](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L45)
+`DatabaseQueryEngine.find`
 
 ***
 
-### getById
+### getById()
 
-▸ **getById**(`id`): `Promise`<`QueryResponseSingleDoc`>
+> **getById**(`id`): `Promise`<`QueryResponseSingleDoc`>
+
+Defined in: [db/dbInterface.js:65](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L65)
 
 Get a single doc by its id
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `id` | `string` | id of the document to get |
 
 *Returns*
@@ -107,24 +107,22 @@ The found docs
 
 *Inherited from*
 
-DatabaseQueryEngine.getById
-
-*Defined in*
-
-[db/dbInterface.js:65](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L65)
+`DatabaseQueryEngine.getById`
 
 ***
 
-### getByIds
+### getByIds()
 
-▸ **getByIds**(`ids`): `Promise`<`QueryResponse`>
+> **getByIds**(`ids`): `Promise`<`QueryResponse`>
+
+Defined in: [db/dbInterface.js:75](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L75)
 
 Get several docs by their ids
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `ids` | `string`\[] | ids of the documents to get |
 
 *Returns*
@@ -135,24 +133,22 @@ The found docs
 
 *Inherited from*
 
-DatabaseQueryEngine.getByIds
-
-*Defined in*
-
-[db/dbInterface.js:75](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L75)
+`DatabaseQueryEngine.getByIds`
 
 ***
 
-### openDB
+### openDB()
 
-▸ **openDB**(`dbName`): `void`
+> **openDB**(`dbName`): `void`
+
+Defined in: [db/dbInterface.js:35](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L35)
 
 Open the database
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `dbName` | `string` | The database name |
 
 *Returns*
@@ -161,8 +157,4 @@ Open the database
 
 *Inherited from*
 
-DatabaseQueryEngine.openDB
-
-*Defined in*
-
-[db/dbInterface.js:35](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/db/dbInterface.js#L35)
+`DatabaseQueryEngine.openDB`

@@ -1,8 +1,6 @@
 [cozy-client](../README.md) / [models](models.md) / instance
 
-# Namespace: instance
-
-[models](models.md).instance
+# instance
 
 ## Interfaces
 
@@ -10,110 +8,115 @@
 *   [DiskInfosRaw](../interfaces/models.instance.DiskInfosRaw.md)
 *   [SettingsInfo](../interfaces/models.instance.SettingsInfo.md)
 
-## Type aliases
+## Type Aliases
 
 ### ContextInfo
 
-Ƭ **ContextInfo**<>: `object`
+> **ContextInfo** = `Record`<`string`, `any`>
 
-*Defined in*
+Defined in: [models/instance.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L10)
 
-[packages/cozy-client/src/models/instance.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L10)
+*Type Parameters*
+
+| Type Parameter |
+| ------ |
 
 ***
 
 ### DiskUsageInfo
 
-Ƭ **DiskUsageInfo**<>: `object`
+> **DiskUsageInfo** = `Record`<`string`, `any`>
 
-*Defined in*
+Defined in: [models/instance.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L11)
 
-[packages/cozy-client/src/models/instance.js:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L11)
+*Type Parameters*
+
+| Type Parameter |
+| ------ |
 
 ***
 
 ### InstanceInfo
 
-Ƭ **InstanceInfo**<>: `object`
+> **InstanceInfo** = `Record`<`string`, `any`>
 
-*Defined in*
+Defined in: [models/instance.js:9](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L9)
 
-[packages/cozy-client/src/models/instance.js:9](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L9)
+*Type Parameters*
+
+| Type Parameter |
+| ------ |
 
 ## Functions
 
-### arePremiumLinksEnabled
+### arePremiumLinksEnabled()
 
-▸ **arePremiumLinksEnabled**(`instanceInfo`): `boolean`
+> **arePremiumLinksEnabled**(`instanceInfo`): `boolean`
+
+Defined in: [models/instance.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L25)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `instanceInfo` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L25)
-
 ***
 
-### buildPremiumLink
+### buildPremiumLink()
 
-▸ **buildPremiumLink**(`instanceInfo`): `string`
+> **buildPremiumLink**(`instanceInfo`): `string`
+
+Defined in: [models/instance.js:70](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L70)
 
 Returns the link to the Premium page on the Cozy's Manager
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `instanceInfo` | `any` | Instance information |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `instanceInfo` | [`InstanceInfo`](#instanceinfo) | Instance information |
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:70](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L70)
-
 ***
 
-### getUuid
+### getUuid()
 
-▸ **getUuid**(`instanceInfo`): `any`
+> **getUuid**(`instanceInfo`): `any`
+
+Defined in: [models/instance.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L32)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `instanceInfo` | `any` |
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L32)
-
 ***
 
-### hasAnOffer
+### hasAnOffer()
 
-▸ **hasAnOffer**(`data`): `boolean`
+> **hasAnOffer**(`data`): `boolean`
+
+Defined in: [models/instance.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L56)
 
 Returns if an instance has subscribed to one of our offers
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `data` | [`SettingsInfo`](../interfaces/models.instance.SettingsInfo.md) | Object containing all the results from /settings/\* |
 
 *Returns*
@@ -122,22 +125,20 @@ Returns if an instance has subscribed to one of our offers
 
 Does the cozy have offers
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L56)
-
 ***
 
-### hasPasswordDefinedAttribute
+### hasPasswordDefinedAttribute()
 
-▸ **hasPasswordDefinedAttribute**(`client`): `Promise`<`boolean`>
+> **hasPasswordDefinedAttribute**(`client`): `Promise`<`boolean`>
+
+Defined in: [models/instance.js:87](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L87)
 
 Checks the value of the password_defined attribute
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | The CozyClient instance |
 
 *Returns*
@@ -146,70 +147,58 @@ Checks the value of the password_defined attribute
 
 *   Returns the value of the password_defined attribute
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:87](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L87)
-
 ***
 
-### isFreemiumUser
+### isFreemiumUser()
 
-▸ **isFreemiumUser**(`instanceInfo`): `boolean`
+> **isFreemiumUser**(`instanceInfo`): `boolean`
+
+Defined in: [models/instance.js:28](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L28)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `instanceInfo` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:28](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L28)
-
 ***
 
-### isSelfHosted
+### isSelfHosted()
 
-▸ **isSelfHosted**(`instanceInfo`): `boolean`
+> **isSelfHosted**(`instanceInfo`): `boolean`
 
-**`property`** {ContextInfo} context - Object returned by /settings/context
-
-**`property`** {InstanceInfo} instance - Object returned by /settings/instance
-
-**`property`** {DiskUsageInfo} diskUsage - Object returned by /settings/disk-usage
+Defined in: [models/instance.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L22)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `instanceInfo` | `any` |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L22)
-
 ***
 
-### makeDiskInfos
+### makeDiskInfos()
 
-▸ **makeDiskInfos**(`usage`, `quota`): [`DiskInfos`](../interfaces/models.instance.DiskInfos.md)
+> **makeDiskInfos**(`usage`, `quota?`): [`DiskInfos`](../interfaces/models.instance.DiskInfos.md)
+
+Defined in: [models/instance.js:159](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L159)
 
 Make human readable information from disk information (usage, quota)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `usage` | `string` | `number` | Value in bytes representing the space used |
-| `quota` | `string` | `number` | - |
+| `quota?` | `string` | `number` | Value in bytes representing the maximum space available |
 
 *Returns*
 
@@ -217,22 +206,20 @@ Make human readable information from disk information (usage, quota)
 
 *   Return a set of human readable information about disk
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:157](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L157)
-
 ***
 
-### shouldDisplayOffers
+### shouldDisplayOffers()
 
-▸ **shouldDisplayOffers**(`data`): `boolean`
+> **shouldDisplayOffers**(`data`): `boolean`
+
+Defined in: [models/instance.js:42](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L42)
 
 Returns whether an instance is concerned by our offers
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `data` | [`SettingsInfo`](../interfaces/models.instance.SettingsInfo.md) | Object containing all the results from /settings/\* |
 
 *Returns*
@@ -240,7 +227,3 @@ Returns whether an instance is concerned by our offers
 `boolean`
 
 Should we display offers
-
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:42](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L42)

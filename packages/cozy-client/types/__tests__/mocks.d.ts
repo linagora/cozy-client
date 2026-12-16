@@ -1,4 +1,4 @@
-export function client(implementations: any): {
+export declare const client: (implementations: any) => {
     query: jest.Mock<any, any>;
     create: jest.Mock<any, any>;
     save: jest.Mock<any, any>;
@@ -10,7 +10,7 @@ export function client(implementations: any): {
     setStore: jest.Mock<any, any>;
     fetchQueryAndGetFromState: jest.Mock<any, any>;
 };
-export function observableQuery(implementations: any): {
+export declare const observableQuery: (implementations: any) => {
     currentResult: jest.Mock<any, any>;
     subscribe: jest.Mock<any, any>;
     fetchMore: jest.Mock<any, any>;
