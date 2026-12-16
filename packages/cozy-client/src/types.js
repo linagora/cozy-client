@@ -707,6 +707,14 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
+ * Options of the instance. In a web page, they are the ones the stack injects
+ * in the root node: the content of `data-cozy`, and the other `data-*`
+ * attributes under their dataset name (`cozyDefaultWallpaper`).
+ *
+ * @typedef {{capabilities?: ClientCapabilities, locale?: string, subdomain?: SubdomainType, [option: string]: any}} InstanceOptions
+ */
+
+/**
  * @typedef {object} CouchDBDocument - A document
  * @property {string} _id - Id of the document
  * @property {string} _rev - Current revision of the document

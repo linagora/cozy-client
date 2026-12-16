@@ -189,6 +189,10 @@ class CozyClient {
 
     this.queryIdGenerator = new QueryIDGenerator()
     this.isLogged = false
+
+    /**
+     * @type {import("./types").InstanceOptions}
+     */
     this.instanceOptions = {}
 
     // Bind handlers
@@ -1808,7 +1812,7 @@ instantiation of the client.`
   /**
    * getInstanceOptions - Returns current instance options, such as domain or app slug
    *
-   * @returns {object}
+   * @returns {import("./types").InstanceOptions}
    */
   getInstanceOptions() {
     return this.instanceOptions

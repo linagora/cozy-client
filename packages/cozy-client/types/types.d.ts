@@ -1436,6 +1436,17 @@ export type ClientCapabilities = {
     flat_subdomains?: boolean;
 };
 /**
+ * Options of the instance. In a web page, they are the ones the stack injects
+ * in the root node: the content of `data-cozy`, and the other `data-*`
+ * attributes under their dataset name (`cozyDefaultWallpaper`).
+ */
+export type InstanceOptions = {
+    [option: string]: any;
+    capabilities?: ClientCapabilities;
+    locale?: string;
+    subdomain?: SubdomainType;
+};
+/**
  * - A document
  */
 export type CouchDBDocument = {
