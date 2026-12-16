@@ -1476,6 +1476,35 @@ describe('DocumentCollection', () => {
       )
     })
 
+    it.each([
+      '_design/by_message.account_filter_(path_$nin_(/Settings))',
+      '_design/123'
+    ])('should create an escaped index instead of migrating %s', async _id => {
+      const partialFilter = { path: { $nin: ['/Settings'] } }
+      collection.findExistingIndex.mockResolvedValue({ _id })
+
+      await collection.handleMissingIndex(selector, { partialFilter })
+
+      expect(collection.migrateIndex).not.toHaveBeenCalled()
+      expect(collection.createIndex).toHaveBeenCalledWith(['message.account'], {
+        partialFilter,
+        indexName: 'by_message.account_filter_(path_$nin_(%2FSettings))'
+      })
+    })
+
+    it('should throw when the escaped index already exists', async () => {
+      collection.findExistingIndex.mockResolvedValue({
+        _id: '_design/by_message.account_filter_(path_$nin_(%2FSettings))'
+      })
+
+      await expect(
+        collection.handleMissingIndex(selector, {
+          partialFilter: { path: { $nin: ['/Settings'] } }
+        })
+      ).rejects.toThrow('Index already exists')
+      expect(collection.createIndex).not.toHaveBeenCalled()
+    })
+
     it('should create new index, with or without indexedFields', async () => {
       collection.findExistingIndex.mockResolvedValue(null)
       collection.createIndex.mockResolvedValue({})
