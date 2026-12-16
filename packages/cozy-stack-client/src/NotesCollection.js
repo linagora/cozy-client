@@ -62,9 +62,10 @@ class NotesCollection extends DocumentCollection {
   async all({ bookmark } = {}) {
     const path = querystring.buildURL('/notes', { 'page[cursor]': bookmark })
     const resp = await this.stackClient.fetchJSON('GET', path)
-    // Only the query string of the relative link matters, not the host
-    const nextLink = new URL(get(resp, 'links.next', ''), 'http://localhost')
-    const nextBookmark = nextLink.searchParams.get('page[cursor]') || undefined
+    const nextLink = get(resp, 'links.next', '')
+    const nextLinkURL = new URL(`${this.stackClient.uri}${nextLink}`)
+    const nextBookmark =
+      nextLinkURL.searchParams.get('page[cursor]') || undefined
 
     return {
       ...resp,
