@@ -40,7 +40,7 @@
   "scripts": {
     "build": "../../bin/build",
     "watch": "yarn run build --watch",
-    "prepublishOnly": "yarn run build",
+    "prepublishOnly": "yarn run build && node ../../bin/declaration-stubs.js",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
