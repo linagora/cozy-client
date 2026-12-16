@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [63.0.1](https://github.com/linagora/cozy-client/compare/v63.0.0...v63.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **cozy-stack-client:** Paginate the notes of NotesCollection.all ([44e7fe4](https://github.com/linagora/cozy-client/commit/44e7fe400d865a3ea32bdbdcfa8b18a93e5502aa))
+* **cozy-stack-client:** Read the notes cursor without the client URI ([7803a70](https://github.com/linagora/cozy-client/commit/7803a70f43cbba5ec76d3df66a99493cc4c75da7))
+
+
+
+
+
 # [63.0.0](https://github.com/linagora/cozy-client/compare/v62.5.0...v63.0.0) (2026-12-15)
 
 **Note:** Version bump only for package cozy-stack-client
