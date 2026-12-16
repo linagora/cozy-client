@@ -2,10 +2,15 @@ import CozyLink from './CozyLink'
 import logger from 'cozy-logger'
 import { resolveForceLink } from './forceLink'
 
+/**
+ * @typedef {object} DataProxy
+ * @property {(operation: any, options?: any) => Promise<any>} [requestLink] - Executes the operation (a query or a mutation), available once the dataproxy is ready
+ */
+
 export default class DataProxyLink extends CozyLink {
   /**
    * @param {object} [options] - Options
-   * @param  {object} [options.dataproxy] - The dataproxy reference
+   * @param  {DataProxy} [options.dataproxy] - The dataproxy reference
    */
   constructor({ dataproxy } = {}) {
     super()
@@ -31,7 +36,7 @@ export default class DataProxyLink extends CozyLink {
    * Thus, this method will be typically called afterwards by the DataProxyProvider once
    * the dataproxy is ready and set
    *
-   * @param {object} dataproxy - The dataproxy instance
+   * @param {DataProxy} dataproxy - The dataproxy instance
    */
   registerDataProxy(dataproxy) {
     this.dataproxy = dataproxy

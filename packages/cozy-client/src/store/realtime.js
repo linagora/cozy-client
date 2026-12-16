@@ -44,9 +44,9 @@ const enhanceDoc = async (doc, options) => {
 /**
  * DispatchChange
  *
- * @param {object} client CozyClient instance
+ * @param {import("../CozyClient").default} client CozyClient instance
  * @param {import("../types").CozyClientDocument} document Document to update
- * @param {import("../types").Mutation} mutationDefinitionCreator Mutation to apply
+ * @param {(document: import("../types").CozyClientDocument) => import("../types").Mutation} mutationDefinitionCreator Mutation to apply
  *
  */
 const dispatchChange = (client, document, mutationDefinitionCreator) => {
@@ -72,7 +72,7 @@ const dispatchChange = (client, document, mutationDefinitionCreator) => {
 /**
  * Dispatches a create action for a document to update CozyClient store from realtime callbacks.
  *
- * @param {object} client - CozyClient instance
+ * @param {import("../CozyClient").default} client - CozyClient instance
  * @param {import("../types").Doctype} doctype - Doctype of the document to create
  * @param {import("../types").CouchDBDocument} couchDBDoc - Document to create
  * @param {DispatchOptions} [options] Options
@@ -94,7 +94,7 @@ export const dispatchCreate = async (
 /**
  * Dispatches a update action for a document to update CozyClient store from realtime callbacks.
  *
- * @param {object} client - CozyClient instance
+ * @param {import("../CozyClient").default} client - CozyClient instance
  * @param {import("../types").Doctype} doctype - Doctype of the document to create
  * @param {import("../types").CouchDBDocument} couchDBDoc - Document to create
  * @param {DispatchOptions} [options] Options
@@ -116,7 +116,7 @@ export const dispatchUpdate = async (
 /**
  * Dispatches a delete action for a document to update CozyClient store from realtime callbacks.
  *
- * @param {object} client - CozyClient instance
+ * @param {import("../CozyClient").default} client - CozyClient instance
  * @param {import("../types").Doctype} doctype - Doctype of the document to create
  * @param {import("../types").CouchDBDocument} couchDBDoc - Document to create
  * @param {DispatchOptions} [options] Options

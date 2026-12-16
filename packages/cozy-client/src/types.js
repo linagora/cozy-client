@@ -232,9 +232,10 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * A redux store, like the one made by `createStore` of redux
+ * A redux store, like the one made by `createStore` of redux. The types of its state and of its
+ * actions belong to the application, so they are not described.
  *
- * @typedef {import('redux').Store} ReduxStore
+ * @typedef {import('redux').Store<any, any>} ReduxStore
  */
 
 /**
@@ -258,7 +259,10 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * @typedef {object} Mutation
+ * A mutation, as the `Mutations` helpers build it: its `mutationType` and the
+ * documents or the references it applies to
+ *
+ * @typedef {{ mutationType: string, [key: string]: any }} Mutation
  */
 
 /**
@@ -340,11 +344,17 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * Environment variables, like `process.env`
+ * Environment variables, like `process.env`.
+ * Only the variables read by `CozyClient.fromEnv` are described.
  *
- * @typedef {object} NodeEnvironment
- * @property {string} [COZY_URL] - URL of the Cozy
- * @property {string} [COZY_CREDENTIALS] - Token of the Cozy, or the OAuth credentials serialized in JSON
+ * - `COZY_URL`: URL of the Cozy
+ * - `COZY_CREDENTIALS`: token of the Cozy, or the OAuth credentials serialized in JSON
+ *
+ * @typedef {{
+ *   [key: string]: string | undefined;
+ *   COZY_URL?: string;
+ *   COZY_CREDENTIALS?: string;
+ * }} NodeEnvironment
  */
 
 /**
@@ -512,7 +522,7 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * @typedef {Object.<string, Array<Reference>>} ReferenceMap
+ * @typedef {Record<string, Array<Reference>>} ReferenceMap
  */
 
 /**
