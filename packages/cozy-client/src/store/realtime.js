@@ -15,10 +15,10 @@ import { receiveMutationResult } from './mutations'
  */
 const normalizeDoc = (couchDBDoc, doctype, driveId) => {
   return {
-    id: couchDBDoc._id,
-    _type: doctype,
     ...(doctype === DOCTYPE_FILES && driveId ? { driveId } : {}),
-    ...couchDBDoc
+    ...couchDBDoc,
+    ...(couchDBDoc._id ? { id: couchDBDoc._id } : {}),
+    _type: doctype
   }
 }
 
