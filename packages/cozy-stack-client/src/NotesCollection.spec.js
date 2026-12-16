@@ -62,6 +62,48 @@ describe('NotesCollection', () => {
       expect(stackClient.fetchJSON).toHaveBeenCalledWith('GET', '/notes')
     })
 
+    const notes = count =>
+      Array.from({ length: count }, (_, i) => ({ _id: `${i}`, attributes: {} }))
+
+    it('should paginate with the cursor of the stack', async () => {
+      jest.spyOn(stackClient, 'fetchJSON').mockResolvedValue({
+        data: notes(100),
+        links: { next: '/notes?page[cursor]=cursor-2' },
+        meta: { count: 100 }
+      })
+
+      const result = await collection.all({ bookmark: 'cursor-1' })
+      expect(stackClient.fetchJSON).toHaveBeenCalledWith(
+        'GET',
+        '/notes?page[cursor]=cursor-1'
+      )
+      expect(result.next).toBe(true)
+      expect(result.bookmark).toBe('cursor-2')
+    })
+
+    it('should tell there is no next page after a page that is not full', async () => {
+      jest.spyOn(stackClient, 'fetchJSON').mockResolvedValue({
+        data: notes(99),
+        links: { next: '/notes?page[cursor]=cursor-3' },
+        meta: { count: 99 }
+      })
+
+      const result = await collection.all({ bookmark: 'cursor-2' })
+      expect(result.next).toBe(false)
+    })
+
+    it('should tell there is no next page without a next link', async () => {
+      jest.spyOn(stackClient, 'fetchJSON').mockResolvedValue({
+        data: notes(100),
+        links: {},
+        meta: { count: 100 }
+      })
+
+      const result = await collection.all()
+      expect(result.next).toBe(false)
+      expect(result.bookmark).toBeUndefined()
+    })
+
     it('should normalize documents', async () => {
       jest.spyOn(stackClient, 'fetchJSON').mockResolvedValue({
         data: [{ _id: '1', attributes: { title: 'Test Note' } }],

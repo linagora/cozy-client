@@ -1522,7 +1522,7 @@ Implements `DocumentCollection` API to interact with the /notes endpoint of the 
 * [NotesCollection](#NotesCollection)
     * [new NotesCollection(stackClient, [options])](#new_NotesCollection_new)
     * [.get(id)](#NotesCollection+get) ⇒ <code>Object</code>
-    * [.all()](#NotesCollection+all) ⇒ <code>Object</code>
+    * [.all([options])](#NotesCollection+all) ⇒ <code>Promise.&lt;{data, links, meta, next, bookmark}&gt;</code>
     * [.destroy(note)](#NotesCollection+destroy) ⇒ <code>Object</code>
     * [.create(options)](#NotesCollection+create) ⇒ <code>Object</code>
     * [.fetchURL(note)](#NotesCollection+fetchURL) ⇒ <code>Object</code>
@@ -1551,11 +1551,17 @@ Fetches the note data
 
 <a name="NotesCollection+all"></a>
 
-### notesCollection.all() ⇒ <code>Object</code>
-Fetches all notes
+### notesCollection.all([options]) ⇒ <code>Promise.&lt;{data, links, meta, next, bookmark}&gt;</code>
+Fetches a page of notes, the most recently updated first
 
 **Kind**: instance method of [<code>NotesCollection</code>](#NotesCollection)  
-**Returns**: <code>Object</code> - The JSON API conformant response.  
+**Returns**: <code>Promise.&lt;{data, links, meta, next, bookmark}&gt;</code> - The JSON API conformant response.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [options] | <code>object</code> | The fetch options |
+| [options.bookmark] | <code>string</code> | The cursor of the page to fetch |
+
 <a name="NotesCollection+destroy"></a>
 
 ### notesCollection.destroy(note) ⇒ <code>Object</code>

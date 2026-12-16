@@ -1,9 +1,15 @@
+import get from 'lodash/get'
+
 import DocumentCollection from './DocumentCollection'
 import { normalizeDoctypeJsonApi } from './normalize'
+import * as querystring from './querystring'
 import { uri, sharedDriveApiPrefix } from './utils'
 import { getDefaultSchema as modelDefaultSchema } from './NotesSchema'
 export const NOTES_DOCTYPE = 'io.cozy.notes'
 export const NOTES_URL_DOCTYPE = 'io.cozy.notes.url'
+
+// The fixed page size of GET /notes on the stack
+const NOTES_PAGE_SIZE = 100
 
 const normalizeNote = normalizeDoctypeJsonApi(NOTES_DOCTYPE)
 const normalizeNoteUrl = normalizeDoctypeJsonApi(NOTES_URL_DOCTYPE)
@@ -47,17 +53,25 @@ class NotesCollection extends DocumentCollection {
   }
 
   /**
-   * Fetches all notes
+   * Fetches a page of notes, the most recently updated first
    *
-   * @returns {{data, links, meta}} The JSON API conformant response.
+   * @param {object} [options] The fetch options
+   * @param {string} [options.bookmark] The cursor of the page to fetch
+   * @returns {Promise<{data, links, meta, next, bookmark}>} The JSON API conformant response.
    */
-  async all() {
-    //TODO: add support for pagination
-    const resp = await this.stackClient.fetchJSON('GET', '/notes')
+  async all({ bookmark } = {}) {
+    const path = querystring.buildURL('/notes', { 'page[cursor]': bookmark })
+    const resp = await this.stackClient.fetchJSON('GET', path)
+    // Only the query string of the relative link matters, not the host
+    const nextLink = new URL(get(resp, 'links.next', ''), 'http://localhost')
+    const nextBookmark = nextLink.searchParams.get('page[cursor]') || undefined
 
     return {
       ...resp,
-      data: resp.data.map(normalizeNote)
+      data: resp.data.map(normalizeNote),
+      // The stack gives a next link even on the last page (CouchDB bookmark)
+      next: nextBookmark !== undefined && resp.data.length >= NOTES_PAGE_SIZE,
+      bookmark: nextBookmark
     }
   }
 
