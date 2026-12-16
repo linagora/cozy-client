@@ -6,7 +6,9 @@ import intersectionBy from 'lodash/intersectionBy'
 import { resolveClass as resolveAssociationClass } from './associations'
 
 /**
- * @typedef {object} DoctypeSchema
+ * The schema of a doctype: its `doctype`, `attributes`, `relationships`…
+ *
+ * @typedef {Record<string, any>} DoctypeSchema
  */
 
 /**

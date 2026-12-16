@@ -35,7 +35,7 @@ export default class ObservableQuery {
   /**
    * Returns the query from the store with hydrated documents.
    *
-   * @typedef {object} HydratedQueryState
+   * @typedef {import('./types').QueryState} HydratedQueryState
    *
    * @returns {HydratedQueryState}
    */

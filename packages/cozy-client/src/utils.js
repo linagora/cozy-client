@@ -2,8 +2,9 @@ import flag from 'cozy-flags'
 import logger from './logger'
 
 /**
- * @typedef {Promise} CancelablePromise
- * @property {Function} cancel - Cancel the promise
+ * A promise with a `cancel` method, which cancels the promise
+ *
+ * @typedef {Promise<any> & { cancel: Function }} CancelablePromise
  */
 
 /**
@@ -11,7 +12,7 @@ import logger from './logger'
  *
  * Rejects with canceled: true as soon as cancel is called
  *
- * @param  {Promise} promise  - Promise
+ * @param  {Promise<any>} promise  - Promise
  * @returns {CancelablePromise} - Promise with .cancel method
  */
 const cancelable = promise => {
@@ -28,7 +29,7 @@ const cancelable = promise => {
     _reject({ canceled: true })
   }
 
-  return wrapped
+  return /** @type {CancelablePromise} */ (wrapped)
 }
 
 export { cancelable }

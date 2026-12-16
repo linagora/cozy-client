@@ -6,7 +6,7 @@
 import DatabaseQueryEngine from './db/dbInterface'
 
 /**
- * @typedef {Promise & Cancelable} CancelablePromise
+ * @typedef {Promise<any> & Cancelable} CancelablePromise
  */
 
 /**
@@ -62,11 +62,11 @@ import DatabaseQueryEngine from './db/dbInterface'
  */
 
 /**
- * @typedef {Object} MangoPartialFilter
+ * @typedef {Record<string, any>} MangoPartialFilter
  */
 
 /**
- * @typedef {object} MangoSelector
+ * @typedef {Record<string, any>} MangoSelector
  */
 
 /**

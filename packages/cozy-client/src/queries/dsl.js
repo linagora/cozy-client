@@ -14,11 +14,15 @@ import logger from '../logger'
  */
 
 /**
- * @typedef {object} MangoSelector
+ * A Mango selector: its keys are the fields to match and the Mango operators
+ *
+ * @typedef {Record<string, any>} MangoSelector
  */
 
 /**
- * @typedef {object} MangoPartialFilter
+ * A Mango selector applied when the index is built
+ *
+ * @typedef {Record<string, any>} MangoPartialFilter
  */
 
 /**

@@ -6,9 +6,9 @@ const GB = 1000 * 1000 * 1000
 const PREMIUM_QUOTA = 50 * GB
 
 /**
- * @typedef {object} InstanceInfo
- * @typedef {object} ContextInfo
- * @typedef {object} DiskUsageInfo
+ * @typedef {Record<string, any>} InstanceInfo
+ * @typedef {Record<string, any>} ContextInfo
+ * @typedef {Record<string, any>} DiskUsageInfo
  */
 
 /**
