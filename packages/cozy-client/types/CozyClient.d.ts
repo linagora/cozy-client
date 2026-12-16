@@ -260,6 +260,19 @@ declare class CozyClient {
      */
     private _promiseCache;
     /**
+     * Generation of the last full load of each query: a page requested for an
+     * older generation is ignored
+     *
+     * @private
+     * @type {Map<string, number>}
+     */
+    private _queryGenerations;
+    /**
+     * @private
+     * @type {number}
+     */
+    private _nextQueryGeneration;
+    /**
      * @type {object}
      */
     storeAccesors: object;

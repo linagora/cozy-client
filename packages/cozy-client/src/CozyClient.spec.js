@@ -1771,8 +1771,6 @@ describe('CozyClient', () => {
           resp = { data: [{ _id: '3', label: 'Rest' }], next: false }
         }
 
-        getRawQueryFromState.mockReturnValue(resp)
-
         ++i
 
         return resp
@@ -1785,7 +1783,7 @@ describe('CozyClient', () => {
       expect(client.query).toHaveBeenCalledTimes(4)
       expect(offsetSpy).toHaveBeenCalled()
       expect(offsetBookmarkSpy).not.toHaveBeenCalled()
-      expect(getRawQueryFromState).toHaveBeenCalled()
+      expect(offsetSpy.mock.calls).toEqual([[1], [2], [3]])
       expect(documents).toMatchSnapshot()
     })
 

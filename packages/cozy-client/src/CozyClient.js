@@ -33,7 +33,6 @@ import {
   receiveMutationResult,
   receiveMutationError,
   getQueryFromState,
-  getRawQueryFromState,
   getCollectionFromState,
   getDocumentFromState,
   resetState,
@@ -229,6 +228,20 @@ class CozyClient {
      * @type {PromiseCache}
      */
     this._promiseCache = new PromiseCache()
+
+    /**
+     * Generation of the last full load of each query: a page requested for an
+     * older generation is ignored
+     *
+     * @private
+     * @type {Map<string, number>}
+     */
+    this._queryGenerations = new Map()
+    /**
+     * @private
+     * @type {number}
+     */
+    this._nextQueryGeneration = 0
 
     if (options.uri && options.token) {
       this.login()
@@ -566,6 +579,7 @@ class CozyClient {
     }
 
     if (this.store) {
+      this._queryGenerations.clear()
       this.dispatch(resetState())
     }
     this.emit('logout')
@@ -1028,24 +1042,54 @@ client.query(Q('io.cozy.bills'))`)
         return
       }
     }
+    const isPagination = Boolean(
+      existingQuery?.definition &&
+        (definition.skip || definition.bookmark) &&
+        (definition.skip !== existingQuery.definition.skip ||
+          definition.bookmark !== existingQuery.definition.bookmark)
+    )
+    let generation = this._queryGenerations.get(queryId)
+    if (isPagination && generation === undefined) {
+      generation = ++this._nextQueryGeneration
+      this._queryGenerations.set(queryId, generation)
+    }
+    // The cursor of a page requested while the query loads may already be
+    // obsolete: the caller still gets the page, the store ignores it.
+    const isPageDuringRefresh = Boolean(
+      isPagination &&
+        (existingQuery?.isFetching || existingQuery?.fetchStatus === 'loading')
+    )
+    const requestKey = isPagination
+      ? stringify({ definition, queryId, generation })
+      : stringify(definition)
+    const backgroundFetching =
+      options.backgroundFetching !== undefined
+        ? options.backgroundFetching
+        : this.options.backgroundFetching
     // If we already have the same query in loading state, no
     // need to refetch it. We return the promise we already
     // have in the promiseCache
     if (existingQuery && Object.keys(existingQuery).length > 0) {
       if (existingQuery.fetchStatus === 'loading') {
-        return this._promiseCache.get(() => stringify(definition))
+        const pendingRequest = this._promiseCache.get(() => requestKey)
+        if (pendingRequest || (!backgroundFetching && !isPagination)) {
+          return pendingRequest
+        }
       }
     }
     if (!this.disableStoreForQueries) {
       this.ensureQueryExists(queryId, definition, options)
+      if (!isPagination) {
+        generation = ++this._nextQueryGeneration
+        this._queryGenerations.set(queryId, generation)
+      }
     }
+    const isStalePage = () =>
+      isPageDuringRefresh ||
+      (isPagination && generation !== this._queryGenerations.get(queryId))
 
     try {
-      const backgroundFetching =
-        options.backgroundFetching !== undefined
-          ? options.backgroundFetching
-          : this.options.backgroundFetching
-      if (!this.disableStoreForQueries) {
+      if (!this.disableStoreForQueries && !isPageDuringRefresh) {
         this.dispatch(loadQuery(queryId, { backgroundFetching }))
       }
 
@@ -1055,17 +1099,19 @@ client.query(Q('io.cozy.bills'))`)
               executeQueryFromState(this.store.getState(), definition)
             )
         : () => this.requestQuery(definition, linkOptions)
-      const response = await this._promiseCache.exec(requestFn, () =>
-        stringify(definition)
+      const response = await this._promiseCache.exec(
+        requestFn,
+        () => requestKey
       )
-      if (this.disableStoreForQueries) {
+      if (this.disableStoreForQueries || isStalePage()) {
         return response
       }
 
       this.dispatch(
         receiveQueryResult(queryId, response, {
           update,
-          backgroundFetching
+          // Pagination appends even when loading happens in the background.
+          backgroundFetching: isPagination ? false : backgroundFetching
         })
       )
       this.performanceApi.measure({
@@ -1075,6 +1121,9 @@ client.query(Q('io.cozy.bills'))`)
       })
       return response
     } catch (error) {
+      if (isStalePage()) {
+        return null
+      }
       this.performanceApi.measure({
         markName: markQuery,
         measureName: `${markQuery} error`,
@@ -1117,12 +1166,9 @@ client.query(Q('io.cozy.bills'))`)
             mergedOptions
           )
         } else {
-          const currentResult = getRawQueryFromState(
-            this.store.getState(),
-            queryId
-          )
+          // The store ignores pages of an older generation: count our own
           resp = await this.query(
-            queryDefinition.offset(currentResult.data.length),
+            queryDefinition.offset(documents.length),
             mergedOptions
           )
         }
@@ -1680,6 +1726,7 @@ instantiation of the client.`
       )
     }
 
+    this._queryGenerations.clear()
     this.store = store
   }
 
