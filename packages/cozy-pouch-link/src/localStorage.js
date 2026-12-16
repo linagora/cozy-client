@@ -102,7 +102,7 @@ export class PouchLocalStorage {
   /**
    * Get the persisted doctypes
    *
-   * @returns {Promise<object>} The synced doctypes
+   * @returns {Promise<Record<string, import("./types").SyncInfo>>} The synced doctypes
    */
   async getPersistedSyncedDoctypes() {
     const item = await this.storageEngine.getItem(

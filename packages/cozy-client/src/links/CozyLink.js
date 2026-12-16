@@ -1,4 +1,8 @@
 export default class CozyLink {
+  /**
+   * @param {any} [requestHandler] - Replaces `request` when it is a function; any other value is ignored
+   * @param {any} [persistHandler] - Replaces `persistCozyData` when it is a function; any other value is ignored
+   */
   constructor(requestHandler, persistHandler) {
     if (typeof requestHandler === 'function') {
       this.request = requestHandler

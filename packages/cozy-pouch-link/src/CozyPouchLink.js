@@ -52,8 +52,7 @@ const addBasicAuth = (url, basicAuth) => {
  * @param {string} uri - The base URI of the Cozy instance.
  * @param {Object} token - The authentication token object, must have a toBasicAuth() method.
  * @param {string} doctype - The doctype for which to construct the replication URL.
- * @param {Object} [replicationOptions] - Additional replication options.
- * @param {string} [replicationOptions.driveId] - If present, indicates replication is for a shared drive and which one.
+ * @param {import('./types').DoctypeReplicationOptions} [replicationOptions] - Additional replication options. Its driveId, if present, indicates replication is for a shared drive and which one.
  * @returns {string} The fully constructed replication URL.
  */
 export const getReplicationURL = (uri, token, doctype, replicationOptions) => {
@@ -68,7 +67,7 @@ export const getReplicationURL = (uri, token, doctype, replicationOptions) => {
 const doNothing = (operation, result = null) => {}
 
 /**
- * @typedef {import('cozy-client/src/types').CozyClientDocument & { cozyPouchData: any }} CozyPouchDocument *
+ * @typedef {import('cozy-client/types/types').CozyClientDocument & { cozyPouchData?: any, rev?: string }} CozyPouchDocument *
  * @typedef {"idle"|"replicating"} ReplicationStatus
  */
 
@@ -81,9 +80,9 @@ const doNothing = (operation, result = null) => {}
  * @property {number} [replicationInterval] Milliseconds between periodic replications
  * @property {string[]} doctypes Doctypes to replicate
  * @property {boolean} isReadOnly Whether or not the link is read-only and should forward any write operation
- * @property {Record<string, object>} doctypesReplicationOptions A mapping from doctypes to replication options. All pouch replication options can be used, as well as the "strategy" option that determines which way the replication is done (can be "sync", "fromRemote" or "toRemote")
+ * @property {Record<string, import('./types').DoctypeReplicationOptions>} doctypesReplicationOptions A mapping from doctypes to replication options. All pouch replication options can be used, as well as the "strategy" option that determines which way the replication is done (can be "sync", "fromRemote" or "toRemote")
  * @property {import('./types').LinkPlatform} platform Platform specific adapters and methods
- * @property {import('cozy-client/src/performances/types').PerformanceAPI} [performanceApi] - The performance API that can be used to measure performances
+ * @property {import('cozy-client/types/performances/types').PerformanceAPI} [performanceApi] - The performance API that can be used to measure performances
  */
 
 /**
@@ -140,7 +139,7 @@ class PouchLink extends CozyLink {
       }
     )
 
-    /** @type {import('cozy-client/src/performances/types').PerformanceAPI} */
+    /** @type {import('cozy-client/types/performances/types').PerformanceAPI} */
     this.performanceApi = performanceApi || defaultPerformanceApi
   }
 
@@ -164,8 +163,7 @@ class PouchLink extends CozyLink {
    * Get the authenticated replication URL for a specific doctype
    *
    * @param {string} doctype - The document type to replicate (e.g., 'io.cozy.files')
-   * @param {object} [replicationOptions={}] - Replication options
-   * @param {string} [replicationOptions.driveId] - The ID of the shared drive to replicate (for shared drives)
+   * @param {import('./types').DoctypeReplicationOptions} [replicationOptions={}] - Replication options. Its driveId is the ID of the shared drive to replicate (for shared drives)
    * @returns {string} The authenticated replication URL
    */
   getReplicationURL(doctype, replicationOptions) {
@@ -445,7 +443,7 @@ class PouchLink extends CozyLink {
    * Returns the registered physical doctype for a given logical doctype and query options.
    *
    * @param {any} logicalDoctype - The logical doctype
-   * @param {object} [options] - Optional query options
+   * @param {{ driveId?: string }} [options] - Optional query options
    */
   getDbDoctype(logicalDoctype, options) {
     const driveId = options?.driveId
@@ -458,7 +456,7 @@ class PouchLink extends CozyLink {
 
   /**
    * @param {any} doctype - The doctype
-   * @param {object} [options] - Optional query options
+   * @param {import('cozy-client/types/types').QueryOptions} [options] - Optional query options
    */
   getQueryEngineFromDoctype(doctype, options) {
     const logicalDoctype = doctype
@@ -673,8 +671,8 @@ class PouchLink extends CozyLink {
   }
 
   /**
-   * @param {object} operation - The query operation
-   * @param {object} [options] - Optional query options
+   * @param {import('cozy-client').QueryDefinition | ReturnType<import('cozy-client').QueryDefinition['toDefinition']>} operation - The query operation: a QueryDefinition, or its plain form given by `toDefinition()` (used for warmup queries)
+   * @param {import('cozy-client/types/types').QueryOptions} [options] - Optional query options
    */
   async executeQuery(
     {
@@ -874,7 +872,7 @@ class PouchLink extends CozyLink {
    * already managed, so the list stays free of duplicates.
    *
    * @param {string} doctype - The name of the doctype to add.
-   * @param {Object} replicationOptions - The replication options for the doctype.
+   * @param {import('./types').DoctypeReplicationOptions} replicationOptions - The replication options for the doctype.
    * @param {Object} options - The replication options for the doctype.
    * @param {boolean} [options.shouldStartReplication=true] - Whether the replication should be started.
    */

@@ -16,7 +16,7 @@ export const isDatabaseUnradableError = error => {
  *
  * @param {URL} url - The remote instance URL, including the credentials
  * @param {object} params - The params to query the remote instance
- * @returns {Promise<object>} The instance response
+ * @returns {Promise<Record<string, any>>} The instance response
  */
 export const fetchRemoteInstance = async (url, params = {}) => {
   const access = new AccessToken({ accessToken: url.password })

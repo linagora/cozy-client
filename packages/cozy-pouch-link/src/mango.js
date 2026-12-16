@@ -88,7 +88,7 @@ export const getIndexFieldsFromFind = (
 /**
  * Create the PouchDB index if not existing
  *
- * @param {object} db - The pouch db
+ * @param {any} db - The pouch db
  * @param {Array} fields - Fields to index
  * @param {object} indexOption - Options for the index
  * @param {object} [indexOption.partialFilter] - partialFilter
