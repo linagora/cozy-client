@@ -5,9 +5,15 @@ import CozyClient from '../CozyClient'
 const DEFAULT_CACHE_TIMEOUT_QUERIES = 10 * 60 * 1000 // 10 minutes
 
 /**
+ * An app of the registry which is in maintenance, as stored by the io.cozy.apps_registry/maintenance query
+ *
+ * @typedef {import("../types").CozyClientDocument & { slug: string }} AppInMaintenance
+ */
+
+/**
  * Returns all apps in maintenance
  *
- * @returns {import("../types").AppsDoctype[]} An array with all apps in maintenance
+ * @returns {AppInMaintenance[]} An array with all apps in maintenance
  */
 const useAppsInMaintenance = () => {
   const { data: appsInMaintenance } = useQuery(
@@ -21,7 +27,7 @@ const useAppsInMaintenance = () => {
     }
   )
 
-  return appsInMaintenance || []
+  return /** @type {AppInMaintenance[]} */ (appsInMaintenance || [])
 }
 
 export default useAppsInMaintenance

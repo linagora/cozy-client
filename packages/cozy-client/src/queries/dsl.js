@@ -42,7 +42,7 @@ class QueryDefinition {
    * @param {MangoPartialFilter} [options.partialFilter] - The partial index definition to filter docs.
    * @param {Array<object>} [options.sort] - The sorting params.
    * @param {Array<string>} [options.includes] - The docs to include.
-   * @param {string|null} [options.referenced] - The referenced document.
+   * @param {import('../types').CozyClientDocument|null} [options.referenced] - The referenced document.
    * @param {number|null} [options.limit] - The document's limit to return.
    * @param {number|null} [options.skip] - The number of docs to skip.
    * @param {import('../types').CouchDBViewCursor} [options.cursor] - The cursor to paginate views.
@@ -354,7 +354,7 @@ class QueryDefinition {
   /**
    * Use the [file reference system](https://docs.cozy.io/en/cozy-stack/references-docs-in-vfs/)
    *
-   * @param {object} document The reference document
+   * @param {import('../types').CozyClientDocument} document The reference document
    * @returns {QueryDefinition}  The QueryDefinition object.
    */
   referencedBy(document) {

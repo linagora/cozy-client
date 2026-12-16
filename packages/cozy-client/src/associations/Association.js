@@ -74,7 +74,7 @@ import { QueryDefinition } from '../queries/dsl'
  */
 class Association {
   /**
-   * @param  {object} target - Original object containing raw data
+   * @param  {import("../types").CozyClientDocument} target - Original object containing raw data
    * @param  {string} name - Attribute under which the association is stored
    * @param  {string} doctype - Doctype of the documents managed by the association
    * @param {object} options - Options passed from the client
@@ -89,7 +89,7 @@ class Association {
     /**
      * The original document declaring the relationship
      *
-     * @type {object}
+     * @type {import("../types").CozyClientDocument}
      */
     this.target = target
     /**

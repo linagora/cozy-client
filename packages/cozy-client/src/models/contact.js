@@ -44,7 +44,7 @@ export const getInitials = contact => {
 /**
  * Returns the contact's main email
  *
- * @param {import('../types').IOCozyContact} contact - A contact
+ * @param {Partial<import('../types').IOCozyContact>} contact - A contact
  * @returns {string} - The contact's main email
  */
 export const getPrimaryEmail = contact =>
@@ -55,7 +55,7 @@ export const getPrimaryEmail = contact =>
 /**
  * Returns the contact's main cozy
  *
- * @param {import('../types').IOCozyContact} contact - A contact
+ * @param {Partial<import('../types').IOCozyContact>} contact - A contact
  * @returns {string} - The contact's main cozy
  */
 export const getPrimaryCozy = contact =>
@@ -66,7 +66,7 @@ export const getPrimaryCozy = contact =>
 /**
  * Returns the contact's main cozy url without protocol
  *
- * @param {import('../types').IOCozyContact} contact - A contact
+ * @param {Partial<import('../types').IOCozyContact>} contact - A contact
  * @returns {string} - The contact's main cozy url
  */
 export const getPrimaryCozyDomain = contact => {
@@ -110,7 +110,7 @@ const defaultFullnameAttributes = [
 /**
  * Makes fullname from contact name
  *
- * @param {import('../types').IOCozyContact} contact - A contact
+ * @param {Partial<import('../types').IOCozyContact>} contact - A contact
  * @param {{ attributesFullname: FullnameAttributes[] }} [opts] - Options
  * @returns {string} - The contact's fullname
  */
@@ -145,7 +145,7 @@ export const getFullname = contact => {
 /**
  * Makes displayName from contact data
  *
- * @param {import('../types').IOCozyContact} contact - A contact
+ * @param {Partial<import('../types').IOCozyContact>} contact - A contact
  * @param {{ attributesFullname: FullnameAttributes[] }} [opts] - Options
  * @returns {string} - The contact's displayName
  */
@@ -184,7 +184,7 @@ export const getDisplayName = contact => {
 /**
  * Makes 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
  *
- * @param {import('../types').IOCozyContact} contact - A contact
+ * @param {Partial<import('../types').IOCozyContact>} contact - A contact
  * @returns {string} - the contact's 'byFamilyNameGivenNameEmailCozyUrl' index
  */
 export const makeDefaultSortIndexValue = contact => {
@@ -243,7 +243,7 @@ export const getIndexByFamilyNameGivenNameEmailCozyUrl = contact => {
 /**
  * Whether the document is a contact
  *
- * @param {object} doc - A document (from io.cozy.something, or com.bitwarden or anything else)
+ * @param {import('../types').CozyClientDocument} doc - A document (from io.cozy.something, or com.bitwarden or anything else)
  * @returns {boolean}
  */
 export const isContact = doc => doc._type === CONTACTS_DOCTYPE
@@ -285,7 +285,7 @@ export const cleanFormattedAddress = formattedAddress => {
 /**
  * Returns the contact's formatted address
  *
- * @param {object} address - A contact address
+ * @param {import('../types').ContactAddress} address - A contact address
  * @param {function} t - Translate function
  * @returns {string} - The contact's formatted address
  */
@@ -309,7 +309,7 @@ export const getFormattedAddress = (address, t) => {
 /**
  * Update fullname, displayName and Index values of a contact
  *
- * @param {object} contact - an io.cozy.contact document
+ * @param {Partial<import('../types').IOCozyContact>} contact - an io.cozy.contact document
  * @returns {object} an io.cozy.contact document
  */
 export const updateIndexFullNameAndDisplayName = contact => {

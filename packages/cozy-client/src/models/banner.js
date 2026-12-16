@@ -132,7 +132,7 @@ const isConflict = error =>
 /**
  * The banners to display, in order.
  *
- * @param {object} client - A CozyClient instance
+ * @param {import('../CozyClient').default} client - A CozyClient instance
  * @param {object} [options] - Options
  * @param {Date} [options.now] - The current time
  * @returns {Promise<Banner[]>} The banners to render
@@ -155,7 +155,7 @@ export const getActiveBanners = async (client, { now = new Date() } = {}) => {
  * A native client rendering one slot reads this rather than taking the head of
  * the list itself, so the ordering rules stay in one place.
  *
- * @param {object} client - A CozyClient instance
+ * @param {import('../CozyClient').default} client - A CozyClient instance
  * @param {object} [options] - Options
  * @param {Date} [options.now] - The current time
  * @returns {Promise<Banner|null>} The highest priority banner, or null
@@ -169,7 +169,7 @@ export const getActiveBanner = async (client, options) =>
  * The stored document is written back rather than the one the caller holds,
  * whose severity and surface have had the fallbacks applied.
  *
- * @param {object} client - A CozyClient instance
+ * @param {import('../CozyClient').default} client - A CozyClient instance
  * @param {Banner} banner - The banner to dismiss
  * @param {object} [options] - Options
  * @param {string} [options.dismissedAt] - The timestamp to record

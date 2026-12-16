@@ -16,7 +16,7 @@ export default class HasOneInPlace extends Association {
 
   /**
    * @param {import("../types").CozyClientDocument} document - Document to query
-   * @param {object} client - The CozyClient instance
+   * @param {import("../CozyClient").default} client - The CozyClient instance
    * @param {Association} assoc - The query params
    *
    * @returns {import("../types").CozyClientDocument | QueryDefinition}

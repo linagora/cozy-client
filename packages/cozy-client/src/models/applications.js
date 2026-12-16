@@ -9,7 +9,7 @@ const STORE_SLUG = 'store'
  * Returns the store URL of an app/konnector
  *
  * @param {Array} [appData=[]] Apps data, as returned by endpoint /apps/ or /konnectors
- * @param {object} [app={}] AppObject
+ * @param {{ slug?: string }} [app={}] AppObject
  * @returns {string} URL as string
  */
 export const getStoreURL = (appData = [], app = {}) => {
@@ -32,7 +32,7 @@ export const getStoreURL = (appData = [], app = {}) => {
  *
  * @param  {Array}  [appData=[]]   Apps data, as returned by endpoint /apps/ or
  * /konnectors/
- * @param  {object} [app={}] AppObject
+ * @param  {{ slug?: string }} [app={}] AppObject
  * @returns {string}                URL as string
  */
 export const getStoreInstallationURL = (appData = [], app = {}) => {
@@ -47,16 +47,17 @@ export const getStoreInstallationURL = (appData = [], app = {}) => {
 
 /**
  *
- * @param {Array} apps Array of apps returned by /apps /konnectors
- * @param {object} wantedApp io.cozy.app with at least a slug
- * @returns {object} The io.cozy.app is installed or undefined if not
+ * @template T
+ * @param {Array<T & { slug?: string }>} apps Array of apps returned by /apps /konnectors
+ * @param {{ slug?: string }} wantedApp io.cozy.app with at least a slug
+ * @returns {(T & { slug?: string }) | undefined} The io.cozy.app is installed or undefined if not
  */
 export const isInstalled = (apps = [], wantedApp = {}) => {
   return apps.find(app => app.slug === wantedApp.slug)
 }
 
 /**
- * @param {object} app io.cozy.apps document
+ * @param {Partial<import('../types').IOCozyApp>} app io.cozy.apps document
  * @returns {string} url to the app
  */
 export const getUrl = app => {
@@ -100,10 +101,11 @@ export const getAppDisplayName = (app, lang) => {
  * sortApplicationsList - Sort the apps based on the slugs in parameters. Apps listed in the slugsOrder array will be added first
  * and will respect the order defined by slugsOrder and other apps will be added after.
  *
- * @param {object[]} apps io.cozy.apps array
+ * @template T
+ * @param {Array<T & { slug?: string }>} apps io.cozy.apps array
  * @param {string[]} slugsOrder slugs array
  *
- * @returns {object[]} io.cozy.apps array
+ * @returns {Array<T & { slug?: string }>} io.cozy.apps array
  */
 export const sortApplicationsList = (apps, slugsOrder) => {
   return [...apps].sort((a, b) => {

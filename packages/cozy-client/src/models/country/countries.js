@@ -328,7 +328,7 @@ export const getAllCountries = lang => {
  * Find country by its ISO code
  *
  * @param {(string|number)} code - ISO 3166-1 alpha-2, alpha-3 or numeric code
- * @returns {function(import('../../types').Country): boolean}
+ * @returns {(item: import('../../types').Country) => boolean}
  */
 const findCountryByISOCode = code => item => {
   const normalizeCodeType = code?.toString()?.toUpperCase()

@@ -10,13 +10,15 @@ export const hasExtensionInstalledAttribute = async client => {
   try {
     const {
       data: { extension_installed }
-    } = await client.fetchQueryAndGetFromState({
-      definition: Q('io.cozy.settings').getById('io.cozy.settings.bitwarden'),
-      options: {
-        as: 'io.cozy.settings/io.cozy.settings.bitwarden',
-        singleDocData: true
+    } = /** @type {import("../types").QueryState & { data: { extension_installed?: boolean } }} */ (await client.fetchQueryAndGetFromState(
+      {
+        definition: Q('io.cozy.settings').getById('io.cozy.settings.bitwarden'),
+        options: {
+          as: 'io.cozy.settings/io.cozy.settings.bitwarden',
+          singleDocData: true
+        }
       }
-    })
+    ))
 
     return Boolean(extension_installed)
   } catch {

@@ -24,7 +24,7 @@ const btoa = require('btoa')
  * @param  {Function} serverOptions.onListen - Callback called when the
  * server starts
  *
- * @typedef {object} DestroyableServer
+ * @typedef {http.Server & { destroy: (callback?: (err?: Error) => void) => void }} DestroyableServer
  * @function destroy
  *
  * @returns {DestroyableServer}
@@ -44,7 +44,7 @@ const createCallbackServer = serverOptions => {
     onListen()
   })
   enableDestroy(server)
-  return server
+  return /** @type {DestroyableServer} */ (server)
 }
 
 /**
@@ -60,10 +60,10 @@ const createCallbackServer = serverOptions => {
  *
  * @param {object} serverOptions - Options for the OAuth callback server
  * @param {number} serverOptions.port - Port used for the OAuth callback server
- * @param {Function} serverOptions.onAuthentication - Callback when the user authenticates
- * @param {Function} serverOptions.onListen - Callback called with the authentication URL
+ * @param {Function} [serverOptions.onAuthentication] - Callback when the user authenticates
+ * @param {Function} [serverOptions.onListen] - Callback called with the authentication URL
  * @param {string} serverOptions.route - Route used for authentication
- * @param {boolean} serverOptions.shouldOpenAuthenticationPage - Whether the authentication
+ * @param {boolean} [serverOptions.shouldOpenAuthenticationPage] - Whether the authentication
  * page should be automatically opened (default: true)
  *
  * @private
@@ -164,7 +164,17 @@ const readJSON = (fs, filename) => {
  * - Starts a local server to listen for the oauth callback
  * - Resolves with the client after user authentication
  *
- * @param {object} clientOptions Same as CozyClient::constructor.
+ * @param {import('../CozyClient').ClientOptions & { scope: string[] }} clientOptions Same as CozyClient::constructor.
+ * @param {object} [serverOpts] - Options for the OAuth callback server, merged with the default ones
+ * @param {number} [serverOpts.port] - Port used for the OAuth callback server (default: 3333)
+ * @param {string} [serverOpts.route] - Route used for authentication (default: '/do_access')
+ * @param {(clientOptions: object) => string} [serverOpts.getSavedCredentials] - Returns the path of the file where
+ * the credentials are saved
+ * @param {Pick<typeof fs, 'existsSync' | 'readFileSync' | 'writeFileSync'>} [serverOpts.fs] - File system used to
+ * read and write the saved credentials (default: node's fs)
+ * @param {Function} [serverOpts.onListen] - Callback called with the authentication URL
+ * @param {boolean} [serverOpts.shouldOpenAuthenticationPage] - Whether the authentication
+ * page should be automatically opened (default: true)
  *
  * @example
  * ```

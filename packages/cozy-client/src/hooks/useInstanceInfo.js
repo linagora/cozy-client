@@ -29,9 +29,16 @@ export const useInstanceInfo = () => {
       hasQueryBeenLoaded(instanceResult) !== null &&
       hasQueryBeenLoaded(contextResult) !== null &&
       hasQueryBeenLoaded(diskUsageResult) !== null,
-    instance: { data: instanceResult.data },
-    context: { data: contextResult.data },
-    diskUsage: { data: diskUsageResult.data }
+    instance: {
+      data: /** @type {import("../types").InstanceData} */ (instanceResult.data)
+    },
+    context: {
+      data: /** @type {import("../types").ContextData} */ (contextResult.data)
+    },
+    diskUsage: {
+      data:
+        /** @type {import("../types").DiskUsageData} */ (diskUsageResult.data)
+    }
   }
 }
 
