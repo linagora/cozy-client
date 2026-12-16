@@ -4,7 +4,6 @@ import CozyStackClient from './CozyStackClient'
 describe('NotesCollection', () => {
   const setup = () => {
     const stackClient = new CozyStackClient()
-    stackClient.uri = 'http://cozy.localhost'
     const collection = new NotesCollection(stackClient)
 
     return { stackClient, collection }

@@ -63,9 +63,9 @@ class NotesCollection extends DocumentCollection {
     const path = querystring.buildURL('/notes', { 'page[cursor]': bookmark })
     const resp = await this.stackClient.fetchJSON('GET', path)
     const nextLink = get(resp, 'links.next', '')
-    const nextLinkURL = new URL(`${this.stackClient.uri}${nextLink}`)
     const nextBookmark =
-      nextLinkURL.searchParams.get('page[cursor]') || undefined
+      new URLSearchParams(nextLink.split('?')[1]).get('page[cursor]') ||
+      undefined
 
     return {
       ...resp,
