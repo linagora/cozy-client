@@ -1,5 +1,5 @@
 /**
- * Used to replace typedoc headings level 4/5 by emphasis text.
+ * Used to replace typedoc headings of level 4 and more by emphasis text.
  * Otherwise, the headings are present in the right navigation and
  * this is too much.
  */
@@ -10,17 +10,25 @@ import { visit } from 'unist-util-visit'
 import find from 'unist-util-find'
 
 const typedocHeadingsToStrip = {
-  'Defined in': true,
   'Parameters': true,
   'Returns': true,
-  'Type declaration': true,
+  'Type Declaration': true,
+  'Type Parameters': true,
   'Inherited from': true,
-  'Overrides': true
+  'Overrides': true,
+  'Get Signature': true,
+  'Set Signature': true,
+  'Example': true,
+  'Throws': true,
+  'Deprecated': true,
+  'Description': true,
+  'Param': true,
+  'Todo': true
 }
 
 const isTypedocHeadingToStrip = (node) => {
   return node.type === 'heading' && node.children.length == 1 &&
-    (node.depth == 4 || node.depth == 5) && typedocHeadingsToStrip[node.children[0].value] 
+    node.depth >= 4 && typedocHeadingsToStrip[node.children[0].value] 
 }
 
 export default function (options) {

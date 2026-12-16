@@ -1,0 +1,17 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "plugin": [
+    "typedoc-plugin-markdown",
+    "typedoc-plugin-rename-defaults",
+    "./scripts/typedoc-router.mjs"
+  ],
+  "excludeExternals": true,
+  "excludePrivate": true,
+  "gitRevision": "master",
+  "hidePageHeader": true,
+  "membersWithOwnFile": ["Class", "Interface"],
+  "parametersFormat": "table",
+  "readme": "none",
+  "router": "flat",
+  "skipErrorChecking": true
+}

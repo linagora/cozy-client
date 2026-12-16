@@ -40,7 +40,7 @@ yarn build         # required before tests: packages resolve each other from dis
 yarn lint
 yarn test
 yarn docs          # regenerates docs/api/** (typedoc)
-yarn types         # regenerates packages/*/types/** (tsc, from JSDoc)
+yarn types         # type-checks and regenerates packages/*/types/** (tsc, from JSDoc)
 yarn bench         # micro-benchmarks, see packages/cozy-client/benchmarks/README.md
 ```
 

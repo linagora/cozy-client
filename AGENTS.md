@@ -42,6 +42,16 @@ Packages are written in `.js` with JSDoc, type-checked by `tsc` (`checkJs`) and 
   wrong JSDoc ships a wrong type to every app.
 - Do not hand-edit anything under `packages/*/types/` or `docs/api/`.
 - Do not introduce `.ts` source files.
+- JSDoc is read as TypeScript reads it. `{object}` has no property: give the shape or a
+  typedef as soon as a property is read. Write function types as
+  `{(name: string) => boolean}`, not `{function(string): boolean}`.
+
+Two TypeScript versions are installed on purpose. The packages are checked and their
+types emitted by TypeScript 7 (`yarn types`, configured by `tsconfig.base.json` on top of
+`cozy-tsconfig`). The root keeps TypeScript 6 for typedoc only, which needs the
+JavaScript compiler API that TypeScript 7 does not have; typedoc does not type-check.
+The packages of the workspace are resolved as installed packages (`preserveSymlinks`):
+`cozy-stack-client` ships no types, so it is `any` here as it is in the apps.
 
 ### Generated docs and types are committed — CI fails if they drift
 

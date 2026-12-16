@@ -1,0 +1,17 @@
+{
+  "extends": "cozy-tsconfig/library",
+  "exclude": [
+    "${configDir}/src/**/*.spec.*"
+  ],
+  "compilerOptions": {
+    "checkJs": true,
+    "declarationDir": "${configDir}/types",
+    "noImplicitReturns": true,
+    "preserveSymlinks": true,
+    "strict": false,
+    "types": [
+      "jest",
+      "node"
+    ]
+  }
+}

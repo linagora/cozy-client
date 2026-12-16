@@ -1,12 +1,21 @@
+import { spawnSync } from 'child_process'
+import fs from 'fs'
+import os from 'os'
 import path from 'path'
-import ts from 'typescript'
+
+// TypeScript 7 has no compiler API to call from JavaScript: the consumer is
+// written to a file and checked by the compiler of the package
+const tsc = path.join(
+  path.dirname(require.resolve('typescript/package.json')),
+  'bin/tsc'
+)
+const types = path.resolve(__dirname, '../types')
 
 it('accepts supported create and mutate options in the published types', () => {
-  const filename = path.resolve(__dirname, '../types/CozyClient.consumer.js')
   const source = `
-    import CozyClient from './CozyClient'
-    import { Q } from './queries/dsl'
-    import { dispatchCreate } from './store/realtime'
+    import CozyClient from '${types}/CozyClient'
+    import { Q } from '${types}/queries/dsl'
+    import { dispatchCreate } from '${types}/store/realtime'
 
     const client = new CozyClient({})
     client.create('io.cozy.todos', {}, null, {
@@ -57,28 +66,39 @@ it('accepts supported create and mutate options in the published types', () => {
     // @ts-expect-error Each query updater must be a function.
     client.create('io.cozy.todos', {}, null, { updateQueries: { todos: 'invalid' } })
   `
-  const options = {
-    allowJs: true,
-    checkJs: true,
-    noEmit: true,
-    skipLibCheck: true,
-    esModuleInterop: true,
-    target: ts.ScriptTarget.ES2018,
-    moduleResolution: ts.ModuleResolutionKind.NodeJs,
-    types: []
-  }
-  const host = ts.createCompilerHost(options)
-  const getSourceFile = host.getSourceFile.bind(host)
-  host.getSourceFile = (name, languageVersion, ...args) =>
-    name === filename
-      ? ts.createSourceFile(name, source, languageVersion)
-      : getSourceFile(name, languageVersion, ...args)
-  const program = ts.createProgram([filename], options, host)
-  const diagnostics = ts.getPreEmitDiagnostics(program)
-
-  expect(
-    diagnostics.map(diagnostic =>
-      ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n')
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cozy-client-types-'))
+  try {
+    fs.writeFileSync(path.join(directory, 'consumer.js'), source)
+    const { status, stdout } = spawnSync(
+      process.execPath,
+      [
+        tsc,
+        '--allowJs',
+        '--checkJs',
+        '--noEmit',
+        '--skipLibCheck',
+        '--esModuleInterop',
+        '--strict',
+        'false',
+        '--target',
+        'es2018',
+        '--module',
+        'esnext',
+        '--moduleResolution',
+        'bundler',
+        // The packages of the workspace are read as an application reads them
+        // once installed
+        '--preserveSymlinks',
+        '--pretty',
+        'false',
+        'consumer.js'
+      ],
+      { cwd: directory, encoding: 'utf8' }
     )
-  ).toEqual([])
+
+    expect(stdout).toBe('')
+    expect(status).toBe(0)
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
 })

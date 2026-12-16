@@ -1,8 +1,10 @@
 {
   "devDependencies": {
+    "@types/node": "24.19.5",
     "babel-preset-cozy-app": "1.12.0",
     "babel-preset-react": "6.24.1",
     "commitlint-config-cozy": "0.15.0",
+    "cozy-tsconfig": "3.0.0",
     "eslint": "5.16.0",
     "eslint-config-cozy-app": "1.6.0",
     "eslint-config-react-app": "5.2.1",
@@ -21,10 +23,10 @@
     "react-dom": "16.14.0",
     "redux-mock-store": "1.5.4",
     "remark-cli": "9.0.0",
-    "typedoc": "0.22.13",
-    "typedoc-plugin-markdown": "3.11.14",
-    "typedoc-plugin-rename-defaults": "0.4.0",
-    "typescript": "4.5.5",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typedoc-plugin-rename-defaults": "0.7.3",
+    "typescript": "6.0.3",
     "unist-util-find": "1.0.2",
     "unist-util-visit": "3.1.0",
     "whatwg-fetch": "3.5.0"
@@ -44,8 +46,8 @@
     "cleanTypes": "rm -rf packages/*/types",
     "cleanDocsApi": "rm -rf docs/api",
     "docs": "yarn cleanDocsApi && node scripts/docs.js && yarn docs:cozy-client && yarn docs:cozy-pouch-link",
-    "docs:cozy-client": "yarn typedoc --readme none --hideInPageTOC --excludeExternals --excludePrivate --tsconfig packages/cozy-client/tsconfig.json packages/cozy-client/src/index.js --out docs/api/cozy-client --gitRevision master && yarn remark -o -u ./scripts/strip-typedoc-headings.mjs docs/api/cozy-client/",
-    "docs:cozy-pouch-link": "yarn typedoc --readme none --hideInPageTOC --excludeExternals --excludePrivate --tsconfig packages/cozy-pouch-link/tsconfig.json packages/cozy-pouch-link/src/index.js --out docs/api/cozy-pouch-link --gitRevision master && yarn remark -o -u ./scripts/strip-typedoc-headings.mjs docs/api/cozy-pouch-link/",
+    "docs:cozy-client": "typedoc --options packages/cozy-client/typedoc.json && remark -o -u ./scripts/strip-typedoc-headings.mjs docs/api/cozy-client/",
+    "docs:cozy-pouch-link": "typedoc --options packages/cozy-pouch-link/typedoc.json && remark -o -u ./scripts/strip-typedoc-headings.mjs docs/api/cozy-pouch-link/",
     "beforecommit": "yarn build && yarn docs && yarn types",
     "types": "yarn cleanTypes && cd packages/cozy-client && yarn typecheck && cd ../cozy-pouch-link && yarn typecheck"
   },
