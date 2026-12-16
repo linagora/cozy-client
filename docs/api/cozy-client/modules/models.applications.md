@@ -71,7 +71,7 @@ getAppDisplayName - Combines the translated prefix and name of the app into a si
 | Name | Type | Description |
 | :------ | :------ | :------ |
 | `app` | `any` | io.cozy.apps or io.cozy.konnectors document |
-| `lang` | `string` | Locale to use |
+| `lang` | `string` | - |
 
 *Returns*
 
