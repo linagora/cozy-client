@@ -241,7 +241,10 @@ declare class CozyClient {
     };
     queryIdGenerator: QueryIDGenerator;
     isLogged: boolean;
-    instanceOptions: {};
+    /**
+     * @type {import("./types").InstanceOptions}
+     */
+    instanceOptions: import("./types").InstanceOptions;
     /** Sets public attribute and emits event related to revocation */
     handleRevocationChange(state: any): void;
     /** Emits event when token is refreshed */
@@ -779,9 +782,9 @@ declare class CozyClient {
     /**
      * getInstanceOptions - Returns current instance options, such as domain or app slug
      *
-     * @returns {object}
+     * @returns {import("./types").InstanceOptions}
      */
-    getInstanceOptions(): object;
+    getInstanceOptions(): import("./types").InstanceOptions;
     /**
      * loadInstanceOptionsFromDOM - Loads the dataset injected by the Stack in web pages and exposes it through getInstanceOptions
      *
