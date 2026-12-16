@@ -86,7 +86,7 @@ export class Qualification {
    *     in the given qualification.
    *   - If extra subjects are set, they should exist in the known values.
    *
-   * @param {object} attributes - The qualification attributes to check
+   * @param {QualificationAttributes} attributes - The qualification attributes to check
    */
   checkAttributes(attributes) {
     if (this.purpose !== attributes.purpose) {
@@ -168,7 +168,7 @@ export class Qualification {
   /**
    * Set purpose to the qualification.
    *
-   * @param {Array} purpose - The purpose to set.
+   * @param {string} purpose - The purpose to set.
    * @returns {Qualification} The Qualification object.
    */
   setPurpose(purpose) {
@@ -178,7 +178,7 @@ export class Qualification {
   /**
    * Set sourceCategory to the qualification.
    *
-   * @param {Array} sourceCategory - The sourceCategory to set.
+   * @param {string} sourceCategory - The sourceCategory to set.
    * @returns {Qualification} The Qualification object.
    */
   setSourceCategory(sourceCategory) {
@@ -191,7 +191,7 @@ export class Qualification {
   /**
    * Set sourceSubCategory to the qualification.
    *
-   * @param {Array} sourceSubCategory - The sourceSubCategory to set.
+   * @param {string} sourceSubCategory - The sourceSubCategory to set.
    * @returns {Qualification} The Qualification object.
    */
   setSourceSubCategory(sourceSubCategory) {
@@ -230,7 +230,7 @@ export class Qualification {
   /**
    * Returns the qualification attributes
    *
-   * @returns {object} The qualification attributes
+   * @returns {QualificationAttributes} The qualification attributes
    */
   toQualification() {
     return {
@@ -257,9 +257,10 @@ Qualification.getByLabel = label => {
 /**
  * Set the qualification to the document metadata
  *
- * @param {object} document - The document to set the qualification
- * @param {Qualification} qualification - The qualification to set
- * @returns {object} - The qualified document
+ * @template T
+ * @param {T & object} document - The document to set the qualification
+ * @param {Qualification|QualificationAttributes} qualification - The qualification to set
+ * @returns {T & object} - The qualified document
  */
 export const setQualification = (document, qualification) => {
   if (qualification.label) {
@@ -282,10 +283,11 @@ export const setQualification = (document, qualification) => {
 /**
  * Helper to get the qualification from a document
  *
- * @param {object} document - The document
- * @returns {Qualification|null} - The document qualification
+ * @param {{ metadata?: { qualification?: Qualification|QualificationAttributes }, [key: string]: any }} document - The document
+ * @returns {QualificationAttributes|null} - The document qualification
  */
 export const getQualification = document => {
+  /** @type {QualificationAttributes & { qualification?: QualificationAttributes }} */
   const docQualification = document?.metadata?.qualification
   if (docQualification) {
     const qualification = new Qualification(
@@ -324,7 +326,7 @@ export const isSupportedQualification = label =>
   qualificationModel.qualifications.some(qualif => qualif.label === label)
 
 /**
- * @param {object} document - The document
+ * @param {{ metadata?: { qualification?: Qualification|QualificationAttributes }, [key: string]: any }} document - The document
  * @returns {boolean}
  */
 export const hasSupportedQualification = document => {

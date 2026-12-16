@@ -194,7 +194,7 @@ export const getShortcutImgSrc = file => {
  * Ensures existence of `_id` and `_type`
  *
  * @public
- * @param {object} file - object representing the file
+ * @param {{ _id?: string, id?: string, _type?: string, [key: string]: any }} file - object representing the file
  * @returns {object} full normalized object
  */
 export function normalize(file) {
@@ -207,8 +207,8 @@ export function normalize(file) {
  * Ensure the file has a `path` attribute, or build it
  *
  * @public
- * @param {object} file - object representing the file
- * @param {object} parent - parent directory for the file
+ * @param {{ path?: string, _id?: string, id?: string, name?: string, [key: string]: any }} file - object representing the file
+ * @param {{ path?: string, [key: string]: any }} [parent] - parent directory for the file
  * @returns {object} file object with path attribute
  */
 export function ensureFilePath(file, parent) {
@@ -298,7 +298,7 @@ export const isSharingShortcutNew = file =>
  * Returns whether the sharing shortcut is new
  *
  * @deprecated Prefer to use isSharingShortcutNew.
- * @param {object} file - io.cozy.files document
+ * @param {import("../types").IOCozyFile} file - io.cozy.files document
  *
  * @returns {boolean}
  */
@@ -334,8 +334,8 @@ export const saveFileQualification = async (
 /**
  * Helper to query files based on qualification rules
  *
- * @param {object} client - The CozyClient instance
- * @param {object} docRules - the rules containing the searched qualification and the count
+ * @param {CozyClient} client - The CozyClient instance
+ * @param {{ rules: import("../queries/dsl").MangoSelector, count?: number }} docRules - the rules containing the searched qualification and the count
  * @returns {Promise<import("../types").QueryResult>} The files found by the rules
  */
 export const fetchFilesByQualificationRules = async (client, docRules) => {
@@ -538,7 +538,7 @@ export const moveRelateToSharedDrive = async (client, source, dest, isCopy) => {
  *
  * @param {CozyClient} client       - The CozyClient instance
  * @param {string} dirPath          - Fullpath of directory to upload to ex: path/to/
- * @param {object} file             - HTML Object file
+ * @param {File} file               - HTML Object file
  * @param {object} metadata         - An object containing the wanted metadata to attach
  * @param {object} [params]         - Parameters
  * @param {string} [params.driveId] - ID of the shared drive in which the file should be saved
@@ -618,7 +618,7 @@ export const generateNewFileNameOnConflict = (
  * Generate a file name for a revision
  *
  * @param {import("../types").IOCozyFile} file - io.cozy.files document
- * @param {object} revision - The revision containing the updated_at
+ * @param {{ updated_at: string|Date }} revision - The revision containing the updated_at
  * @param {function} f      - A function taking a a date and a format as arguments to generate the name.
  */
 export const generateFileNameForRevision = (file, revision, f) => {
@@ -746,9 +746,9 @@ export const fetchBlobFileById = async (client, fileId, { driveId } = {}) => {
 /**
  * Copies a file to a specified destination.
  *
- * @param {object} client - The client object used for making API requests.
- * @param {object} file - The file object to be copied.
- * @param {object} destination - The destination object where the file will be copied to.
+ * @param {CozyClient} client - The client object used for making API requests.
+ * @param {import('../types').IOCozyFile | import('../types').NextcloudFile} file - The file object to be copied.
+ * @param {import('../types').IOCozyFolder | import('../types').NextcloudFile} destination - The destination object where the file will be copied to.
  * @param {object} [params] - Parameters
  * @param {string} [params.driveId] - ID of the shared drive in which the file should be saved
  * @returns {Promise} - A promise that resolves with the response from the API.
