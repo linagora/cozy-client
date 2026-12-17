@@ -90,3 +90,21 @@ export const isReactNativeOfflineError = err => {
 export const isDebug = () => {
   return Boolean(flag('debug'))
 }
+
+const sortObjectKeys = (key, value) =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(
+        Object.keys(value)
+          .sort()
+          .map(objectKey => [objectKey, value[objectKey]])
+      )
+    : value
+
+/**
+ * JSON of a value whose objects have their keys sorted: equal values give the
+ * same string, whatever the order their keys were set in.
+ *
+ * @param {any} value - The value to serialize
+ * @returns {string} JSON of the value
+ */
+export const stableStringify = value => JSON.stringify(value, sortObjectKeys)
