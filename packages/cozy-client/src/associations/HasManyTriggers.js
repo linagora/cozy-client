@@ -10,7 +10,11 @@ const TRIGGERS_DOCTYPE = 'io.cozy.triggers'
  */
 class HasManyTriggers extends HasMany {
   get data() {
-    return super.data.filter(({ slug }) => slug === this.target.slug)
+    return super.data.filter(
+      ({ slug }) =>
+        slug ===
+        /** @type {import('../types').IOCozyKonnector} */ (this.target).slug
+    )
   }
 
   /**

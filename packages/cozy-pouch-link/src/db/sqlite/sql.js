@@ -635,13 +635,26 @@ export const deleteIndex = async (db, indexName) => {
 }
 
 /**
+ * @typedef {object} SQLiteRows
+ * @property {number} length - The number of rows
+ * @property {(index: number) => any} [item] - WebSQL-style accessor to the row at `index`. Missing when the rows are a plain array
+ */
+
+/**
+ * @typedef {object} SQLiteResult
+ * @property {SQLiteRows} [rows] - The rows: a plain array of records, or a WebSQL-style accessor
+ * @property {Array<Array<any>>} [rawRows] - The positional rows
+ * @property {Array<string>} [columnNames] - The column names of the positional rows
+ */
+
+/**
  * op-sqlite answers with positional rows (`rawRows`) and the column names beside
  * them, while older releases exposed a WebSQL-style `rows` accessor. parseResults
  * reads `rows.length` and `rows.item(i)`, so every shape is brought back to that
  * contract: otherwise `rows` is undefined and each query dies reading `length`.
  *
- * @param {object} result - A raw op-sqlite result
- * @returns {object} The same result, with a WebSQL-style `rows` accessor
+ * @param {SQLiteResult} result - A raw op-sqlite result
+ * @returns {SQLiteResult} The same result, with a WebSQL-style `rows` accessor
  */
 export const toWebSQLResult = result => {
   if (!result) {

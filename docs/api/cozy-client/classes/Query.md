@@ -2,125 +2,161 @@
 
 # Class: Query
 
-## Hierarchy
+Defined in: [Query.jsx:92](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L92)
+
+## Extends
 
 *   `Component`
 
-    ↳ **`Query`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new Query**(`props`, `context`)
+> **new Query**(`props`, `context`): `Query`
+
+Defined in: [Query.jsx:93](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L93)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `props` | `any` |
 | `context` | `any` |
 
+*Returns*
+
+`Query`
+
 *Overrides*
 
-Component.constructor
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:92](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L92)
+`Component.constructor`
 
 ## Properties
 
 ### childrenArgs
 
-• **childrenArgs**: `any`\[]
+> **childrenArgs**: `any`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:164](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L164)
+Defined in: [Query.jsx:165](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L165)
 
 ***
 
 ### client
 
-• **client**: [`CozyClient`](CozyClient.md)
+> **client**: [`CozyClient`](CozyClient.md)
+
+Defined in: [Query.jsx:107](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L107)
 
 Current client
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:106](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L106)
 
 ***
 
 ### observableQuery
 
-• **observableQuery**: `default`
+> **observableQuery**: `ObservableQuery`
+
+Defined in: [Query.jsx:113](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L113)
 
 Observable query to connect store to query
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:112](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L112)
 
 ***
 
 ### queryUnsubscribe
 
-• **queryUnsubscribe**: `Function`
+> **queryUnsubscribe**: `Function`
+
+Defined in: [Query.jsx:119](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L119)
 
 Callback to unsubscribe from observable query
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:118](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L118)
 
 ***
 
 ### contextTypes
 
-▪ `Static` **contextTypes**: `Object`
+> `static` **contextTypes**: `object`
 
-*Type declaration*
+Defined in: [Query.jsx:175](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L175)
 
-| Name | Type |
-| :------ | :------ |
-| `client` | `Requireable`<`object`> |
-| `store` | `Requireable`<`object`> |
+#### client
+
+> **client**: `Requireable`<`object`> = `PropTypes.object`
+
+#### store
+
+> **store**: `Requireable`<`object`> = `PropTypes.object`
 
 ***
 
 ### defaultProps
 
-▪ `Static` **defaultProps**: `Object`
+> `static` **defaultProps**: `object`
 
-*Type declaration*
+Defined in: [Query.jsx:209](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L209)
 
-| Name | Type |
-| :------ | :------ |
-| `enabled` | `boolean` |
+#### enabled
+
+> **enabled**: `boolean` = `true`
 
 ***
 
 ### propTypes
 
-▪ `Static` **propTypes**: `Object`
+> `static` **propTypes**: `object`
 
-*Type declaration*
+Defined in: [Query.jsx:182](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L182)
 
-| Name | Type |
-| :------ | :------ |
-| `as` | `Requireable`<`string`> |
-| `children` | `Validator`<(...`args`: `any`\[]) => `any`> |
-| `enabled` | `Requireable`<`boolean`> |
-| `fetchPolicy` | `Requireable`<(...`args`: `any`\[]) => `any`> |
-| `query` | `Validator`<`object`> |
+#### as
+
+> **as**: `Requireable`<`string`> = `PropTypes.string`
+
+Name of the query
+
+#### children
+
+> **children**: `Validator`<(...`args`) => `any`> = `PropTypes.func.isRequired`
+
+Function called with the data from the query
+
+#### enabled
+
+> **enabled**: `Requireable`<`boolean`> = `PropTypes.bool`
+
+If set to false, query won't be executed
+
+#### fetchPolicy
+
+> **fetchPolicy**: `Requireable`<(...`args`) => `any`> = `PropTypes.func`
+
+Decides if the query is fetched at mount time. If not present
+the query is always fetched at mount time. Receives the current
+state of the query from the store as 1st argument.
+
+*Example*
+
+If you want to only fetch queries that are older than 30 seconds:
+
+```js
+const cache30s = ({ lastUpdate }) => {
+  return !lastUpdate || (Date.now() - 30 * 1000 > lastUpdate)
+}
+<Query fetchPolicy={cache30s} ... />
+```
+
+#### query
+
+> **query**: `Validator`<`object`>
+
+Query definition that will be executed and observed
 
 ## Methods
 
-### componentDidMount
+### componentDidMount()
 
-▸ **componentDidMount**(): `void`
+> **componentDidMount**(): `void`
+
+Defined in: [Query.jsx:125](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L125)
+
+Called immediately after a component is mounted. Setting state here will trigger re-rendering.
 
 *Returns*
 
@@ -128,22 +164,24 @@ Callback to unsubscribe from observable query
 
 *Overrides*
 
-Component.componentDidMount
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L124)
+`Component.componentDidMount`
 
 ***
 
-### componentDidUpdate
+### componentDidUpdate()
 
-▸ **componentDidUpdate**(`prevProps`): `void`
+> **componentDidUpdate**(`prevProps`): `void`
+
+Defined in: [Query.jsx:147](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L147)
+
+Called immediately after updating occurs. Not called for the initial render.
+
+The snapshot is only present if getSnapshotBeforeUpdate is present and returns non-null.
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `prevProps` | `any` |
 
 *Returns*
@@ -152,17 +190,18 @@ Component.componentDidMount
 
 *Overrides*
 
-Component.componentDidUpdate
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:146](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L146)
+`Component.componentDidUpdate`
 
 ***
 
-### componentWillUnmount
+### componentWillUnmount()
 
-▸ **componentWillUnmount**(): `void`
+> **componentWillUnmount**(): `void`
+
+Defined in: [Query.jsx:153](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L153)
+
+Called immediately before a component is destroyed. Perform any necessary cleanup in this method, such as
+cancelled network requests, or cleaning up any DOM elements created in `componentDidMount`.
 
 *Returns*
 
@@ -170,59 +209,51 @@ Component.componentDidUpdate
 
 *Overrides*
 
-Component.componentWillUnmount
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:152](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L152)
+`Component.componentWillUnmount`
 
 ***
 
-### executeQueryRespectingFetchPolicy
+### executeQueryRespectingFetchPolicy()
 
-▸ **executeQueryRespectingFetchPolicy**(): `void`
+> **executeQueryRespectingFetchPolicy**(): `void`
+
+Defined in: [Query.jsx:132](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L132)
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:131](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L131)
-
 ***
 
-### onQueryChange
+### onQueryChange()
 
-▸ **onQueryChange**(): `void`
+> **onQueryChange**(): `void`
+
+Defined in: [Query.jsx:159](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L159)
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:158](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L158)
-
 ***
 
-### recomputeChildrenArgs
+### recomputeChildrenArgs()
 
-▸ **recomputeChildrenArgs**(): `void`
+> **recomputeChildrenArgs**(): `void`
+
+Defined in: [Query.jsx:164](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L164)
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:163](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L163)
-
 ***
 
-### render
+### render()
 
-▸ **render**(): `any`
+> **render**(): `any`
+
+Defined in: [Query.jsx:168](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L168)
 
 *Returns*
 
@@ -230,8 +261,4 @@ Component.componentWillUnmount
 
 *Overrides*
 
-Component.render
-
-*Defined in*
-
-[packages/cozy-client/src/Query.jsx:167](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Query.jsx#L167)
+`Component.render`

@@ -6,7 +6,7 @@ export const TYPE_DIRECTORY = 'directory'
 export const TYPE_FILE = 'file'
 
 /**
- * @param {object} client - The cozy client
+ * @param {import('cozy-client').default} client - The cozy client
  * @param {string} id - The file id
  * @param {string} [driveId] - Optional shared-drive id to read the file from the drive scope
  */

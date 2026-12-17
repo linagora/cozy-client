@@ -1,3 +1,4 @@
+import CozyClient from './CozyClient';
 /**
  * Creates a client suitable for use in tests
  *
@@ -11,12 +12,12 @@
  * @param  {object} [options.clientFunctions] Functions to overide client functions
  * @returns {CozyClient}
  */
-export function createMockClient({ queries, remote, clientOptions, clientFunctions }?: {
-    queries: object;
-    remote: object;
-    clientOptions: object;
-    clientFunctions: object;
-}): CozyClient;
+declare const createMockClient: ({ queries, remote, clientOptions, clientFunctions }?: {
+    queries?: object;
+    remote?: object;
+    clientOptions?: object;
+    clientFunctions?: object;
+}) => CozyClient;
 /**
  * Creates a client with pre-filled store
  * This can be useful for demo in documentation (e.g. storybook)
@@ -31,10 +32,10 @@ export function createMockClient({ queries, remote, clientOptions, clientFunctio
  * @param  {object} [options.clientFunctions] Functions to overide client functions useful for testing
  * @returns {CozyClient}
  */
-export function createFakeClient({ queries, remote, clientOptions, clientFunctions }?: {
-    queries: object;
-    remote: object;
-    clientOptions: object;
-    clientFunctions: object;
-}): CozyClient;
-import CozyClient from "./CozyClient";
+declare const createFakeClient: ({ queries, remote, clientOptions, clientFunctions }?: {
+    queries?: object;
+    remote?: object;
+    clientOptions?: object;
+    clientFunctions?: object;
+}) => CozyClient;
+export { createMockClient, createFakeClient };

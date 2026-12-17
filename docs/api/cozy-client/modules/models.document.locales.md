@@ -1,55 +1,37 @@
 [cozy-client](../README.md) / [models](models.md) / [document](models.document.md) / locales
 
-# Namespace: locales
-
-[models](models.md).[document](models.document.md).locales
+# locales
 
 ## Functions
 
-### getBoundT
+### getBoundT()
 
-▸ **getBoundT**(`lang`): (`label`: `string`, `opts?`: { `smart_count?`: `number`  }) => `string`
+> **getBoundT**(`lang`): (`label`, `opts?`) => `string`
+
+Defined in: [models/document/locales/index.js:33](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L33)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `lang` | `string` | fr, en, etc |
 
 *Returns*
 
-`fn`
-
-) => string}
-
-▸ (`label`, `opts?`): `string`
-
-*Parameters*
-
-| Name | Type |
-| :------ | :------ |
-| `label` | `string` |
-| `opts?` | `Object` |
-| `opts.smart_count?` | `number` |
-
-*Returns*
-
-`string`
-
-*Defined in*
-
-[packages/cozy-client/src/models/document/locales/index.js:33](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L33)
+(`label`, `opts?`) => `string`
 
 ***
 
-### getLocalizer
+### getLocalizer()
 
-▸ **getLocalizer**(`lang`): `Function`
+> **getLocalizer**(`lang`): `Function`
+
+Defined in: [models/document/locales/index.js:44](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L44)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `lang` | `string` | fr, en, etc |
 
 *Returns*
@@ -57,7 +39,3 @@
 `Function`
 
 *   localization function
-
-*Defined in*
-
-[packages/cozy-client/src/models/document/locales/index.js:44](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/locales/index.js#L44)

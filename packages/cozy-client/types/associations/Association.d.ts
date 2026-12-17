@@ -1,4 +1,4 @@
-export default Association;
+import { QueryDefinition } from '../queries/dsl';
 /**
  * Associations are used by components to access related store documents that are
  * linked in a document. They are also responsible for building the `QueryDefinition` that is
@@ -73,39 +73,11 @@ export default Association;
  */
 declare class Association {
     /**
-     * Derived `Association`s need to implement this method.
-     *
-     * @param {import("../types").CozyClientDocument} document - Document to query
-     * @param {object} client - The CozyClient instance
-     * @param {Association} assoc - Association containing info on how to build the query to fetch related documents
-     *
-     * @returns {import("../types").CozyClientDocument | QueryDefinition }
-     */
-    static query(document: import("../types").CozyClientDocument, client: object, assoc: Association): import("../types").CozyClientDocument | QueryDefinition;
-    /**
-     * @param  {object} target - Original object containing raw data
-     * @param  {string} name - Attribute under which the association is stored
-     * @param  {string} doctype - Doctype of the documents managed by the association
-     * @param {object} options - Options passed from the client
-     * @param {Function} options.get - Get a document from the store
-     * @param {Function} options.query - Execute client query
-     * @param {Function} options.mutate - Execute client mutate
-     * @param {Function} options.save - Execute client save
-     * @param  {Function} options.dispatch - Store's dispatch, comes from the client
-     */
-    constructor(target: object, name: string, doctype: string, options: {
-        get: Function;
-        query: Function;
-        mutate: Function;
-        save: Function;
-        dispatch: Function;
-    });
-    /**
      * The original document declaring the relationship
      *
-     * @type {object}
+     * @type {import("../types").CozyClientDocument}
      */
-    target: object;
+    target: import("../types").CozyClientDocument;
     /**
      * The name of the relationship.
      *
@@ -152,6 +124,24 @@ declare class Association {
      */
     dispatch: Function;
     /**
+     * @param  {import("../types").CozyClientDocument} target - Original object containing raw data
+     * @param  {string} name - Attribute under which the association is stored
+     * @param  {string} doctype - Doctype of the documents managed by the association
+     * @param {object} options - Options passed from the client
+     * @param {Function} options.get - Get a document from the store
+     * @param {Function} options.query - Execute client query
+     * @param {Function} options.mutate - Execute client mutate
+     * @param {Function} options.save - Execute client save
+     * @param  {Function} options.dispatch - Store's dispatch, comes from the client
+     */
+    constructor(target: import("../types").CozyClientDocument, name: string, doctype: string, options: {
+        get: Function;
+        query: Function;
+        mutate: Function;
+        save: Function;
+        dispatch: Function;
+    });
+    /**
      *
      * Returns the raw relationship data as stored in the original document
      *
@@ -184,7 +174,7 @@ declare class Association {
      *
      * @returns {object}
      */
-    get raw(): any;
+    get raw(): object;
     /**
      * Returns the document(s) from the store
      *
@@ -219,6 +209,16 @@ declare class Association {
      *
      * @returns {object}
      */
-    get data(): any;
+    get data(): object;
+    /**
+     * Derived `Association`s need to implement this method.
+     *
+     * @param {import("../types").CozyClientDocument} document - Document to query
+     * @param {object} client - The CozyClient instance
+     * @param {Association} assoc - Association containing info on how to build the query to fetch related documents
+     *
+     * @returns {import("../types").CozyClientDocument | QueryDefinition }
+     */
+    static query(document: import("../types").CozyClientDocument, client: object, assoc: Association): import("../types").CozyClientDocument | QueryDefinition;
 }
-import { QueryDefinition } from "../queries/dsl";
+export default Association;

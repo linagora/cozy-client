@@ -1,6 +1,6 @@
-export function transformRegistryFormatToStackFormat(doc: any): any;
-export const registryEndpoint: "/registry/";
-export default Registry;
+import 'url-search-params-polyfill';
+export declare const transformRegistryFormatToStackFormat: (doc: any) => any;
+export declare const registryEndpoint = "/registry/";
 export type RegistryApp = {
     slug: string;
     terms: object;
@@ -19,8 +19,8 @@ export type RegistryAppChannel = "dev" | "beta" | "stable";
  * @typedef {"dev"|"beta"|"stable"} RegistryAppChannel
  */
 declare class Registry {
-    constructor(options: any);
     client: any;
+    constructor(options: any);
     /**
      * Installs or updates an app from a source.
      *
@@ -83,3 +83,4 @@ declare class Registry {
         version: string;
     }): Promise<RegistryApp>;
 }
+export default Registry;

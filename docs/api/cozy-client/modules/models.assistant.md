@@ -1,8 +1,6 @@
 [cozy-client](../README.md) / [models](models.md) / assistant
 
-# Namespace: assistant
-
-[models](models.md).assistant
+# assistant
 
 ## Interfaces
 
@@ -10,18 +8,18 @@
 
 ## Functions
 
-### createAssistant
+### createAssistant()
 
-▸ **createAssistant**(`client`, `assistantData`): `Promise`<[`Assistant`](../interfaces/models.assistant.Assistant.md)>
+> **createAssistant**(`client`, `assistantData`): `Promise`<[`Assistant`](../interfaces/models.assistant.Assistant.md)>
+
+Defined in: [models/assistant.js:69](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L69)
 
 Creates a new assistant with the provided data.
 
-**`throws`** {Error} - Throws an error if the creation fails
-
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | An instance of CozyClient |
 | `assistantData` | [`Assistant`](../interfaces/models.assistant.Assistant.md) | Data for the new assistant |
 
@@ -31,24 +29,24 @@ Creates a new assistant with the provided data.
 
 *   A promise that resolves with the created assistant document
 
-*Defined in*
+*Throws*
 
-[packages/cozy-client/src/models/assistant.js:69](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L69)
+*   Throws an error if the creation fails
 
 ***
 
-### deleteAssistant
+### deleteAssistant()
 
-▸ **deleteAssistant**(`client`, `assistantId`): `Promise`<`void`>
+> **deleteAssistant**(`client`, `assistantId`): `Promise`<`void`>
+
+Defined in: [models/assistant.js:122](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L122)
 
 Deletes an assistant by its ID.
 
-**`throws`** {Error} - Throws an error if the deletion fails
-
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | An instance of CozyClient |
 | `assistantId` | `string` | The ID of the assistant to delete |
 
@@ -58,24 +56,24 @@ Deletes an assistant by its ID.
 
 *   A promise that resolves when the assistant is deleted
 
-*Defined in*
+*Throws*
 
-[packages/cozy-client/src/models/assistant.js:122](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L122)
+*   Throws an error if the deletion fails
 
 ***
 
-### editAssistant
+### editAssistant()
 
-▸ **editAssistant**(`client`, `assistantId`, `assistantData`): `Promise`<`void`>
+> **editAssistant**(`client`, `assistantId`, `assistantData`): `Promise`<`void`>
+
+Defined in: [models/assistant.js:149](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L149)
 
 Edit assistant with the provided data.
 
-**`throws`** {Error} - Throws an error if the edition fails
-
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `client` | [`CozyClient`](../classes/CozyClient.md) | An instance of CozyClient |
 | `assistantId` | `string` | ID of existed assistant |
 | `assistantData` | [`Assistant`](../interfaces/models.assistant.Assistant.md) | Data for the editted assistant |
@@ -86,6 +84,6 @@ Edit assistant with the provided data.
 
 *   A promise that resolves when the assistant is edited
 
-*Defined in*
+*Throws*
 
-[packages/cozy-client/src/models/assistant.js:149](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/assistant.js#L149)
+*   Throws an error if the edition fails

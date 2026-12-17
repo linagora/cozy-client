@@ -1,4 +1,4 @@
-export default useQueryAll;
+import { QueryDefinition } from '../queries/dsl';
 /**
  * Fetches a queryDefinition and run fetchMore on the query until the query is fully loaded
  *
@@ -6,5 +6,5 @@ export default useQueryAll;
  * @param {import("../types").QueryOptions} options - Options created with Q()
  * @returns {import("../types").UseQueryReturnValue}
  */
-declare function useQueryAll(queryDefinition: QueryDefinition, options: import("../types").QueryOptions): import("../types").UseQueryReturnValue;
-import { QueryDefinition } from "../queries/dsl";
+declare const useQueryAll: (queryDefinition: QueryDefinition, options: import("../types").QueryOptions) => import("../types").UseQueryReturnValue;
+export default useQueryAll;

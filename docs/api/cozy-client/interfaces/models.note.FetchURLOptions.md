@@ -1,41 +1,35 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [note](../modules/models.note.md) / FetchURLOptions
 
-# Interface: FetchURLOptions<>
+# Interface: FetchURLOptions
 
-[models](../modules/models.md).[note](../modules/models.note.md).FetchURLOptions
+Defined in: [models/note.js:5](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L5)
 
 ## Properties
 
-### driveId
+### driveId?
 
-• **driveId**: `string`
+> `optional` **driveId?**: `string`
+
+Defined in: [models/note.js:7](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L7)
 
 Shared drive ID used to fetch the URL
 
-*Defined in*
-
-[packages/cozy-client/src/models/note.js:7](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L7)
-
 ***
 
-### pathname
+### pathname?
 
-• **pathname**: `string`
+> `optional` **pathname?**: `string`
+
+Defined in: [models/note.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L6)
 
 Pathname to use in the URL
 
-*Defined in*
-
-[packages/cozy-client/src/models/note.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L6)
-
 ***
 
-### returnUrl
+### returnUrl?
 
-• **returnUrl**: `string`
+> `optional` **returnUrl?**: `string`
+
+Defined in: [models/note.js:8](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L8)
 
 Return URL to add in query string
-
-*Defined in*
-
-[packages/cozy-client/src/models/note.js:8](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/note.js#L8)

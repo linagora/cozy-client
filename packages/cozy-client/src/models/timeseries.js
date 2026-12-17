@@ -31,7 +31,7 @@ const validateTimeSeriesFormat = timeseries => {
 /**
  * Helper to save a time series document.
  *
- * @param {object} client - The CozyClient instance
+ * @param {import('../CozyClient').default} client - The CozyClient instance
  *
  
  * @param {TimeSeries} timeseriesOption - The time series to save
@@ -62,7 +62,7 @@ export const saveTimeSeries = async (client, timeseriesOption) => {
 /**
  * Helper to retrieve time series by their date interval and source.
  *
- * @param {object} client - The CozyClient instance
+ * @param {import('../CozyClient').default} client - The CozyClient instance
  * @param {object} params - The query params
  * @param {Date} params.startDate - The starting date of the series
  * @param {Date} params.endDate - The end date of the series

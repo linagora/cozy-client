@@ -1,1 +1,1 @@
-export function dehydrate(document: any): {};
+export declare const dehydrate: (document: any) => {};

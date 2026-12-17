@@ -1,57 +1,15 @@
-export default CozyClient;
-export type CozyClientDocument = {
-    /**
-     * - Id of the document
-     */
-    _id?: string;
-    /**
-     * - Id of the document
-     */
-    id?: string;
-    /**
-     * - Type of the document
-     */
-    _type?: string;
-    /**
-     * - Current revision of the document
-     */
-    _rev?: string;
-    /**
-     * - When the document has been deleted
-     */
-    _deleted?: boolean;
-    /**
-     * - Relationships of the document
-     */
-    relationships?: import("./types").ReferencedByRelationship;
-    /**
-     * - referenced by of another document
-     */
-    referenced_by?: import("./types").Reference[];
-    /**
-     * - Cozy Metadata
-     */
-    cozyMetadata?: import("./types").CozyMetadata;
-    /**
-     * - Pouch Metadata
-     */
-    meta?: import("./types").CozyClientDocumentMeta;
-    /**
-     * - When true the document should NOT be replicated to the remote database
-     */
-    cozyLocalOnly?: boolean;
-    /**
-     * - Id of a shared drive, only for shared io.cozy.files
-     */
-    driveId?: string;
-};
+import { QueryDefinition } from './queries/dsl';
+import fetchPolicies from './policies';
+import Schema from './Schema';
+import ObservableQuery from './ObservableQuery';
+import { CozyClient as SnapshotClient } from './testing/snapshots';
+import { QueryIDGenerator } from './store/queries';
+export type CozyClientDocument = import("./types").CozyClientDocument;
 export type ClientOptions = {
-    client?: object;
-    link?: object;
-    links?: object;
+    client?: import('cozy-stack-client').default;
     token?: import("./types").Token;
     uri?: string;
-    stackClient?: object;
+    stackClient?: import('cozy-stack-client').default;
     warningForCustomHandlers?: boolean;
     /**
      * - If set to true, all documents will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc.
@@ -68,9 +26,17 @@ export type ClientOptions = {
      */
     onError?: Function;
     /**
+     * - Backward compatibility
+     */
+    link?: import("./types").Link | import("./types").LinkHandler;
+    /**
+     * - List of links: links or handler functions
+     */
+    links?: Array<import("./types").Link | import("./types").LinkHandler>;
+    /**
      * - Schema description for each doctypes
      */
-    schema?: object;
+    schema?: import("./Schema").SchemaDefinition;
     /**
      * - Metadata about the application that will be used in ensureCozyMetadata
      */
@@ -96,21 +62,19 @@ export type ClientOptions = {
  * @typedef {import("./types").CozyClientDocument} CozyClientDocument
  *
  * @typedef {object} ClientOptions
- * @property {object} [client]
- * @property {object} [link]
- * @property {object} [links]
+ * @property {import('cozy-stack-client').default} [client]
  * @property {import("./types").Token} [token]
  * @property {string} [uri]
- * @property {object} [stackClient]
+ * @property {import('cozy-stack-client').default} [stackClient]
  * @property {boolean} [warningForCustomHandlers]
  * @property {boolean} [autoHydrate] - If set to true, all documents will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc.
  * @property {boolean} [backgroundFetching] - If set to true, backgroundFetching will be enabled by default on every query. Meaning that, when the fetchStatus has already been loaded, it won't be updated during future fetches. Instead, a `isFetching` attribute will be used to indicate when background fetching is started.
  * @property {object} [oauth]
  * @property {Function} [onTokenRefresh]
  * @property {Function} [onError] - Default callback if a query is errored
- * @property  {import("./types").Link}         [link]   - Backward compatibility
- * @property  {Array<import("./types").Link>}  [links]  - List of links
- * @property  {object}       [schema] - Schema description for each doctypes
+ * @property  {import("./types").Link|import("./types").LinkHandler}         [link]   - Backward compatibility
+ * @property  {Array<import("./types").Link|import("./types").LinkHandler>}  [links]  - List of links: links or handler functions
+ * @property  {import("./Schema").SchemaDefinition} [schema] - Schema description for each doctypes
  * @property  {import("./types").AppMetadata}  [appMetadata] - Metadata about the application that will be used in ensureCozyMetadata
  * @property  {import("./types").ClientCapabilities} [capabilities] - Capabilities sent by the stack
  * @property  {boolean} [useCustomStore=false] - If set to true, the client will not instantiate a Redux store automatically. Use this if you want to merge cozy-client's store with your own redux store. Note will have to call `setStore` eventually. See [here](https://docs.cozy.io/en/cozy-client/react-integration/#1b-use-your-own-redux-store) for more information.
@@ -126,63 +90,61 @@ export type ClientOptions = {
  * - Associations
  */
 declare class CozyClient {
+    /** @type {import('./performances/types').PerformanceAPI} */
+    performanceApi: import('./performances/types').PerformanceAPI;
+    appMetadata: import("./types").AppMetadata;
+    loginPromise: Promise<void>;
+    options: {
+        client?: import('cozy-stack-client').default;
+        token?: import("./types").Token;
+        uri?: string;
+        stackClient?: import('cozy-stack-client').default;
+        warningForCustomHandlers?: boolean;
+        autoHydrate?: boolean;
+        backgroundFetching?: boolean;
+        oauth?: object;
+        onTokenRefresh?: Function;
+        onError?: Function;
+        useCustomStore?: boolean;
+        disableStoreForQueries?: boolean;
+    };
+    queryIdGenerator: QueryIDGenerator;
+    isLogged: boolean;
+    instanceOptions: {};
+    schema: Schema;
     /**
-     * To help with the transition from cozy-client-js to cozy-client, it is possible to instantiate
-     * a client with a cookie-based instance of cozy-client-js.
-     *
-     * @param {import("./types").OldCozyClient} oldClient - An instance of the deprecated cozy-client
-     * @param {object} options - CozyStackClient options
-     * @returns {CozyClient}
+     * @type {import("./types").ClientCapabilities}
      */
-    static fromOldClient(oldClient: import("./types").OldCozyClient, options: object): CozyClient;
+    capabilities: import("./types").ClientCapabilities;
+    plugins: {};
     /**
-     * To help with the transition from cozy-client-js to cozy-client, it is possible to instantiate
-     * a client with an OAuth-based instance of cozy-client-js.
+     * Holds in-flight promises for deduplication purpose
      *
-     * Warning: unlike other instantiators, this one needs to be awaited.
-     *
-     * @param {import("./types").OldCozyClient} oldClient - An OAuth instance of the deprecated cozy-client
-     * @param {object} options - CozyStackClient options
-     * @returns {Promise<CozyClient>} An instance of a client, configured from the old client
+     * @private
+     * @type {PromiseCache}
      */
-    static fromOldOAuthClient(oldClient: import("./types").OldCozyClient, options: object): Promise<CozyClient>;
+    _promiseCache;
     /**
-     * In konnector/service context, CozyClient can be instantiated from
-     * environment variables
-     *
-     * @param  {import("./types").NodeEnvironment} [envArg]  - The environment
-     * @param  {object} options - Options
-     * @returns {CozyClient}
+     * @type {object}
      */
-    static fromEnv(envArg?: import("./types").NodeEnvironment, options?: object): CozyClient;
-    /**
-     * When used from an app, CozyClient can be instantiated from the data injected by the stack in
-     * the DOM.
-     *
-     * @param  {object}   options  - CozyClient constructor options
-     * @param  {string}   selector - Options
-     * @returns {CozyClient} - CozyClient instance
-     */
-    static fromDOM(options?: object, selector?: string): CozyClient;
-    /**
-     * Hooks are an observable system for events on documents.
-     * There are at the moment only 2 hooks available.
-     *
-     * - before:destroy, called just before a document is destroyed via CozyClient::destroy
-     * - after:destroy, called after a document is destroyed via CozyClient::destroy
-     *
-     * @example
-     * ```
-     * CozyClient.registerHook('io.cozy.bank.accounts', 'before:destroy', () => {
-     *   console.log('A io.cozy.bank.accounts is being destroyed')
-     * })
-     * ```
-     *
-     * @param  {string}   doctype - Doctype on which the hook will be registered
-     * @param  {string}   name    - Name of the hook
-     * @param  {Function} fn      - Callback to be executed
-     */
-    static registerHook(doctype: string, name: string, fn: Function): void;
+    storeAccesors: object;
+    useCustomStore: boolean;
+    autoHydrate: boolean;
+    disableStoreForQueries: boolean;
+    isRevoked: boolean;
+    storeAccessors: {
+        get: any;
+        save: (document: any, opts: any) => any;
+        dispatch: any;
+        query: (def: any, opts: any) => any;
+        mutate: (def: any, opts: any) => any;
+    };
+    store: import("redux").Store<any, any>;
+    stackClient: any;
+    client: any;
+    /** @type {Array<any>} */
+    links: Array<any>;
+    chain: any;
     /**
      * @param  {ClientOptions} rawOptions - Options
      *
@@ -206,66 +168,6 @@ declare class CozyClient {
      * Cozy-Client will automatically call `this.login()` if provided with a token and an uri
      */
     constructor(rawOptions?: ClientOptions);
-    /** @type {import('./performances/types').PerformanceAPI} */
-    performanceApi: import('./performances/types').PerformanceAPI;
-    appMetadata: import("./types").AppMetadata;
-    loginPromise: Promise<void>;
-    options: {
-        client?: object;
-        token?: import("./types").Token;
-        uri?: string;
-        stackClient?: object;
-        warningForCustomHandlers?: boolean;
-        /**
-         * - If set to true, all documents will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc.
-         */
-        autoHydrate?: boolean;
-        /**
-         * - If set to true, backgroundFetching will be enabled by default on every query. Meaning that, when the fetchStatus has already been loaded, it won't be updated during future fetches. Instead, a `isFetching` attribute will be used to indicate when background fetching is started.
-         */
-        backgroundFetching?: boolean;
-        oauth?: object;
-        onTokenRefresh?: Function;
-        /**
-         * - Default callback if a query is errored
-         */
-        onError?: Function;
-        /**
-         * - If set to true, the client will not instantiate a Redux store automatically. Use this if you want to merge cozy-client's store with your own redux store. Note will have to call `setStore` eventually. See [here](https://docs.cozy.io/en/cozy-client/react-integration/#1b-use-your-own-redux-store) for more information.
-         */
-        useCustomStore?: boolean;
-        /**
-         * - If set to true, the client will not leverage the redux store to execute queries and store data.
-         */
-        disableStoreForQueries?: boolean;
-    };
-    queryIdGenerator: QueryIDGenerator;
-    isLogged: boolean;
-    instanceOptions: {};
-    /** Sets public attribute and emits event related to revocation */
-    handleRevocationChange(state: any): void;
-    /** Emits event when token is refreshed */
-    handleTokenRefresh(token: any): void;
-    schema: Schema;
-    /**
-     * @type {import("./types").ClientCapabilities}
-     */
-    capabilities: import("./types").ClientCapabilities;
-    plugins: {};
-    /**
-     * Holds in-flight promises for deduplication purpose
-     *
-     * @private
-     * @type {PromiseCache}
-     */
-    private _promiseCache;
-    /**
-     * @type {object}
-     */
-    storeAccesors: object;
-    useCustomStore: boolean;
-    autoHydrate: boolean;
-    disableStoreForQueries: boolean;
     /**
      * Gets overrided by MicroEE.mixin
      * This is here just so typescript does not scream
@@ -324,6 +226,44 @@ declare class CozyClient {
      * ```
      */
     registerPlugin(Plugin: any, options: any): any;
+    /**
+     * To help with the transition from cozy-client-js to cozy-client, it is possible to instantiate
+     * a client with a cookie-based instance of cozy-client-js.
+     *
+     * @param {import("./types").OldCozyClient} oldClient - An instance of the deprecated cozy-client
+     * @param {object} options - CozyStackClient options
+     * @returns {CozyClient}
+     */
+    static fromOldClient(oldClient: import("./types").OldCozyClient, options: object): CozyClient;
+    /**
+     * To help with the transition from cozy-client-js to cozy-client, it is possible to instantiate
+     * a client with an OAuth-based instance of cozy-client-js.
+     *
+     * Warning: unlike other instantiators, this one needs to be awaited.
+     *
+     * @param {import("./types").OldCozyClient} oldClient - An OAuth instance of the deprecated cozy-client
+     * @param {object} options - CozyStackClient options
+     * @returns {Promise<CozyClient>} An instance of a client, configured from the old client
+     */
+    static fromOldOAuthClient(oldClient: import("./types").OldCozyClient, options: object): Promise<CozyClient>;
+    /**
+     * In konnector/service context, CozyClient can be instantiated from
+     * environment variables
+     *
+     * @param  {import("./types").NodeEnvironment} [envArg]  - The environment
+     * @param  {ClientOptions & Record<string, any>} options - Options
+     * @returns {CozyClient}
+     */
+    static fromEnv(envArg?: import("./types").NodeEnvironment, options?: ClientOptions & Record<string, any>): CozyClient;
+    /**
+     * When used from an app, CozyClient can be instantiated from the data injected by the stack in
+     * the DOM.
+     *
+     * @param  {object}   options  - CozyClient constructor options
+     * @param  {string}   selector - Options
+     * @returns {CozyClient} - CozyClient instance
+     */
+    static fromDOM(options?: object, selector?: string): CozyClient;
     addSchema(schemaDefinition: any): void;
     registerClientOnLinks(): void;
     /**
@@ -348,7 +288,6 @@ declare class CozyClient {
         uri: string;
     }): Promise<any>;
     _login(options: any): Promise<void>;
-    isRevoked: boolean;
     /**
      * Logs out the client and reset all the links
      *
@@ -378,7 +317,7 @@ declare class CozyClient {
      * Creates a document and saves it on the server
      *
      * @param  {string} type - Doctype of the document
-     * @param  {object} doc - Document to save
+     * @param  {{ _type?: string, [key: string]: any }} doc - Document to save
      * @param  {import("./types").ReferenceMap} [references] - References are a special kind of relationship
      * that is not stored inside the referencer document, they are used for example between a photo
      * and its album. You should not need to use it normally.
@@ -398,7 +337,10 @@ declare class CozyClient {
      *
      * @returns {Promise}
      */
-    create(type: string, doc: object, references?: import("./types").ReferenceMap, options?: Partial<import('./types').MutationOptions>): Promise<any>;
+    create(type: string, doc: {
+        _type?: string;
+        [key: string]: any;
+    }, references?: import("./types").ReferenceMap, options?: Partial<import('./types').MutationOptions>): Promise<any>;
     /**
      * Create multiple documents in one batch.
      * WARNING: this method is currently not supported by the stack, but
@@ -412,11 +354,14 @@ declare class CozyClient {
     /**
      * Create or update a document
      *
-     * @param  {object} doc - Document to save
+     * @param  {{ _type?: string, [key: string]: any }} doc - Document to save
      * @param {object} [options] - options
      * @returns {Promise}
      */
-    save(doc: object, options?: object): Promise<any>;
+    save(doc: {
+        _type?: string;
+        [key: string]: any;
+    }, options?: object): Promise<any>;
     /**
      * Updates multiple documents in one batch. Should have _id and _rev
      *
@@ -474,9 +419,28 @@ declare class CozyClient {
      * relationship class associated to each reference list should support references, otherwise this
      * method will throw.
      *
-     * @returns {import("./types").Mutation[]|import("./types").Mutation}  One or more mutation to execute
+     * @returns {import("./types").Mutation|Array<import("./types").Mutation|((response: any) => import("./types").Mutation[])>}  One mutation, or the save mutation followed by a function that builds the mutations of the references from its response
      */
-    getDocumentSavePlan(document: import("./types").CozyClientDocument, referencesByName?: import("./types").ReferenceMap): import("./types").Mutation[] | import("./types").Mutation;
+    getDocumentSavePlan(document: import("./types").CozyClientDocument, referencesByName?: import("./types").ReferenceMap): import("./types").Mutation | Array<import("./types").Mutation | ((response: any) => import("./types").Mutation[])>;
+    /**
+     * Hooks are an observable system for events on documents.
+     * There are at the moment only 2 hooks available.
+     *
+     * - before:destroy, called just before a document is destroyed via CozyClient::destroy
+     * - after:destroy, called after a document is destroyed via CozyClient::destroy
+     *
+     * @example
+     * ```
+     * CozyClient.registerHook('io.cozy.bank.accounts', 'before:destroy', () => {
+     *   console.log('A io.cozy.bank.accounts is being destroyed')
+     * })
+     * ```
+     *
+     * @param  {string}   doctype - Doctype on which the hook will be registered
+     * @param  {string}   name    - Name of the hook
+     * @param  {Function} fn      - Callback to be executed
+     */
+    static registerHook(doctype: string, name: string, fn: Function): void;
     triggerHook(name: any, document: any): void;
     /**
      * Destroys a document. {before,after}:destroy hooks will be fired.
@@ -524,9 +488,9 @@ declare class CozyClient {
      *
      * @param  {QueryDefinition} queryDefinition - Definition that will be executed
      * @param  {import("./types").QueryOptions} [options] - Options
-     * @returns {Promise<import("./types").QueryResult>}
+     * @returns {Promise<any>} The response of the links (see the `QueryResult` type), or nothing when the query is not executed or when its error is given to `onError`
      */
-    query(queryDefinition: QueryDefinition, { update, executeFromStore, ...options }?: import("./types").QueryOptions): Promise<import("./types").QueryResult>;
+    query(queryDefinition: QueryDefinition, { update, executeFromStore, ...options }?: import("./types").QueryOptions): Promise<any>;
     /**
      * Will fetch all documents for a `queryDefinition`, automatically fetching more
      * documents if the total of documents is superior to the pagination limit. Can
@@ -534,9 +498,9 @@ declare class CozyClient {
      *
      * @param  {QueryDefinition} queryDefinition - Definition to be executed
      * @param {import("./types").QueryOptions} [options] - Options
-     * @returns {Promise<import("./types").QueryResult>} All documents matching the query
+     * @returns {Promise<Array<any>>} All documents matching the query
      */
-    queryAll(queryDefinition: QueryDefinition, options?: import("./types").QueryOptions): Promise<import("./types").QueryResult>;
+    queryAll(queryDefinition: QueryDefinition, options?: import("./types").QueryOptions): Promise<Array<any>>;
     watchQuery(...args: any[]): ObservableQuery;
     makeObservableQuery(queryDefinition: any, options?: {}): ObservableQuery;
     /**
@@ -546,7 +510,7 @@ declare class CozyClient {
      * @param {Partial<import('./types').MutationOptions> & { options?: object }} [params] - Mutation options
      * @returns {Promise}
      */
-    mutate(mutationDefinition: object, { update, updateQueries, ...options }?: Partial<import("./types").MutationOptions> & {
+    mutate(mutationDefinition: object, { update, updateQueries, ...options }?: Partial<import('./types').MutationOptions> & {
         options?: object;
     }): Promise<any>;
     /**
@@ -624,13 +588,6 @@ declare class CozyClient {
         query: (def: any, opts: any) => any;
         mutate: (def: any, opts: any) => any;
     };
-    storeAccessors: {
-        get: any;
-        save: (document: any, opts: any) => any;
-        dispatch: any;
-        query: (def: any, opts: any) => any;
-        mutate: (def: any, opts: any) => any;
-    };
     /**
      * Get a collection of documents from the internal store.
      *
@@ -654,7 +611,7 @@ declare class CozyClient {
      * @param {string} id - Id of the query (set via Query.props.as)
      * @param {object} options - Options
      * @param {boolean} [options.hydrated] - Whether documents should be returned already hydrated
-     * @param  {object} [options.singleDocData] - If true, the "data" returned will be
+     * @param  {boolean} [options.singleDocData] - If true, the "data" returned will be
      * a single doc instead of an array for single doc queries. Defaults to false for backward
      * compatibility but will be set to true in the future.
      *
@@ -662,7 +619,7 @@ declare class CozyClient {
      */
     getQueryFromState(id: string, options?: {
         hydrated?: boolean;
-        singleDocData?: object;
+        singleDocData?: boolean;
     }): import("./types").QueryState;
     /**
      * Executes a query and returns the results from internal store.
@@ -749,12 +706,15 @@ declare class CozyClient {
     setStore(store: import("./types").ReduxStore, { force }?: {
         force?: boolean;
     }): void;
-    store: any;
     ensureStore(): void;
     /**
      * Returns whether the client has been revoked on the server
      */
     checkForRevocation(): Promise<any>;
+    /** Sets public attribute and emits event related to revocation */
+    handleRevocationChange(state: any): void;
+    /** Emits event when token is refreshed */
+    handleTokenRefresh(token: any): void;
     /**
      * If no stack client has been passed in options, creates a default stack
      * client and attaches handlers for revocation and token refresh.
@@ -764,16 +724,17 @@ declare class CozyClient {
      * If `oauth` options are passed, stackClient is an OAuthStackClient.
      */
     createClient(): void;
-    stackClient: any;
-    client: any;
     getClient(): any;
     getStackClient(): any;
     reducer(): (state: {
         documents: {};
         queries: {};
     }, action: any) => {
+        documents: {};
+        queries: {};
+    } | {
         documents: any;
-        queries: Record<string, import("./types").QueryState>;
+        queries: import("./types").QueriesStateSlice;
     };
     dispatch(action: any): any;
     /**
@@ -824,11 +785,9 @@ declare class CozyClient {
      * When this method is called manually, i.e. after a client instanciation,
      * we manually call the links onLogin methods
      *
-     * @param {Array<object>} links - The links to handle
+     * @param {Array<import("./types").Link|import("./types").LinkHandler>} links - The links to handle: links or handler functions
      */
-    setLinks(links: Array<object>): Promise<void>;
-    links: any[];
-    chain: any;
+    setLinks(links: Array<import("./types").Link | import("./types").LinkHandler>): Promise<void>;
     /**
      * Query the cozy-app settings corresponding to the given slug and
      * extract the value corresponding to the given `key`
@@ -853,25 +812,20 @@ declare class CozyClient {
      * @param {T[]=} setterKeys - The new values of the settings to save. It can be a raw dictionary, or a callback that should return a new dictionary
      * @returns {Promise<any>} - The result of the `client.save()` call
      */
-    saveAfterFetchSettings<T_2 extends string>(slug: string, itemsOrSetter: Record<string, any> | ((oldValue: any) => Record<T_2, any>), setterKeys?: T_2[]): Promise<any>;
+    saveAfterFetchSettings<T extends string>(slug: string, itemsOrSetter: Record<string, any> | ((oldValue: any) => Record<T, any>), setterKeys?: T[] | undefined): Promise<any>;
     /**
      * Reset a query
      *
      * This method will reset the query state to its initial state and refetch it.
      *
      * @param {string} queryId - Query id
-     * @returns {Promise<import("./types").QueryState|null>} - Query state or null if the query does not exist
+     * @returns {Promise<import("./types").QueryResult|null>} - Result of the query, or null if the query does not exist
      */
-    resetQuery(queryId: string): Promise<import("./types").QueryState | null>;
+    resetQuery(queryId: string): Promise<import("./types").QueryResult | null>;
 }
 declare namespace CozyClient {
-    export const hooks: {};
+    var hooks: any;
     export { fetchPolicies };
-    export const version: string;
+    export var version: string;
 }
-import { QueryIDGenerator } from "./store/queries";
-import Schema from "./Schema";
-import { QueryDefinition } from "./queries/dsl";
-import ObservableQuery from "./ObservableQuery";
-import { CozyClient as SnapshotClient } from "./testing/snapshots";
-import fetchPolicies from "./policies";
+export default CozyClient;

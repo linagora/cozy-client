@@ -1,21 +1,21 @@
 [cozy-client](../README.md) / [models](models.md) / geo
 
-# Namespace: geo
-
-[models](models.md).geo
+# geo
 
 ## Functions
 
-### computeSpeed
+### computeSpeed()
 
-▸ **computeSpeed**(`distance`, `duration`): `number`
+> **computeSpeed**(`distance`, `duration`): `number`
+
+Defined in: [models/geo.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L12)
 
 Compute the speed from distance and duration
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `distance` | `number` | The distance in meters |
 | `duration` | `number` | The duration in seconds |
 
@@ -25,15 +25,13 @@ Compute the speed from distance and duration
 
 *   The speed, in m/s, rounded to 2 decimals
 
-*Defined in*
-
-[packages/cozy-client/src/models/geo.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L12)
-
 ***
 
-### computeSphericalCenter
+### computeSphericalCenter()
 
-▸ **computeSphericalCenter**(`coordinates`): `Coordinates`
+> **computeSphericalCenter**(`coordinates`): `Coordinates`
+
+Defined in: [models/geo.js:104](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L104)
 
 Compute the geographical center of the given points
 
@@ -44,8 +42,8 @@ but the approximation should be good enough.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `coordinates` | `Coordinates`\[] | The geo points |
 
 *Returns*
@@ -54,15 +52,13 @@ but the approximation should be good enough.
 
 The center point
 
-*Defined in*
-
-[packages/cozy-client/src/models/geo.js:104](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L104)
-
 ***
 
-### deltaLatitude
+### deltaLatitude()
 
-▸ **deltaLatitude**(`distance`): `number`
+> **deltaLatitude**(`distance`): `number`
+
+Defined in: [models/geo.js:172](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L172)
 
 Compute the latitude delta from a distance, in meters.
 
@@ -72,8 +68,8 @@ given distance by this value.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `distance` | `number` | The distance in meters |
 
 *Returns*
@@ -82,15 +78,13 @@ given distance by this value.
 
 The delta latitude degrees
 
-*Defined in*
-
-[packages/cozy-client/src/models/geo.js:172](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L172)
-
 ***
 
-### deltaLongitude
+### deltaLongitude()
 
-▸ **deltaLongitude**(`latitude`, `distance`): `number`
+> **deltaLongitude**(`latitude`, `distance`): `number`
+
+Defined in: [models/geo.js:155](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L155)
 
 Compute the longitude delta from a distance, in meters.
 
@@ -101,8 +95,8 @@ or on the poles (max variation), for instance.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `latitude` | `number` | The latitude |
 | `distance` | `number` | The distance in meters |
 
@@ -112,15 +106,13 @@ or on the poles (max variation), for instance.
 
 the longitude delta degrees
 
-*Defined in*
-
-[packages/cozy-client/src/models/geo.js:155](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L155)
-
 ***
 
-### geodesicDistance
+### geodesicDistance()
 
-▸ **geodesicDistance**(`point1`, `point2`): `number`
+> **geodesicDistance**(`point1`, `point2`): `number`
+
+Defined in: [models/geo.js:65](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L65)
 
 Compute the distance between 2 geographic points, in meters.
 
@@ -133,8 +125,8 @@ See https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `point1` | `Coordinates` | The first point coordinates, in decimal degrees |
 | `point2` | `Coordinates` | The second point coordinates, in decimal degrees |
 
@@ -143,7 +135,3 @@ See https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid
 `number`
 
 The distance between the points, in meters, rounded to 2 decimals
-
-*Defined in*
-
-[packages/cozy-client/src/models/geo.js:65](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/geo.js#L65)

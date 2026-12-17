@@ -1,3 +1,26 @@
+import CozyClient from '../CozyClient';
+export type Document = {
+    _id: string;
+    id: string;
+    _type: string;
+    type: string;
+};
+export type PermissionVerb = ('ALL' | 'GET' | 'PATCH' | 'POST' | 'PUT' | 'DELETE');
+export type PermissionItem = {
+    /**
+     * - ALL, GET, PUT, PATCH, DELETE, POST…
+     */
+    verbs: PermissionVerb[];
+    /**
+     * - defaults to `id`
+     */
+    selector: string;
+    values: string[];
+    /**
+     * - a couch db database like 'io.cozy.files'
+     */
+    type: string;
+};
 /**
  * @typedef {object} Document - Couchdb document like an io.cozy.files
  * @property {string} _id
@@ -24,8 +47,8 @@
  * @param {PermissionVerb[]} [options.writability] - Writability
  * @returns {boolean} true if the note should be displayed read-only
  */
-export function isReadOnly(perm: PermissionItem, options?: {
-    writability: PermissionVerb[];
+export declare function isReadOnly(perm: PermissionItem, options?: {
+    writability?: PermissionVerb[];
 }): boolean;
 /**
  * Fetches the list of permissions blocks
@@ -33,40 +56,24 @@ export function isReadOnly(perm: PermissionItem, options?: {
  * @param {CozyClient} client -
  * @returns {Promise<PermissionItem[]>} list of permissions
  */
-export function fetchOwn(client: CozyClient): Promise<PermissionItem[]>;
+export declare function fetchOwn(client: CozyClient): Promise<PermissionItem[]>;
 /**
  * Checks if the permission item is about a specific doctype
  *
  * @param {PermissionItem} permission -
  * @param {string} type - doctype
  */
-export function isForType(permission: PermissionItem, type: string): boolean;
-export function isDocumentReadOnly(args: any): Promise<boolean>;
-export function isShortcutCreatedOnTheRecipientCozy(permission: Permission): boolean;
-/**
- * - Couchdb document like an io.cozy.files
- */
-export type Document = {
-    _id: string;
-    id: string;
-    _type: string;
-    type: string;
-};
-export type PermissionVerb = "POST" | "DELETE" | "PUT" | "GET" | "PATCH" | "ALL";
-export type PermissionItem = {
+export declare function isForType(permission: PermissionItem, type: string): boolean;
+export declare function isDocumentReadOnly(args: any): Promise<boolean>;
+export type Permission = {
     /**
-     * - ALL, GET, PUT, PATCH, DELETE, POST…
+     * Permission document
      */
-    verbs: PermissionVerb[];
+    data: object;
     /**
-     * - defaults to `id`
+     * Member information from the sharing
      */
-    selector: string;
-    values: string[];
-    /**
-     * - a couch db database like 'io.cozy.files'
-     */
-    type: string;
+    included: any[];
 };
 /**
  * When a cozy to cozy sharing is created Cozy's stack creates a
@@ -79,15 +86,11 @@ export type PermissionItem = {
  * This method is here to tell us if the shortcut's file is created
  * on the recipient's cozy. It can be used to make an UI distinction between the
  * both situation.
+ *
+ * @typedef  {object} Permission
+ * @property {object} data Permission document
+ * @property {Array} included Member information from the sharing
+ *
+ * @param {Permission} permission From getOwnPermissions mainly
  */
-export type Permission = {
-    /**
-     * Permission document
-     */
-    data: object;
-    /**
-     * Member information from the sharing
-     */
-    included: any[];
-};
-import CozyClient from "../CozyClient";
+export declare const isShortcutCreatedOnTheRecipientCozy: (permission: Permission) => boolean;

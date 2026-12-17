@@ -111,21 +111,19 @@ const DOC_UPDATE = 'update'
  * @typedef {import("./types").CozyClientDocument} CozyClientDocument
  *
  * @typedef {object} ClientOptions
- * @property {object} [client]
- * @property {object} [link]
- * @property {object} [links]
+ * @property {import('cozy-stack-client').default} [client]
  * @property {import("./types").Token} [token]
  * @property {string} [uri]
- * @property {object} [stackClient]
+ * @property {import('cozy-stack-client').default} [stackClient]
  * @property {boolean} [warningForCustomHandlers]
  * @property {boolean} [autoHydrate] - If set to true, all documents will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc.
  * @property {boolean} [backgroundFetching] - If set to true, backgroundFetching will be enabled by default on every query. Meaning that, when the fetchStatus has already been loaded, it won't be updated during future fetches. Instead, a `isFetching` attribute will be used to indicate when background fetching is started.
  * @property {object} [oauth]
  * @property {Function} [onTokenRefresh]
  * @property {Function} [onError] - Default callback if a query is errored
- * @property  {import("./types").Link}         [link]   - Backward compatibility
- * @property  {Array<import("./types").Link>}  [links]  - List of links
- * @property  {object}       [schema] - Schema description for each doctypes
+ * @property  {import("./types").Link|import("./types").LinkHandler}         [link]   - Backward compatibility
+ * @property  {Array<import("./types").Link|import("./types").LinkHandler>}  [links]  - List of links: links or handler functions
+ * @property  {import("./Schema").SchemaDefinition} [schema] - Schema description for each doctypes
  * @property  {import("./types").AppMetadata}  [appMetadata] - Metadata about the application that will be used in ensureCozyMetadata
  * @property  {import("./types").ClientCapabilities} [capabilities] - Capabilities sent by the stack
  * @property  {boolean} [useCustomStore=false] - If set to true, the client will not instantiate a Redux store automatically. Use this if you want to merge cozy-client's store with your own redux store. Note will have to call `setStore` eventually. See [here](https://docs.cozy.io/en/cozy-client/react-integration/#1b-use-your-own-redux-store) for more information.
@@ -376,7 +374,7 @@ class CozyClient {
    * environment variables
    *
    * @param  {import("./types").NodeEnvironment} [envArg]  - The environment
-   * @param  {object} options - Options
+   * @param  {ClientOptions & Record<string, any>} options - Options
    * @returns {CozyClient}
    */
   static fromEnv(envArg, options = {}) {
@@ -618,7 +616,7 @@ client.query(Q('io.cozy.bills'))`)
    * Creates a document and saves it on the server
    *
    * @param  {string} type - Doctype of the document
-   * @param  {object} doc - Document to save
+   * @param  {{ _type?: string, [key: string]: any }} doc - Document to save
    * @param  {import("./types").ReferenceMap} [references] - References are a special kind of relationship
    * that is not stored inside the referencer document, they are used for example between a photo
    * and its album. You should not need to use it normally.
@@ -669,7 +667,7 @@ client.query(Q('io.cozy.bills'))`)
   /**
    * Create or update a document
    *
-   * @param  {object} doc - Document to save
+   * @param  {{ _type?: string, [key: string]: any }} doc - Document to save
    * @param {object} [options] - options
    * @returns {Promise}
    */
@@ -834,7 +832,7 @@ client.query(Q('io.cozy.bills'))`)
    * relationship class associated to each reference list should support references, otherwise this
    * method will throw.
    *
-   * @returns {import("./types").Mutation[]|import("./types").Mutation}  One or more mutation to execute
+   * @returns {import("./types").Mutation|Array<import("./types").Mutation|((response: any) => import("./types").Mutation[])>}  One mutation, or the save mutation followed by a function that builds the mutations of the references from its response
    */
   getDocumentSavePlan(document, referencesByName) {
     const isNewDoc = !document._rev
@@ -989,7 +987,7 @@ client.query(Q('io.cozy.bills'))`)
    *
    * @param  {QueryDefinition} queryDefinition - Definition that will be executed
    * @param  {import("./types").QueryOptions} [options] - Options
-   * @returns {Promise<import("./types").QueryResult>}
+   * @returns {Promise<any>} The response of the links (see the `QueryResult` type), or nothing when the query is not executed or when its error is given to `onError`
    */
   async query(queryDefinition, { update, executeFromStore, ...options } = {}) {
     const definition = getDriveScopedQueryDefinition(
@@ -1100,7 +1098,7 @@ client.query(Q('io.cozy.bills'))`)
    *
    * @param  {QueryDefinition} queryDefinition - Definition to be executed
    * @param {import("./types").QueryOptions} [options] - Options
-   * @returns {Promise<import("./types").QueryResult>} All documents matching the query
+   * @returns {Promise<Array<any>>} All documents matching the query
    */
   async queryAll(queryDefinition, options = {}) {
     const queryId =
@@ -1163,7 +1161,10 @@ client.query(Q('io.cozy.bills'))`)
   async mutate(mutationDefinition, { update, updateQueries, ...options } = {}) {
     this.ensureStore()
     const mutationId =
-      options.as || this.queryIdGenerator.generateId(mutationDefinition)
+      options.as ||
+      this.queryIdGenerator.generateId(
+        /** @type {QueryDefinition} */ (mutationDefinition)
+      )
     this.dispatch(initMutation(mutationId, mutationDefinition))
     try {
       const response = await this.requestMutation(mutationDefinition, options)
@@ -1464,7 +1465,7 @@ client.query(Q('io.cozy.bills'))`)
    * @param {string} id - Id of the query (set via Query.props.as)
    * @param {object} options - Options
    * @param {boolean} [options.hydrated] - Whether documents should be returned already hydrated
-   * @param  {object} [options.singleDocData] - If true, the "data" returned will be
+   * @param  {boolean} [options.singleDocData] - If true, the "data" returned will be
    * a single doc instead of an array for single doc queries. Defaults to false for backward
    * compatibility but will be set to true in the future.
    *
@@ -1908,9 +1909,11 @@ instantiation of the client.`
    * When this method is called manually, i.e. after a client instanciation,
    * we manually call the links onLogin methods
    *
-   * @param {Array<object>} links - The links to handle
+   * @param {Array<import("./types").Link|import("./types").LinkHandler>} links - The links to handle: links or handler functions
    */
   async setLinks(links) {
+    // The links as they were given, hence links of any class and handler functions
+    /** @type {Array<any>} */
     this.links = links
       ? links
       : [new StackLink({ performanceApi: this.performanceApi })]
@@ -1966,7 +1969,7 @@ instantiation of the client.`
    * This method will reset the query state to its initial state and refetch it.
    *
    * @param {string} queryId - Query id
-   * @returns {Promise<import("./types").QueryState|null>} - Query state or null if the query does not exist
+   * @returns {Promise<import("./types").QueryResult|null>} - Result of the query, or null if the query does not exist
    */
   async resetQuery(queryId) {
     try {

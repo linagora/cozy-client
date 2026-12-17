@@ -6,6 +6,11 @@ import { queryFileById, TYPE_DIRECTORY } from './files'
 import logger from './logger'
 
 /**
+ * @typedef {import('cozy-client/types/types').IOCozyFile} IOCozyFile
+ * @typedef {import('cozy-client/types/types').IOCozyFolder} IOCozyFolder
+ */
+
+/**
  * The paths are not stored in CouchDB for files, thus there are not in PouchDB neither.
  * So we keep all the file paths in memory to be able to quickly retrieve them
  * at search time.
@@ -36,7 +41,7 @@ export const normalizeDocs = (client, doctype, docs) => {
     // Seed the path cache with every directory's path first, so each file
     // resolves its parent path from memory instead of a per-file getById.
     for (let j = 0; j < docs.length; j++) {
-      const dir = docs[j]
+      const dir = /** @type {IOCozyFile} */ (docs[j])
       if (dir && dir.type === TYPE_DIRECTORY && dir.path) {
         setFilePath(dir._id || dir.id, dir.path)
       }
@@ -91,7 +96,7 @@ export const normalizeDoc = (client, doctype, doc) => {
     normalizeAppsLinks(client, doctype, doc)
   }
   if (doctype === 'io.cozy.files') {
-    computeFileFullpath(client, doc)
+    computeFileFullpath(client, /** @type {IOCozyFile} */ (doc))
   }
 }
 
@@ -181,7 +186,7 @@ export const computeFileFullpath = async (client, file) => {
   // queryFileById can resolve to undefined when offline (no parent dir
   // found in the link chain), so we must guard before destructuring.
   const result = await queryFileById(client, file.dir_id, file.driveId)
-  const parentDir = result?.data
+  const parentDir = /** @type {IOCozyFolder} */ (result?.data)
 
   if (parentDir?.path) {
     const path = buildPathWithName(parentDir.path, file.name)

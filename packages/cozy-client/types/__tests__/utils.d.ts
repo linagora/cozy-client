@@ -1,4 +1,6 @@
-export function queryResultFromData(data: any, opts?: {}): {
+import CozyLink from '../links/CozyLink';
+import CozyClient from '../CozyClient';
+export declare const queryResultFromData: (data: any, opts?: {}) => {
     data: any;
     meta: {
         count: any;
@@ -6,10 +8,8 @@ export function queryResultFromData(data: any, opts?: {}): {
     skip: number;
     next: boolean;
 };
-export function createTestAssets(): {
+export declare const createTestAssets: () => {
     client: CozyClient;
     store: any;
     link: CozyLink;
 };
-import CozyClient from "../CozyClient";
-import CozyLink from "../links/CozyLink";

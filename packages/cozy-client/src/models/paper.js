@@ -453,7 +453,7 @@ export const getTranslatedNameForContact = ({ lang }) => {
 }
 
 /**
- * @param {object[]} contacts - An array of contact
+ * @param {import("../types").IOCozyContact[]} contacts - An array of contact
  * @returns {string} Formatted and translated value of an array of contact
  */
 export const formatContactValue = contacts => {

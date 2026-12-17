@@ -88,7 +88,8 @@ const computeChildrenArgs = queryAttributes => {
   ]
 }
 
-export default class Query extends Component {
+/** @augments {Component<any, any, any>} */
+class Query extends Component {
   constructor(props, context) {
     super(props, context)
     const { client } = context
@@ -208,5 +209,9 @@ Query.propTypes = {
 Query.defaultProps = {
   enabled: true
 }
+
+// Exported once its static properties are set: TypeScript 7 emits an invalid
+// declaration for `export default class` followed by such assignments
+export default Query
 
 export { getQueryAttributes, computeChildrenArgs }

@@ -28,16 +28,19 @@ const humanTimeDelta = timeMs => {
 const TIME_UNITS = [['ms', 1000], ['s', 60], ['m', 60], ['h', 24]]
 
 /**
+ * Options added by `replicateOnce` to the replication options of a doctype
+ *
+ * @typedef {object} ReplicationRunOptions
+ * @property {boolean} initialReplication Whether or not this is an initial replication
+ * @property {string} doctype The doctype to replicate
+ */
+
+/**
  * startReplication - Create a cancellable promise for replication with default options
  *
  * @private
- * @param {object} pouch                 Pouch database instance
- * @param {object} replicationOptions Any option supported by the Pouch replication API (https://pouchdb.com/api.html#replication)
- * @param {string} replicationOptions.strategy The direction of the replication. Can be "fromRemote",  "toRemote" or "sync"
- * @param {boolean} replicationOptions.initialReplication Whether or not this is an initial replication
- * @param {string} [replicationOptions.driveId] - ID of the shared drive to replicate (enables shared drive mode)
- * @param {string} replicationOptions.doctype The doctype to replicate
- * @param {import('cozy-client/types/types').Query[]} replicationOptions.warmupQueries The queries to warmup
+ * @param {any} pouch                 Pouch database instance
+ * @param {import('./types').DoctypeReplicationOptions & ReplicationRunOptions} replicationOptions Any option supported by the Pouch replication API (https://pouchdb.com/api.html#replication), as well as the options specific to the link (strategy, driveId, warmupQueries) and to this run (initialReplication, doctype)
  * @param {Function} getReplicationURL A function that should return the remote replication URL
  * @param {import('./localStorage').PouchLocalStorage} storage Methods to access local storage
  * @param {CozyClient} client - Cozy client instance (required for shared drive replication)
@@ -181,7 +184,7 @@ const filterDocs = docs => {
  * starts from there in case the process stops before the end.
  *
  * @param {object} params - The replications parameters
- * @param {object} params.db - Pouch instance
+ * @param {any} params.db - Pouch instance
  * @param {string} params.baseUrl - The remote instance
  * @param {string} params.doctype - The doctype to replicate
  * @param {import('./localStorage').PouchLocalStorage} params.storage - Methods to access local storage

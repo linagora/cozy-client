@@ -6,7 +6,9 @@ import intersectionBy from 'lodash/intersectionBy'
 import { resolveClass as resolveAssociationClass } from './associations'
 
 /**
- * @typedef {object} DoctypeSchema
+ * The schema of a doctype: its `doctype`, `attributes`, `relationships`…
+ *
+ * @typedef {Record<string, any>} DoctypeSchema
  */
 
 /**
@@ -89,7 +91,7 @@ const ensureCanBeAdded = (newSchemas, existingSchemas) => {
 class Schema {
   /**
    * @param  {SchemaDefinition} schemaDefinition - Schema for the application documents
-   * @param  {object} client - An instance of cozy client (optional)
+   * @param  {{ collection: (doctype: string) => import('./types').DocumentCollection }} client - An instance of cozy client (optional)
    */
   constructor(schemaDefinition = {}, client = null) {
     this.byDoctype = {}

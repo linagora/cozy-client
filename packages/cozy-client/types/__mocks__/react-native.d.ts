@@ -1,3 +1,4 @@
-export namespace reactNative {
-    const Linking: {};
-}
+declare const reactNative: {
+    Linking: {};
+};
+export { reactNative };

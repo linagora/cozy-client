@@ -27,7 +27,7 @@ const ACCOUNT_DOCTYPE = 'io.cozy.accounts'
  * account is labelled after its provider rather than after `auth.login`.
  *
  * @param {Assistant} assistantData - Data for the assistant
- * @param {object} [provider] - Existing provider account to update
+ * @param {import('../types').IOCozyAccount} [provider] - Existing provider account to update
  * @returns {object} The io.cozy.accounts document to save
  */
 const buildProviderAccount = (assistantData, provider) => {

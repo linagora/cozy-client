@@ -1,4 +1,3 @@
-export default withMutations;
 /**
  * @function
  * @description HOC to provide mutations to components. Needs client in context or as prop.
@@ -8,4 +7,5 @@ export default withMutations;
  * more mutations as attributes.
  * @returns {Function} - Component that will receive mutations as props
  */
-declare function withMutations(...mutations: Array<Function>): Function;
+declare const withMutations: (...mutations: Array<Function>) => Function;
+export default withMutations;

@@ -1,8 +1,6 @@
 [cozy-client](../README.md) / [models](models.md) / document
 
-# Namespace: document
-
-[models](models.md).document
+# document
 
 ## Namespaces
 
@@ -16,49 +14,53 @@
 
 ## Functions
 
-### getQualification
+### getQualification()
 
-▸ **getQualification**(`document`): [`Qualification`](../classes/models.document.Qualification.md)
+> **getQualification**(`document`): `QualificationAttributes`
+
+Defined in: [models/document/qualification.js:289](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L289)
 
 Helper to get the qualification from a document
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `document` | `any` | The document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `document` | {\[`key`: `string`]: `any`; `metadata?`: { `qualification?`: [`Qualification`](../classes/models.document.Qualification.md) | `QualificationAttributes`; }; } | The document |
+| `document.metadata?` | { `qualification?`: [`Qualification`](../classes/models.document.Qualification.md) | `QualificationAttributes`; } | - |
+| `document.metadata.qualification?` | [`Qualification`](../classes/models.document.Qualification.md) | `QualificationAttributes` | - |
 
 *Returns*
 
-[`Qualification`](../classes/models.document.Qualification.md)
+`QualificationAttributes`
 
 *   The document qualification
 
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:288](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L288)
-
 ***
 
-### setQualification
+### setQualification()
 
-▸ **setQualification**(`document`, `qualification`): `any`
+> **setQualification**<`T`>(`document`, `qualification`): `any`
+
+Defined in: [models/document/qualification.js:265](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L265)
 
 Set the qualification to the document metadata
 
+*Type Parameters*
+
+| Type Parameter | Description |
+| ------ | ------ |
+| <a id="type-parameter-t"></a> `T` |  |
+
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `document` | `any` | The document to set the qualification |
-| `qualification` | [`Qualification`](../classes/models.document.Qualification.md) | The qualification to set |
+| `qualification` | [`Qualification`](../classes/models.document.Qualification.md) | `QualificationAttributes` | The qualification to set |
 
 *Returns*
 
 `any`
 
 *   The qualified document
-
-*Defined in*
-
-[packages/cozy-client/src/models/document/qualification.js:264](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/document/qualification.js#L264)

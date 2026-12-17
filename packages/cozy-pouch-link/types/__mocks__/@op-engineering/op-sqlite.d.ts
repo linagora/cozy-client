@@ -1,1 +1,1 @@
-export function open(): void;
+export declare const open: () => void;

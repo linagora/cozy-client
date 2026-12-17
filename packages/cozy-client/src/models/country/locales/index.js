@@ -28,7 +28,7 @@ for (const lang of langs) {
 
 /**
  * @param {string} lang - fr, en, etc
- * @returns {{ t: Function, polyglot: object, lang: string }}
+ * @returns {{ t: Function, polyglot: { has: (key: string) => boolean }, lang: string }}
  */
 export const getLocalizer = lang => {
   const polyglot = polyglots[lang] || polyglots['en']

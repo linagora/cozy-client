@@ -1,16 +1,14 @@
-/**
- * This hook manages the state during the saving of a document
- *
- * @returns {import("../types").UseMutationReturnValue}
- */
-export function useMutation({ onSuccess, onError }?: {
-    onSuccess?: any;
+import PropTypes from 'prop-types';
+declare function useMutation({ onSuccess, onError }?: {
     onError?: any;
+    onSuccess?: any;
 }): import("../types").UseMutationReturnValue;
-export namespace useMutation {
-    namespace propTypes {
-        const onSuccess: PropTypes.Requireable<(...args: any[]) => any>;
-        const onError: PropTypes.Requireable<(...args: any[]) => any>;
-    }
+declare namespace useMutation {
+    var propTypes: {
+        /** This function is triggered when the save is successful */
+        onSuccess: PropTypes.Requireable<(...args: any[]) => any>;
+        /** This function is triggered when the save has failed */
+        onError: PropTypes.Requireable<(...args: any[]) => any>;
+    };
 }
-import PropTypes from "prop-types";
+export { useMutation };

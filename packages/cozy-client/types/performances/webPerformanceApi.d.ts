@@ -1,2 +1,2 @@
 /** @type {import('./types').PerformanceAPI} */
-export const webPerformanceApi: import('./types').PerformanceAPI;
+export declare const webPerformanceApi: import('./types').PerformanceAPI;

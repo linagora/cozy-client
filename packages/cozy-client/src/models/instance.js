@@ -6,9 +6,9 @@ const GB = 1000 * 1000 * 1000
 const PREMIUM_QUOTA = 50 * GB
 
 /**
- * @typedef {object} InstanceInfo
- * @typedef {object} ContextInfo
- * @typedef {object} DiskUsageInfo
+ * @typedef {Record<string, any>} InstanceInfo
+ * @typedef {Record<string, any>} ContextInfo
+ * @typedef {Record<string, any>} DiskUsageInfo
  */
 
 /**
@@ -88,13 +88,15 @@ export const hasPasswordDefinedAttribute = async client => {
   try {
     const {
       data: { password_defined }
-    } = await client.fetchQueryAndGetFromState({
-      definition: Q('io.cozy.settings').getById('io.cozy.settings.instance'),
-      options: {
-        as: 'io.cozy.settings/io.cozy.settings.instance',
-        singleDocData: true
+    } = /** @type {import("../types").QueryState & { data: import("../types").InstanceData }} */ (await client.fetchQueryAndGetFromState(
+      {
+        definition: Q('io.cozy.settings').getById('io.cozy.settings.instance'),
+        options: {
+          as: 'io.cozy.settings/io.cozy.settings.instance',
+          singleDocData: true
+        }
       }
-    })
+    ))
 
     return Boolean(password_defined)
   } catch {

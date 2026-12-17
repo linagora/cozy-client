@@ -1,14 +1,14 @@
-export namespace LOCALSTORAGE_STORAGE_KEYS {
-    const SYNCED: string;
-    const WARMUPEDQUERIES: string;
-    const LASTSEQUENCES: string;
-    const LASTREPLICATEDDOCID: string;
-    const ADAPTERNAME: string;
-    const DB_NAMES: string;
-}
-export class PouchLocalStorage {
-    constructor(storageEngine: any);
+export declare const LOCALSTORAGE_STORAGE_KEYS: {
+    SYNCED: string;
+    WARMUPEDQUERIES: string;
+    LASTSEQUENCES: string;
+    LASTREPLICATEDDOCID: string;
+    ADAPTERNAME: string;
+    DB_NAMES: string;
+};
+export declare class PouchLocalStorage {
     storageEngine: any;
+    constructor(storageEngine: any);
     /**
      * Destroy the storage data
      *
@@ -59,9 +59,9 @@ export class PouchLocalStorage {
     /**
      * Get the persisted doctypes
      *
-     * @returns {Promise<object>} The synced doctypes
+     * @returns {Promise<Record<string, import("./types").SyncInfo>>} The synced doctypes
      */
-    getPersistedSyncedDoctypes(): Promise<object>;
+    getPersistedSyncedDoctypes(): Promise<Record<string, import("./types").SyncInfo>>;
     /**
      * Destroy the synced doctypes
      *

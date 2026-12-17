@@ -1,4 +1,4 @@
-export namespace APP_TYPE {
-    const KONNECTOR: string;
-    const WEBAPP: string;
-}
+export declare const APP_TYPE: {
+    KONNECTOR: string;
+    WEBAPP: string;
+};

@@ -1,8 +1,8 @@
-export default withMutation;
-export type Wrapper = React.Component<any, any, any>;
+import { Component } from 'react';
+export type Wrapper = Component;
 /**
  * @typedef {Component} Wrapper
  * @returns {Function}
  */
-declare function withMutation(mutation: any, options?: {}): Function;
-import React from "react";
+declare const withMutation: (mutation: any, options?: {}) => Function;
+export default withMutation;

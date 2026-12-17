@@ -2,68 +2,70 @@
 
 # Class: DataProxyLink
 
-## Hierarchy
+Defined in: [links/DataProxyLink.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L10)
+
+## Extends
 
 *   [`CozyLink`](CozyLink.md)
 
-    ↳ **`DataProxyLink`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new DataProxyLink**(`[options]?`)
+> **new DataProxyLink**(`options?`): `DataProxyLink`
+
+Defined in: [links/DataProxyLink.js:15](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L15)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `[options]` | `Object` | Options |
-| `[options].dataproxy` | `any` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `dataproxy?`: `DataProxy`; } | Options |
+| `options.dataproxy?` | `DataProxy` | The dataproxy reference |
+
+*Returns*
+
+`DataProxyLink`
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[constructor](CozyLink.md#constructor)
-
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L10)
+[`CozyLink`](CozyLink.md).[`constructor`](CozyLink.md#constructor)
 
 ## Properties
 
 ### \_drainingRequests
 
-• **\_drainingRequests**: `boolean`
+> **\_drainingRequests**: `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:14](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L14)
+Defined in: [links/DataProxyLink.js:19](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L19)
 
 ***
 
 ### \_queue
 
-• **\_queue**: `any`\[]
+> **\_queue**: `any`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L13)
+Defined in: [links/DataProxyLink.js:18](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L18)
 
 ***
 
 ### dataproxy
 
-• **dataproxy**: `any`
+> **dataproxy**: `DataProxy`
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L12)
+Defined in: [links/DataProxyLink.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L17)
 
 ## Accessors
 
 ### name
 
-• `get` **name**(): `string`
+*Get Signature*
+
+> **get** **name**(): `string`
+
+Defined in: [links/DataProxyLink.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L26)
+
+Stable name used to target this link via the `forceLink` query option.
 
 *Returns*
 
@@ -71,56 +73,50 @@
 
 *Overrides*
 
-CozyLink.name
-
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L21)
+[`CozyLink`](CozyLink.md).[`name`](CozyLink.md#name)
 
 ## Methods
 
-### \_flushQueue
+### \_flushQueue()
 
-▸ **\_flushQueue**(): `Promise`<`void`>
+> **\_flushQueue**(): `Promise`<`void`>
+
+Defined in: [links/DataProxyLink.js:80](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L80)
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:75](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L75)
-
 ***
 
-### \_onReceiveMessage
+### \_onReceiveMessage()
 
-▸ **\_onReceiveMessage**(`event`): `void`
+> **\_onReceiveMessage**(`event`): `void`
+
+Defined in: [links/DataProxyLink.js:107](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L107)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `event` | `any` |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:102](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L102)
-
 ***
 
-### doRequest
+### doRequest()
 
-▸ **doRequest**(`operation`, `options`): `Promise`<`any`>
+> **doRequest**(`operation`, `options`): `Promise`<`any`>
+
+Defined in: [links/DataProxyLink.js:65](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L65)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `operation` | `any` |
 | `options` | `any` |
 
@@ -128,24 +124,22 @@ CozyLink.name
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:60](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L60)
-
 ***
 
-### persistCozyData
+### persistCozyData()
 
-▸ **persistCozyData**(`data`, `forward`): `Promise`<`void`>
+> **persistCozyData**(`data`, `forward`): `Promise`<`void`>
+
+Defined in: [links/DataProxyLink.js:75](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L75)
 
 Persist the given data into the links storage
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `data` | `any` |
-| `forward` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `data` | `any` | The document to persist |
+| `forward` | `any` | The next persistCozyData of the chain |
 
 *Returns*
 
@@ -153,37 +147,33 @@ Persist the given data into the links storage
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[persistCozyData](CozyLink.md#persistcozydata)
-
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:70](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L70)
+[`CozyLink`](CozyLink.md).[`persistCozyData`](CozyLink.md#persistcozydata)
 
 ***
 
-### registerClient
+### registerClient()
 
-▸ **registerClient**(`client`): `void`
+> **registerClient**(`client`): `void`
+
+Defined in: [links/DataProxyLink.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L30)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `client` | `any` |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L25)
-
 ***
 
-### registerDataProxy
+### registerDataProxy()
 
-▸ **registerDataProxy**(`dataproxy`): `void`
+> **registerDataProxy**(`dataproxy`): `void`
+
+Defined in: [links/DataProxyLink.js:41](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L41)
 
 When the link is given to a cozy-client instance, the dataproxy might not be ready yet.
 Thus, this method will be typically called afterwards by the DataProxyProvider once
@@ -191,34 +181,32 @@ the dataproxy is ready and set
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `dataproxy` | `any` | The dataproxy instance |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `dataproxy` | `DataProxy` | The dataproxy instance |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:36](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L36)
-
 ***
 
-### request
+### request()
 
-▸ **request**(`operation`, `options`, `result`, `forward`): `Promise`<`any`>
+> **request**(`operation`, `options`, `result`, `forward`): `Promise`<`any`>
+
+Defined in: [links/DataProxyLink.js:50](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L50)
 
 Request the given operation from the link
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `operation` | `any` |
-| `options` | `any` |
-| `result` | `any` |
-| `forward` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `operation` | `any` | The operation to request |
+| `options` | `any` | The request options |
+| `result` | `any` | The result from the previous request of the chain |
+| `forward` | `any` | The next request of the chain |
 
 *Returns*
 
@@ -226,17 +214,15 @@ Request the given operation from the link
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[request](CozyLink.md#request)
-
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:45](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L45)
+[`CozyLink`](CozyLink.md).[`request`](CozyLink.md#request)
 
 ***
 
-### reset
+### reset()
 
-▸ **reset**(): `Promise`<`void`>
+> **reset**(): `Promise`<`void`>
+
+Defined in: [links/DataProxyLink.js:46](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L46)
 
 Reset the link data
 
@@ -246,8 +232,4 @@ Reset the link data
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[reset](CozyLink.md#reset)
-
-*Defined in*
-
-[packages/cozy-client/src/links/DataProxyLink.js:41](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/DataProxyLink.js#L41)
+[`CozyLink`](CozyLink.md).[`reset`](CozyLink.md#reset)

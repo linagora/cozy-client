@@ -118,7 +118,7 @@ export function sanitize(manifest) {
     sanitized.fields = sanitizeFields(manifest.fields)
   }
 
-  return sanitized
+  return /** @type {import('../types').SanitizedManifest} */ (sanitized)
 }
 
 /**

@@ -12,8 +12,8 @@
 
 /**
  * @typedef {object} PerformanceAPI
- * @property {function(MeasureOptions): void} measure
- * @property {function(string): string} mark
+ * @property {(options: MeasureOptions) => void} measure
+ * @property {(markName: string) => string} mark
  */
 
 export default {}

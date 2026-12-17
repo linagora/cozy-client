@@ -1,8 +1,6 @@
 [cozy-client](../README.md) / [models](models.md) / banner
 
-# Namespace: banner
-
-[models](models.md).banner
+# banner
 
 ## Interfaces
 
@@ -13,17 +11,17 @@
 
 ### BANNERS_DOCTYPE
 
-• `Const` **BANNERS_DOCTYPE**: `"io.cozy.banners"`
+> `const` **BANNERS_DOCTYPE**: `"io.cozy.banners"` = `'io.cozy.banners'`
 
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L3)
+Defined in: [models/banner.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L3)
 
 ## Functions
 
-### dismiss
+### dismiss()
 
-▸ **dismiss**(`client`, `banner`, `[options]?`): `Promise`<{ `data`: [`Banner`](../interfaces/models.banner.Banner.md)  }>
+> **dismiss**(`client`, `banner`, `options?`): `Promise`<{ `data`: [`Banner`](../interfaces/models.banner.Banner.md); }>
+
+Defined in: [models/banner.js:178](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L178)
 
 Records a dismissal on the stored document, retrying once on a conflict.
 
@@ -32,28 +30,26 @@ whose severity and surface have had the fallbacks applied.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `client` | `any` | A CozyClient instance |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `client` | [`CozyClient`](../classes/CozyClient.md) | A CozyClient instance |
 | `banner` | [`Banner`](../interfaces/models.banner.Banner.md) | The banner to dismiss |
-| `[options]` | `Object` | Options |
-| `[options].dismissedAt` | `string` | - |
+| `options?` | { `dismissedAt?`: `string`; } | Options |
+| `options.dismissedAt?` | `string` | The timestamp to record |
 
 *Returns*
 
-`Promise`<{ `data`: [`Banner`](../interfaces/models.banner.Banner.md)  }>
+`Promise`<{ `data`: [`Banner`](../interfaces/models.banner.Banner.md); }>
 
-> } The dismissed document, null when gone
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:178](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L178)
+The dismissed document, null when gone
 
 ***
 
-### getActiveBanner
+### getActiveBanner()
 
-▸ **getActiveBanner**(`client`, `options`): `Promise`<[`Banner`](../interfaces/models.banner.Banner.md)>
+> **getActiveBanner**(`client`, `options?`): `Promise`<[`Banner`](../interfaces/models.banner.Banner.md)>
+
+Defined in: [models/banner.js:163](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L163)
 
 The single banner to display, for a surface that shows one at a time.
 
@@ -62,11 +58,11 @@ the list itself, so the ordering rules stay in one place.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `client` | `any` | A CozyClient instance |
-| `options` | `Object` | - |
-| `options.now` | `Date` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `client` | [`CozyClient`](../classes/CozyClient.md) | A CozyClient instance |
+| `options?` | { `now?`: `Date`; } | Options |
+| `options.now?` | `Date` | The current time |
 
 *Returns*
 
@@ -74,32 +70,26 @@ the list itself, so the ordering rules stay in one place.
 
 The highest priority banner, or null
 
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:163](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L163)
-
 ***
 
-### getActiveBanners
+### getActiveBanners()
 
-▸ **getActiveBanners**(`client`, `[options]?`): `Promise`<[`Banner`](../interfaces/models.banner.Banner.md)\[]>
+> **getActiveBanners**(`client`, `options?`): `Promise`<[`Banner`](../interfaces/models.banner.Banner.md)\[]>
+
+Defined in: [models/banner.js:140](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L140)
 
 The banners to display, in order.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `client` | `any` | A CozyClient instance |
-| `[options]` | `Object` | Options |
-| `[options].now` | `Date` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `client` | [`CozyClient`](../classes/CozyClient.md) | A CozyClient instance |
+| `options?` | { `now?`: `Date`; } | Options |
+| `options.now?` | `Date` | The current time |
 
 *Returns*
 
 `Promise`<[`Banner`](../interfaces/models.banner.Banner.md)\[]>
 
 The banners to render
-
-*Defined in*
-
-[packages/cozy-client/src/models/banner.js:140](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/banner.js#L140)

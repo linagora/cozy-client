@@ -1,41 +1,35 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [instance](../modules/models.instance.md) / DiskInfos
 
-# Interface: DiskInfos<>
+# Interface: DiskInfos
 
-[models](../modules/models.md).[instance](../modules/models.instance.md).DiskInfos
+Defined in: [models/instance.js:115](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L115)
 
 ## Properties
 
 ### humanDiskQuota
 
-• **humanDiskQuota**: `string`
+> **humanDiskQuota**: `string`
 
-Space used in GB rounded
+Defined in: [models/instance.js:116](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L116)
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:114](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L114)
+{string} - Space used in GB rounded
 
 ***
 
 ### humanDiskUsage
 
-• **humanDiskUsage**: `string`
+> **humanDiskUsage**: `string`
 
-Maximum space available in GB rounded
+Defined in: [models/instance.js:117](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L117)
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:115](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L115)
+{string} - Maximum space available in GB rounded
 
 ***
 
 ### percentUsage
 
-• **percentUsage**: `string`
+> **percentUsage**: `string`
 
-Usage percent of the disk rounded
+Defined in: [models/instance.js:118](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L118)
 
-*Defined in*
-
-[packages/cozy-client/src/models/instance.js:116](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L116)
+{string} - Usage percent of the disk rounded

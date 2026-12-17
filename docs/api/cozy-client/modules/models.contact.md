@@ -1,63 +1,62 @@
 [cozy-client](../README.md) / [models](models.md) / contact
 
-# Namespace: contact
+# contact
 
-[models](models.md).contact
-
-## Type aliases
+## Type Aliases
 
 ### FullnameAttributes
 
-Ƭ **FullnameAttributes**<>: `"namePrefix"` | `"givenName"` | `"additionalName"` | `"familyName"` | `"nameSuffix"`
+> **FullnameAttributes** = `"namePrefix"` | `"givenName"` | `"additionalName"` | `"familyName"` | `"nameSuffix"`
 
-*Defined in*
+Defined in: [models/contact.js:9](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L9)
 
-[packages/cozy-client/src/models/contact.js:9](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L9)
+*Type Parameters*
+
+| Type Parameter |
+| ------ |
 
 ## Variables
 
 ### CONTACTS_DOCTYPE
 
-• `Const` **CONTACTS_DOCTYPE**: `"io.cozy.contacts"`
+> `const` **CONTACTS_DOCTYPE**: `"io.cozy.contacts"` = `'io.cozy.contacts'`
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L6)
+Defined in: [models/contact.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L6)
 
 ## Functions
 
-### cleanFormattedAddress
+### cleanFormattedAddress()
 
-▸ **cleanFormattedAddress**(`formattedAddress`): `string`
+> **cleanFormattedAddress**(`formattedAddress`): `string`
+
+Defined in: [models/contact.js:257](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L257)
 
 Removed unwanted characters on contact's formatted address
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `formattedAddress` | `string` | The contact's formatted address |
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:257](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L257)
-
 ***
 
-### getDefaultSortIndexValue
+### getDefaultSortIndexValue()
 
-▸ **getDefaultSortIndexValue**(`contact`): `string`
+> **getDefaultSortIndexValue**(`contact`): `string`
+
+Defined in: [models/contact.js:214](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L214)
 
 Returns 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `contact` | `IOCozyContact` | A contact |
 
 *Returns*
@@ -66,22 +65,20 @@ Returns 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *   the contact's 'byFamilyNameGivenNameEmailCozyUrl' index
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:214](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L214)
-
 ***
 
-### getDisplayName
+### getDisplayName()
 
-▸ **getDisplayName**(`contact`): `string`
+> **getDisplayName**(`contact`): `string`
+
+Defined in: [models/contact.js:176](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L176)
 
 Returns a display name for the contact
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `contact` | `IOCozyContact` | A contact |
 
 *Returns*
@@ -90,23 +87,21 @@ Returns a display name for the contact
 
 *   the contact's display name
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:176](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L176)
-
 ***
 
-### getFormattedAddress
+### getFormattedAddress()
 
-▸ **getFormattedAddress**(`address`, `t`): `string`
+> **getFormattedAddress**(`address`, `t`): `string`
+
+Defined in: [models/contact.js:292](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L292)
 
 Returns the contact's formatted address
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `address` | `any` | A contact address |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `address` | `ContactAddress` | A contact address |
 | `t` | `Function` | Translate function |
 
 *Returns*
@@ -115,22 +110,20 @@ Returns the contact's formatted address
 
 *   The contact's formatted address
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:292](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L292)
-
 ***
 
-### getFullname
+### getFullname()
 
-▸ **getFullname**(`contact`): `string`
+> **getFullname**(`contact`): `string`
+
+Defined in: [models/contact.js:137](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L137)
 
 Returns the contact's fullname
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `contact` | `IOCozyContact` | A contact |
 
 *Returns*
@@ -139,24 +132,20 @@ Returns the contact's fullname
 
 *   The contact's fullname
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:137](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L137)
-
 ***
 
-### getIndexByFamilyNameGivenNameEmailCozyUrl
+### ~~getIndexByFamilyNameGivenNameEmailCozyUrl()~~
 
-▸ **getIndexByFamilyNameGivenNameEmailCozyUrl**(`contact`): `string`
+> **getIndexByFamilyNameGivenNameEmailCozyUrl**(`contact`): `string`
+
+Defined in: [models/contact.js:235](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L235)
 
 Returns 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
-**`deprecated`** Prefer to use getDefaultSortIndexValue.
-
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `contact` | `IOCozyContact` | A contact |
 
 *Returns*
@@ -165,22 +154,24 @@ Returns 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *   the contact's 'byFamilyNameGivenNameEmailCozyUrl' index
 
-*Defined in*
+*Deprecated*
 
-[packages/cozy-client/src/models/contact.js:235](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L235)
+Prefer to use getDefaultSortIndexValue.
 
 ***
 
-### getInitials
+### getInitials()
 
-▸ **getInitials**(`contact`): `string`
+> **getInitials**(`contact`): `string`
+
+Defined in: [models/contact.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L23)
 
 Returns the initials of the contact.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `contact` | `IOCozyContact` | A contact |
 
 *Returns*
@@ -189,22 +180,20 @@ Returns the initials of the contact.
 
 *   the contact's initials
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L23)
-
 ***
 
-### getPrimaryAddress
+### getPrimaryAddress()
 
-▸ **getPrimaryAddress**(`contact`): `string`
+> **getPrimaryAddress**(`contact`): `string`
+
+Defined in: [models/contact.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L96)
 
 Returns the contact's main address
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `contact` | `IOCozyContact` | A contact |
 
 *Returns*
@@ -213,23 +202,21 @@ Returns the contact's main address
 
 *   The contact's main address
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L96)
-
 ***
 
-### getPrimaryCozy
+### getPrimaryCozy()
 
-▸ **getPrimaryCozy**(`contact`): `string`
+> **getPrimaryCozy**(`contact`): `string`
+
+Defined in: [models/contact.js:61](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L61)
 
 Returns the contact's main cozy
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contact` | `IOCozyContact` | A contact |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contact` | `Partial`<`IOCozyContact`> | A contact |
 
 *Returns*
 
@@ -237,23 +224,21 @@ Returns the contact's main cozy
 
 *   The contact's main cozy
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:61](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L61)
-
 ***
 
-### getPrimaryCozyDomain
+### getPrimaryCozyDomain()
 
-▸ **getPrimaryCozyDomain**(`contact`): `string`
+> **getPrimaryCozyDomain**(`contact`): `string`
+
+Defined in: [models/contact.js:72](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L72)
 
 Returns the contact's main cozy url without protocol
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contact` | `IOCozyContact` | A contact |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contact` | `Partial`<`IOCozyContact`> | A contact |
 
 *Returns*
 
@@ -261,23 +246,21 @@ Returns the contact's main cozy url without protocol
 
 *   The contact's main cozy url
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:72](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L72)
-
 ***
 
-### getPrimaryEmail
+### getPrimaryEmail()
 
-▸ **getPrimaryEmail**(`contact`): `string`
+> **getPrimaryEmail**(`contact`): `string`
+
+Defined in: [models/contact.js:50](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L50)
 
 Returns the contact's main email
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contact` | `IOCozyContact` | A contact |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contact` | `Partial`<`IOCozyContact`> | A contact |
 
 *Returns*
 
@@ -285,54 +268,38 @@ Returns the contact's main email
 
 *   The contact's main email
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:50](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L50)
-
 ***
 
-### getPrimaryOrFirst
+### getPrimaryOrFirst()
 
-▸ **getPrimaryOrFirst**(`property`): (`obj`: `any`) => `any`
+> **getPrimaryOrFirst**(`property`): (`obj`) => `any`
+
+Defined in: [models/contact.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L12)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `property` | `any` |
 
 *Returns*
 
-`fn`
-
-▸ (`obj`): `any`
-
-*Parameters*
-
-| Name | Type |
-| :------ | :------ |
-| `obj` | `any` |
-
-*Returns*
-
-`any`
-
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L12)
+(`obj`) => `any`
 
 ***
 
-### getPrimaryPhone
+### getPrimaryPhone()
 
-▸ **getPrimaryPhone**(`contact`): `string`
+> **getPrimaryPhone**(`contact`): `string`
+
+Defined in: [models/contact.js:87](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L87)
 
 Returns the contact's main phone number
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `contact` | `IOCozyContact` | A contact |
 
 *Returns*
@@ -341,45 +308,41 @@ Returns the contact's main phone number
 
 *   The contact's main phone number
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:87](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L87)
-
 ***
 
-### isContact
+### isContact()
 
-▸ **isContact**(`doc`): `boolean`
+> **isContact**(`doc`): `boolean`
+
+Defined in: [models/contact.js:249](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L249)
 
 Whether the document is a contact
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `doc` | `any` | A document (from io.cozy.something, or com.bitwarden or anything else) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doc` | `CozyClientDocument` | A document (from io.cozy.something, or com.bitwarden or anything else) |
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:249](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L249)
-
 ***
 
-### makeDefaultSortIndexValue
+### makeDefaultSortIndexValue()
 
-▸ **makeDefaultSortIndexValue**(`contact`): `string`
+> **makeDefaultSortIndexValue**(`contact`): `string`
+
+Defined in: [models/contact.js:190](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L190)
 
 Makes 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contact` | `IOCozyContact` | A contact |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contact` | `Partial`<`IOCozyContact`> | A contact |
 
 *Returns*
 
@@ -387,25 +350,23 @@ Makes 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *   the contact's 'byFamilyNameGivenNameEmailCozyUrl' index
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:190](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L190)
-
 ***
 
-### makeDisplayName
+### makeDisplayName()
 
-▸ **makeDisplayName**(`contact`, `opts`): `string`
+> **makeDisplayName**(`contact`, `opts?`): `string`
+
+Defined in: [models/contact.js:152](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L152)
 
 Makes displayName from contact data
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contact` | `IOCozyContact` | A contact |
-| `opts` | `Object` | - |
-| `opts.attributesFullname` | [`FullnameAttributes`](models.contact.md#fullnameattributes)\[] | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contact` | `Partial`<`IOCozyContact`> | A contact |
+| `opts?` | { `attributesFullname`: [`FullnameAttributes`](#fullnameattributes)\[]; } | Options |
+| `opts.attributesFullname` | [`FullnameAttributes`](#fullnameattributes)\[] | - |
 
 *Returns*
 
@@ -413,25 +374,23 @@ Makes displayName from contact data
 
 *   The contact's displayName
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:152](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L152)
-
 ***
 
-### makeFullname
+### makeFullname()
 
-▸ **makeFullname**(`contact`, `opts`): `string`
+> **makeFullname**(`contact`, `opts?`): `string`
+
+Defined in: [models/contact.js:117](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L117)
 
 Makes fullname from contact name
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contact` | `IOCozyContact` | A contact |
-| `opts` | `Object` | - |
-| `opts.attributesFullname` | [`FullnameAttributes`](models.contact.md#fullnameattributes)\[] | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contact` | `Partial`<`IOCozyContact`> | A contact |
+| `opts?` | { `attributesFullname`: [`FullnameAttributes`](#fullnameattributes)\[]; } | Options |
+| `opts.attributesFullname` | [`FullnameAttributes`](#fullnameattributes)\[] | - |
 
 *Returns*
 
@@ -439,30 +398,24 @@ Makes fullname from contact name
 
 *   The contact's fullname
 
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:117](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L117)
-
 ***
 
-### updateIndexFullNameAndDisplayName
+### updateIndexFullNameAndDisplayName()
 
-▸ **updateIndexFullNameAndDisplayName**(`contact`): `any`
+> **updateIndexFullNameAndDisplayName**(`contact`): `any`
+
+Defined in: [models/contact.js:315](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L315)
 
 Update fullname, displayName and Index values of a contact
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `contact` | `any` | an io.cozy.contact document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `contact` | `Partial`<`IOCozyContact`> | an io.cozy.contact document |
 
 *Returns*
 
 `any`
 
 an io.cozy.contact document
-
-*Defined in*
-
-[packages/cozy-client/src/models/contact.js:315](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L315)

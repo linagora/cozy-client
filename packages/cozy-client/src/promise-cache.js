@@ -18,8 +18,8 @@ class PromiseCache {
    * - If found, it is immediately returned
    *
    * @template T
-   * @param  {function(): Promise<T>} promiseFunc - Not executed only if an "equal" promise is already pending.
-   * @param  {function(): string} keyFunc - Returns a key to find in cache to find a pending promise.
+   * @param  {() => Promise<T>} promiseFunc - Not executed only if an "equal" promise is already pending.
+   * @param  {() => string} keyFunc - Returns a key to find in cache to find a pending promise.
    * @returns {Promise<T>}
    */
   async exec(promiseFunc, keyFunc) {
@@ -43,7 +43,7 @@ class PromiseCache {
   }
   /**
    *
-   * @param {function(): string} keyFunc - Returns a key to find in cache to find a pending promise.
+   * @param {() => string} keyFunc - Returns a key to find in cache to find a pending promise.
    * @returns {Promise | null}
    */
   get(keyFunc) {

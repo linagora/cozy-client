@@ -2,48 +2,52 @@
 
 # Class: WebFlagshipLink
 
-## Hierarchy
+Defined in: [links/WebFlagshipLink.js:3](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L3)
+
+## Extends
 
 *   [`CozyLink`](CozyLink.md)
 
-    ↳ **`WebFlagshipLink`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new WebFlagshipLink**(`[options]?`)
+> **new WebFlagshipLink**(`options?`): `WebFlagshipLink`
+
+Defined in: [links/WebFlagshipLink.js:8](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L8)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `[options]` | `Object` | Options |
-| `[options].webviewIntent` | `WebviewService` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `webviewIntent?`: `WebviewService`; } | Options |
+| `options.webviewIntent?` | `WebviewService` | The webview's intent reference |
+
+*Returns*
+
+`WebFlagshipLink`
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[constructor](CozyLink.md#constructor)
-
-*Defined in*
-
-[packages/cozy-client/src/links/WebFlagshipLink.js:8](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L8)
+[`CozyLink`](CozyLink.md).[`constructor`](CozyLink.md#constructor)
 
 ## Properties
 
 ### webviewIntent
 
-• **webviewIntent**: `WebviewService`
+> **webviewIntent**: `WebviewService`
 
-*Defined in*
-
-[packages/cozy-client/src/links/WebFlagshipLink.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L10)
+Defined in: [links/WebFlagshipLink.js:10](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L10)
 
 ## Accessors
 
 ### name
 
-• `get` **name**(): `string`
+*Get Signature*
+
+> **get** **name**(): `string`
+
+Defined in: [links/CozyLink.js:54](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L54)
 
 Stable name used to target this link via the `forceLink` query option.
 
@@ -53,26 +57,24 @@ Stable name used to target this link via the `forceLink` query option.
 
 *Inherited from*
 
-CozyLink.name
-
-*Defined in*
-
-[packages/cozy-client/src/links/CozyLink.js:50](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/CozyLink.js#L50)
+[`CozyLink`](CozyLink.md).[`name`](CozyLink.md#name)
 
 ## Methods
 
-### persistCozyData
+### persistCozyData()
 
-▸ **persistCozyData**(`data`, `forward`): `Promise`<`void`>
+> **persistCozyData**(`data`, `forward`): `Promise`<`void`>
+
+Defined in: [links/WebFlagshipLink.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L25)
 
 Persist the given data into the links storage
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `data` | `any` |
-| `forward` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `data` | `any` | The document to persist |
+| `forward` | `any` | The next persistCozyData of the chain |
 
 *Returns*
 
@@ -80,48 +82,44 @@ Persist the given data into the links storage
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[persistCozyData](CozyLink.md#persistcozydata)
-
-*Defined in*
-
-[packages/cozy-client/src/links/WebFlagshipLink.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L25)
+[`CozyLink`](CozyLink.md).[`persistCozyData`](CozyLink.md#persistcozydata)
 
 ***
 
-### registerClient
+### registerClient()
 
-▸ **registerClient**(`client`): `void`
+> **registerClient**(`client`): `void`
+
+Defined in: [links/WebFlagshipLink.js:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L13)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `client` | `any` |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/links/WebFlagshipLink.js:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L13)
-
 ***
 
-### request
+### request()
 
-▸ **request**(`operation`, `options`, `result`, `forward`): `Promise`<`boolean`>
+> **request**(`operation`, `options`, `result`, `forward`): `Promise`<`boolean`>
+
+Defined in: [links/WebFlagshipLink.js:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L21)
 
 Request the given operation from the link
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `operation` | `any` |
-| `options` | `any` |
-| `result` | `any` |
-| `forward` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `operation` | `any` | The operation to request |
+| `options` | `any` | The request options |
+| `result` | `any` | The result from the previous request of the chain |
+| `forward` | `any` | The next request of the chain |
 
 *Returns*
 
@@ -129,17 +127,15 @@ Request the given operation from the link
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[request](CozyLink.md#request)
-
-*Defined in*
-
-[packages/cozy-client/src/links/WebFlagshipLink.js:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L21)
+[`CozyLink`](CozyLink.md).[`request`](CozyLink.md#request)
 
 ***
 
-### reset
+### reset()
 
-▸ **reset**(): `Promise`<`void`>
+> **reset**(): `Promise`<`void`>
+
+Defined in: [links/WebFlagshipLink.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L17)
 
 Reset the link data
 
@@ -149,8 +145,4 @@ Reset the link data
 
 *Overrides*
 
-[CozyLink](CozyLink.md).[reset](CozyLink.md#reset)
-
-*Defined in*
-
-[packages/cozy-client/src/links/WebFlagshipLink.js:17](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/links/WebFlagshipLink.js#L17)
+[`CozyLink`](CozyLink.md).[`reset`](CozyLink.md#reset)

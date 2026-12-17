@@ -59,8 +59,8 @@ export const transformBulkDocsResponse = (bulkResponse, originalDocuments) => {
 
 /**
  * @typedef {object} StackLinkOptions
- * @property {object} [stackClient] - A StackClient
- * @property {object} [client] - A StackClient (deprecated)
+ * @property {import('cozy-stack-client').default} [stackClient] - A StackClient
+ * @property {import('cozy-stack-client').default} [client] - A StackClient (deprecated)
  * @property {import('cozy-pouch-link/dist/types').LinkPlatform} [platform] - Platform specific adapters and methods
  * @property {import('../performances/types').PerformanceAPI} [performanceApi] - The performance API that can be used to measure performances
  */
@@ -152,6 +152,7 @@ export default class StackLink extends CozyLink {
    * @returns {Promise<import("../types").ClientResponse>}
    */
   async executeQuery(query) {
+    /** @type {QueryDefinition & { selector?: { file_id?: string, drive_id?: string|null } }} */
     const {
       doctype,
       selector,

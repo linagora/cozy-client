@@ -7,7 +7,7 @@ import CozyClient from '../CozyClient'
 /**
  * Setups a client suitable for testing
  *
- * @typedef {object} MockQueryOptions
+ * @typedef {Record<string, any>} MockQueryOptions
  *
  * @param  {object} options - Options
  * @param  {MockQueryOptions} [options.queries] - Additional queries to insert in the client

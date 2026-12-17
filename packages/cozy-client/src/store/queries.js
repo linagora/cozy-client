@@ -47,7 +47,7 @@ export const isQueryAction = action =>
 
 export const isReceivingData = action => action.type === RECEIVE_QUERY_RESULT
 
-/** @type {import("../types").QueryState} */
+/** @type {import("../types").StoredQueryState} */
 const queryInitialState = {
   id: null,
   definition: null,
@@ -111,8 +111,8 @@ export const sortAndLimitDocsIds = (
 /**
  * Return the query docs ids, taken from the action response and the documents' slice
  *
- * @param {import("../types").QueryState} queryState - Current state
- * @param {object} response - The action response
+ * @param {import("../types").StoredQueryState} queryState - Current state
+ * @param {import("../types").QueryResult} response - The action response
  * @param {import("../types").DocumentsStateSlice} documents - Reference to the documents slice
  * @param {object} params - The additional params
  * @param {number} params.count - The count of retrieved docs
@@ -136,10 +136,10 @@ const updateQueryDataFromResponse = (
  * Reducer for a query slice
  *
  * @param  {import('../performances/types').PerformanceAPI} performanceApi - The performance API that can be used to measure performances
- * @param  {import("../types").QueryState} state - Current state
+ * @param  {import("../types").StoredQueryState} state - Current state
  * @param  {any} action - Redux action
  * @param  {import("../types").DocumentsStateSlice} documents - Reference to the next documents slice
- * @returns {import("../types").QueryState} - Next state
+ * @returns {import("../types").StoredQueryState} - Next state
  */
 const query = (
   performanceApi,
@@ -305,7 +305,7 @@ const query = (
 /**
  * Normalize sift selector
  *
- * @returns {object}
+ * @returns {import('sift').SiftQuery<any>}
  */
 export const convert$gtNullSelectors = selector => {
   const result = {}
@@ -334,7 +334,7 @@ export const mergeSelectorAndPartialIndex = queryDefinition => ({
 
 /**
  * @param  {QueryDefinition} queryDefinition - A query definition
- * @returns {function(import("../types").CozyClientDocument): boolean}
+ * @returns {(doc: import("../types").CozyClientDocument) => boolean}
  */
 const getSelectorFilterFn = queryDefinition => {
   if (queryDefinition.selector || queryDefinition.partialFilter) {
@@ -347,11 +347,11 @@ const getSelectorFilterFn = queryDefinition => {
     })
     return sift(convert$gtNullSelectors(selectors))
   } else if (queryDefinition.id) {
-    /** @type {object} */
+    /** @type {any} */
     const siftQuery = { _id: queryDefinition.id }
     return sift(siftQuery)
   } else if (queryDefinition.ids) {
-    /** @type {object} */
+    /** @type {any} */
     const siftQuery = { _id: { $in: queryDefinition.ids } }
     return sift(siftQuery)
   } else {
@@ -423,7 +423,7 @@ function isDocumentInQueryScope(definition, document) {
  * included in the result of the query.
  *
  * @param  {QueryDefinition} queryDefinition - Definition of the query
- * @returns {function(import("../types").CozyClientDocument): boolean|null} Predicate function; null means another drive
+ * @returns {(doc: import("../types").CozyClientDocument) => boolean|null} Predicate function; null means another drive
  */
 const makeFilterDocumentFn = queryDefinition => {
   const qdoctype = queryDefinition.doctype
@@ -451,7 +451,7 @@ const makeCaseInsensitiveStringSorter = attrName => item => {
  * receiving updates.
  *
  * @param {QueryDefinition} definition - A query definition
- * @returns {function(Array<import("../types").CozyClientDocument>): Array<import("../types").CozyClientDocument>}
+ * @returns {(docs: Array<import("../types").CozyClientDocument>) => Array<import("../types").CozyClientDocument>}
  *
  * @private
  */
@@ -557,10 +557,10 @@ export const computeMatchPartition = (definition, newData) => {
 /**
  * Updates query state when new data comes in
  *
- * @param  {import("../types").QueryState} query - Current query state
+ * @param  {import("../types").StoredQueryState} query - Current query state
  * @param  {Array<import("../types").CozyClientDocument>} newData - New documents (in most case from the server)
  * @param  {import("../types").DocumentsStateSlice} documents - A reference to the documents slice
- * @returns {import("../types").QueryState} - Updated query state
+ * @returns {import("../types").StoredQueryState} - Updated query state
  */
 export const updateData = (query, newData, documents) => {
   const { matchedIds, unmatchedIds } = computeMatchPartition(
@@ -604,7 +604,7 @@ export const updateData = (query, newData, documents) => {
  *
  * @param  {object} action - A redux action
  * @param  {import("../types").DocumentsStateSlice} documents - Reference to documents slice
- * @returns {function(import("../types").QueryState): import("../types").QueryState} - Updater query state
+ * @returns {(query: import("../types").StoredQueryState) => import("../types").StoredQueryState} - Updater query state
  */
 const autoQueryUpdater = (action, documents) => query => {
   let data = get(action, 'response.data') || get(action, 'definition.document')
@@ -629,9 +629,9 @@ const autoQueryUpdater = (action, documents) => query => {
  * Creates a function that returns an updated query state
  * from an action
  *
- * @param  {object} action - A redux action
+ * @param  {QueriesAction} action - A redux action
  * @param  {import("../types").DocumentsStateSlice} documents - Reference to documents slice
- * @returns {function(import("../types").QueryState): import("../types").QueryState} - Updater query state
+ * @returns {(query: import("../types").StoredQueryState) => import("../types").StoredQueryState} - Updater query state
  */
 const manualQueryUpdater = (action, documents) => query => {
   const updateQueries = action.updateQueries
@@ -655,9 +655,20 @@ const manualQueryUpdater = (action, documents) => query => {
 }
 
 /**
+ * A redux action received by the queries reducer: an action about a query (`INIT_QUERY`,
+ * `LOAD_QUERY`, `RECEIVE_QUERY_RESULT`…) or about a mutation
+ *
+ * @typedef {object} QueriesAction
+ * @property {string} type - Type of the action
+ * @property {string} [queryId] - Id of the query, in the actions about a query
+ * @property {object} [response] - Response of the links, in the actions receiving a result
+ * @property {Object.<string, Function>} [updateQueries] - Query update functions indexed by query id, in the actions receiving a mutation result
+ */
+
+/**
  * @param  {import('../performances/types').PerformanceAPI} performanceApi - The performance API that can be used to measure performances
  * @param  {import("../types").QueriesStateSlice}  state - Redux slice containing all the query states indexed by name
- * @param  {object}  action - Income redux action
+ * @param  {QueriesAction}  action - Income redux action
  * @param  {import("../types").DocumentsStateSlice}  documents - Reference to documents slice
  * @param  {boolean} haveDocumentsChanged - Has the document slice changed with current action
  * @returns {import("../types").QueriesStateSlice}

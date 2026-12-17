@@ -2,108 +2,110 @@
 
 # Class: CozyProvider
 
-## Hierarchy
+Defined in: [Provider.jsx:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L12)
+
+## Extends
 
 *   `Component`
 
-    ↳ **`CozyProvider`**
-
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new CozyProvider**(`props`, `context`)
+> **new CozyProvider**(`props`, `context`): `CozyProvider`
+
+Defined in: [Provider.jsx:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L22)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `props` | `any` |
 | `context` | `any` |
 
+*Returns*
+
+`CozyProvider`
+
 *Overrides*
 
-Component.constructor
-
-*Defined in*
-
-[packages/cozy-client/src/Provider.jsx:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L21)
+`Component.constructor`
 
 ## Properties
 
 ### childContextTypes
 
-▪ `Static` **childContextTypes**: `Object`
+> `static` **childContextTypes**: `object`
 
-*Type declaration*
+Defined in: [Provider.jsx:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L32)
 
-| Name | Type |
-| :------ | :------ |
-| `client` | `Validator`<`object`> |
-| `store` | `Requireable`<`object`> |
+#### client
 
-*Defined in*
+> **client**: `Validator`<`object`> = `PropTypes.object.isRequired`
 
-[packages/cozy-client/src/Provider.jsx:31](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L31)
+#### store
+
+> **store**: `Requireable`<`object`> = `PropTypes.object`
 
 ***
 
 ### contextTypes
 
-▪ `Static` **contextTypes**: `Object`
+> `static` **contextTypes**: `object`
 
-*Type declaration*
+Defined in: [Provider.jsx:37](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L37)
 
-| Name | Type |
-| :------ | :------ |
-| `store` | `Requireable`<`object`> |
+#### store
 
-*Defined in*
-
-[packages/cozy-client/src/Provider.jsx:36](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L36)
+> **store**: `Requireable`<`object`> = `PropTypes.object`
 
 ***
 
 ### propTypes
 
-▪ `Static` **propTypes**: `Object`
+> `static` **propTypes**: `object`
 
-*Type declaration*
+Defined in: [Provider.jsx:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L13)
 
-| Name | Type |
-| :------ | :------ |
-| `children` | `Validator`<`ReactElementLike` | `ReactElementLike`\[]> |
-| `client` | `Validator`<`object`> |
-| `store` | `Requireable`<`InferProps`<{ `dispatch`: `Validator`<(...`args`: `any`\[]) => `any`> = PropTypes.func.isRequired; `getState`: `Validator`<(...`args`: `any`\[]) => `any`> = PropTypes.func.isRequired; `subscribe`: `Validator`<(...`args`: `any`\[]) => `any`> = PropTypes.func.isRequired }>> |
+#### children
 
-*Defined in*
+> **children**: `Validator`<`NonNullable`<`NonNullable`<`ReactElementLike` | `ReactElementLike`\[]>>>
 
-[packages/cozy-client/src/Provider.jsx:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L12)
+#### client
+
+> **client**: `Validator`<`object`> = `PropTypes.object.isRequired`
+
+#### store
+
+> **store**: `Requireable`<`InferProps`<{ `dispatch`: `Validator`<(...`args`) => `any`>; `getState`: `Validator`<(...`args`) => `any`>; `subscribe`: `Validator`<(...`args`) => `any`>; }>> = `storePropType`
 
 ## Methods
 
-### getChildContext
+### getChildContext()
 
-▸ **getChildContext**(): `Object`
+> **getChildContext**(): `object`
+
+Defined in: [Provider.jsx:41](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L41)
 
 *Returns*
 
-`Object`
+`object`
 
-| Name | Type |
-| :------ | :------ |
-| `client` | `any` |
-| `store` | `any` |
+##### client
 
-*Defined in*
+> **client**: `any`
 
-[packages/cozy-client/src/Provider.jsx:40](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L40)
+##### store
+
+> **store**: `any`
 
 ***
 
-### render
+### render()
 
-▸ **render**(): `Element`
+> **render**(): `Element`
+
+Defined in: [Provider.jsx:48](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L48)
 
 *Returns*
 
@@ -111,8 +113,4 @@ Component.constructor
 
 *Overrides*
 
-Component.render
-
-*Defined in*
-
-[packages/cozy-client/src/Provider.jsx:47](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L47)
+`Component.render`

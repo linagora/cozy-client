@@ -1,15 +1,4 @@
-export const BANNERS_DOCTYPE: "io.cozy.banners";
-export function getActiveBanners(client: object, { now }?: {
-    now: Date;
-}): Promise<Banner[]>;
-export function getActiveBanner(client: object, options?: {
-    now: Date;
-}): Promise<Banner | null>;
-export function dismiss(client: object, banner: Banner, { dismissedAt }?: {
-    dismissedAt: string;
-}): Promise<{
-    data: Banner | null;
-}>;
+export declare const BANNERS_DOCTYPE = "io.cozy.banners";
 export type BannerCta = {
     /**
      * - The label, plain text
@@ -20,9 +9,6 @@ export type BannerCta = {
      */
     url: string;
 };
-/**
- * An io.cozy.banners document
- */
 export type Banner = {
     /**
      * - Identifier of the document
@@ -85,3 +71,45 @@ export type Banner = {
      */
     endsAt?: string;
 };
+/**
+ * The banners to display, in order.
+ *
+ * @param {import('../CozyClient').default} client - A CozyClient instance
+ * @param {object} [options] - Options
+ * @param {Date} [options.now] - The current time
+ * @returns {Promise<Banner[]>} The banners to render
+ */
+export declare const getActiveBanners: (client: import('../CozyClient').default, { now }?: {
+    now?: Date;
+}) => Promise<Banner[]>;
+/**
+ * The single banner to display, for a surface that shows one at a time.
+ *
+ * A native client rendering one slot reads this rather than taking the head of
+ * the list itself, so the ordering rules stay in one place.
+ *
+ * @param {import('../CozyClient').default} client - A CozyClient instance
+ * @param {object} [options] - Options
+ * @param {Date} [options.now] - The current time
+ * @returns {Promise<Banner|null>} The highest priority banner, or null
+ */
+export declare const getActiveBanner: (client: import('../CozyClient').default, options?: {
+    now?: Date;
+}) => Promise<Banner | null>;
+/**
+ * Records a dismissal on the stored document, retrying once on a conflict.
+ *
+ * The stored document is written back rather than the one the caller holds,
+ * whose severity and surface have had the fallbacks applied.
+ *
+ * @param {import('../CozyClient').default} client - A CozyClient instance
+ * @param {Banner} banner - The banner to dismiss
+ * @param {object} [options] - Options
+ * @param {string} [options.dismissedAt] - The timestamp to record
+ * @returns {Promise<{data: Banner|null}>} The dismissed document, null when gone
+ */
+export declare const dismiss: (client: import('../CozyClient').default, banner: Banner, { dismissedAt }?: {
+    dismissedAt?: string;
+}) => Promise<{
+    data: Banner | null;
+}>;

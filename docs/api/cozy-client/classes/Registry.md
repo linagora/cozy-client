@@ -2,92 +2,69 @@
 
 # Class: Registry
 
+Defined in: [registry.js:39](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L39)
+
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new Registry**(`options`)
+> **new Registry**(`options`): `Registry`
+
+Defined in: [registry.js:40](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L40)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `options` | `any` |
 
-*Defined in*
+*Returns*
 
-[packages/cozy-client/src/registry.js:40](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L40)
+`Registry`
 
 ## Properties
 
 ### client
 
-• **client**: `any`
+> **client**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/registry.js:44](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L44)
+Defined in: [registry.js:44](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L44)
 
 ## Methods
 
-### fetchApp
+### fetchApp()
 
-▸ **fetchApp**(`slug`): `Promise`<`RegistryApp`>
+> **fetchApp**(`slug`): `Promise`<`RegistryApp`>
+
+Defined in: [registry.js:132](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L132)
 
 Fetch the status of a single app on the registry
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `slug` | `string` | The slug of the app to fetch |
 
 *Returns*
 
 `Promise`<`RegistryApp`>
 
-*Defined in*
-
-[packages/cozy-client/src/registry.js:132](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L132)
-
 ***
 
-### fetchAppVersion
+### fetchApps()
 
-▸ **fetchAppVersion**(`params`): `Promise`<`RegistryApp`>
+> **fetchApps**(`params`): `Promise`<`RegistryApp`\[]>
 
-Fetch the latest version of an app for the given channel and slug
-
-*Parameters*
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `params` | `Object` | Fetching parameters |
-| `params.channel` | `RegistryAppChannel` | The channel of the app to fetch |
-| `params.slug` | `string` | The slug of the app to fetch |
-| `params.version` | `string` | The version of the app to fetch. Can also be "latest" |
-
-*Returns*
-
-`Promise`<`RegistryApp`>
-
-*Defined in*
-
-[packages/cozy-client/src/registry.js:146](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L146)
-
-***
-
-### fetchApps
-
-▸ **fetchApps**(`params`): `Promise`<`RegistryApp`\[]>
+Defined in: [registry.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L96)
 
 Fetch at most 200 apps from the channel
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `params` | `Object` | Fetching parameters |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `params` | { `channel`: `RegistryAppChannel`; `limit`: `string`; `type`: `string`; } | Fetching parameters |
 | `params.channel` | `RegistryAppChannel` | The channel of the apps to fetch |
 | `params.limit` | `string` | maximum number of fetched apps - defaults to 200 |
 | `params.type` | `string` | "webapp" or "konnector" |
@@ -96,15 +73,13 @@ Fetch at most 200 apps from the channel
 
 `Promise`<`RegistryApp`\[]>
 
-*Defined in*
-
-[packages/cozy-client/src/registry.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L96)
-
 ***
 
-### fetchAppsInMaintenance
+### fetchAppsInMaintenance()
 
-▸ **fetchAppsInMaintenance**(): `Promise`<`RegistryApp`\[]>
+> **fetchAppsInMaintenance**(): `Promise`<`RegistryApp`\[]>
+
+Defined in: [registry.js:121](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L121)
 
 Fetch the list of apps that are in maintenance mode
 
@@ -112,15 +87,36 @@ Fetch the list of apps that are in maintenance mode
 
 `Promise`<`RegistryApp`\[]>
 
-*Defined in*
+***
 
-[packages/cozy-client/src/registry.js:121](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L121)
+### fetchAppVersion()
+
+> **fetchAppVersion**(`params`): `Promise`<`RegistryApp`>
+
+Defined in: [registry.js:146](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L146)
+
+Fetch the latest version of an app for the given channel and slug
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `params` | { `channel`: `RegistryAppChannel`; `slug`: `string`; `version`: `string`; } | Fetching parameters |
+| `params.channel` | `RegistryAppChannel` | The channel of the app to fetch |
+| `params.slug` | `string` | The slug of the app to fetch |
+| `params.version` | `string` | The version of the app to fetch. Can also be "latest" |
+
+*Returns*
+
+`Promise`<`RegistryApp`>
 
 ***
 
-### installApp
+### installApp()
 
-▸ **installApp**(`app`, `source`): `Promise`<`any`>
+> **installApp**(`app`, `source`): `Promise`<`any`>
+
+Defined in: [registry.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L56)
 
 Installs or updates an app from a source.
 
@@ -128,8 +124,8 @@ Accepts the terms if the app has them.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `app` | `RegistryApp` | App to be installed |
 | `source` | `string` | String (ex: registry://drive/stable) |
 
@@ -137,28 +133,22 @@ Accepts the terms if the app has them.
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/registry.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L56)
-
 ***
 
-### uninstallApp
+### uninstallApp()
 
-▸ **uninstallApp**(`app`): `Promise`<`any`>
+> **uninstallApp**(`app`): `Promise`<`any`>
+
+Defined in: [registry.js:80](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L80)
 
 Uninstalls an app.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `app` | `RegistryApp` | App to be installed |
 
 *Returns*
 
 `Promise`<`any`>
-
-*Defined in*
-
-[packages/cozy-client/src/registry.js:80](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/registry.js#L80)

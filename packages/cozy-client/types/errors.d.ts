@@ -1,4 +1,12 @@
-export class BulkEditError extends Error {
+export declare class BulkEditError extends Error {
+    results: {
+        ok: boolean;
+        id: string;
+        rev: string;
+        error?: string | null;
+        reason?: string | null;
+        doc: import("./types").CozyClientDocument;
+    }[];
     /**
      * Indicates that a bulk edit has (potentially partially) failed
      *
@@ -6,20 +14,6 @@ export class BulkEditError extends Error {
      * @param  {import("./types").CozyClientDocument[]} updatedDocs - Docs with updated _id and _rev
      */
     constructor(bulkResponse: import("./types").CouchDBBulkResult[], updatedDocs: import("./types").CozyClientDocument[]);
-    results: {
-        doc: import("./types").CozyClientDocument;
-        ok: boolean;
-        id: string;
-        rev: string;
-        /**
-         * ?
-         */
-        error: string;
-        /**
-         * ?
-         */
-        reason: string;
-    }[];
     /**
      * Get documents that have been correctly updated
      *

@@ -1,11 +1,11 @@
-export function getDocsAndNormalize({ client, doctype, db, queryFunc, queryParams, withRows }: {
+export declare const getDocsAndNormalize: ({ client, doctype, db, queryFunc, queryParams, withRows }: {
     client: any;
-    doctype: any;
     db: any;
+    doctype: any;
     queryFunc: any;
     queryParams?: {};
     withRows?: boolean;
-}): Promise<{
+}) => Promise<{
     data: any;
     meta: {
         count: any;
@@ -15,4 +15,4 @@ export function getDocsAndNormalize({ client, doctype, db, queryFunc, queryParam
 } | {
     data: any;
 }>;
-export function getDocs(db: any, fct: any, queryParams?: {}): any;
+export declare const getDocs: (db: any, fct: any, queryParams?: {}) => any;

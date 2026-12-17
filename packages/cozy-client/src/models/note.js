@@ -11,7 +11,7 @@ import logger from '../logger'
 /**
  *
  * @param {string} notesAppUrl URL to the Notes App (https://notes.foo.mycozy.cloud)
- * @param {object} file io.cozy.files object
+ * @param {import('../types').CozyClientDocument} file io.cozy.files object
  */
 export const generatePrivateUrl = (notesAppUrl, file, options = {}) => {
   const { returnUrl } = options
@@ -31,8 +31,8 @@ export const generateUrlForNote = (notesAppUrl, file) => {
 /**
  * Fetch and build an URL to open a note.
  *
- * @param {object} client CozyClient instance
- * @param {object} file io.cozy.file object
+ * @param {import('../CozyClient').default} client CozyClient instance
+ * @param {import('../types').CozyClientDocument} file io.cozy.file object
  * @param {FetchURLOptions} [options] Options
  * @returns {Promise<string>} url
  */

@@ -1,4 +1,7 @@
-export default class CozyProvider extends React.Component<any, any, any> {
+import { Component } from 'react';
+import PropTypes from 'prop-types';
+/** @augments {Component<any, any, any>} */
+export default class CozyProvider extends Component<any, any, any> {
     static propTypes: {
         store: PropTypes.Requireable<PropTypes.InferProps<{
             subscribe: PropTypes.Validator<(...args: any[]) => any>;
@@ -6,8 +9,9 @@ export default class CozyProvider extends React.Component<any, any, any> {
             getState: PropTypes.Validator<(...args: any[]) => any>;
         }>>;
         client: PropTypes.Validator<object>;
-        children: PropTypes.Validator<PropTypes.ReactElementLike | PropTypes.ReactElementLike[]>;
+        children: PropTypes.Validator<NonNullable<NonNullable<PropTypes.ReactElementLike[] | PropTypes.ReactElementLike>>>;
     };
+    constructor(props: any, context: any);
     static childContextTypes: {
         store: PropTypes.Requireable<object>;
         client: PropTypes.Validator<object>;
@@ -15,11 +19,9 @@ export default class CozyProvider extends React.Component<any, any, any> {
     static contextTypes: {
         store: PropTypes.Requireable<object>;
     };
-    constructor(props: any, context: any);
     getChildContext(): {
         store: any;
         client: any;
     };
+    render(): JSX.Element;
 }
-import React from "react";
-import PropTypes from "prop-types";

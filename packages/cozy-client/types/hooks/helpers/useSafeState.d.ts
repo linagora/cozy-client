@@ -1,2 +1,2 @@
+declare const useSafeState: (initialState: any) => any[];
 export default useSafeState;
-declare function useSafeState(initialState: any): any[];

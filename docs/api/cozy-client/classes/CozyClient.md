@@ -2,6 +2,8 @@
 
 # Class: CozyClient
 
+Defined in: [CozyClient.js:142](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L142)
+
 Responsible for
 
 *   Creating observable queries
@@ -11,11 +13,23 @@ Responsible for
 
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new CozyClient**(`rawOptions?`)
+> **new CozyClient**(`rawOptions?`): `CozyClient`
 
-**`example`**
+Defined in: [CozyClient.js:165](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L165)
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rawOptions?` | `ClientOptions` | Options |
+
+*Returns*
+
+`CozyClient`
+
+*Example*
 
 ```js
 const client = new CozyClient({
@@ -35,343 +49,399 @@ const client = new CozyClient({
 
 Cozy-Client will automatically call `this.login()` if provided with a token and an uri
 
-*Parameters*
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `rawOptions` | `ClientOptions` | Options |
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:167](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L167)
-
 ## Properties
 
 ### appMetadata
 
-• **appMetadata**: `AppMetadata`
+> **appMetadata**: `AppMetadata`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:184](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L184)
+Defined in: [CozyClient.js:182](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L182)
 
 ***
 
 ### autoHydrate
 
-• **autoHydrate**: `boolean`
+> **autoHydrate**: `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:246](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L246)
+Defined in: [CozyClient.js:244](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L244)
 
 ***
 
 ### capabilities
 
-• **capabilities**: `ClientCapabilities`
+> **capabilities**: `ClientCapabilities`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:212](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L212)
+Defined in: [CozyClient.js:210](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L210)
 
 ***
 
 ### chain
 
-• **chain**: `any`
+> **chain**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1918](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1918)
+Defined in: [CozyClient.js:1921](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1921)
 
 ***
 
 ### client
 
-• **client**: `any`
+> **client**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1778](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1778)
+Defined in: [CozyClient.js:1779](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1779)
 
 ***
 
 ### disableStoreForQueries
 
-• **disableStoreForQueries**: `boolean`
+> **disableStoreForQueries**: `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:247](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L247)
+Defined in: [CozyClient.js:245](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L245)
 
 ***
 
 ### instanceOptions
 
-• **instanceOptions**: `Object`
+> **instanceOptions**: `object`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:192](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L192)
+Defined in: [CozyClient.js:190](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L190)
 
 ***
 
 ### isLogged
 
-• **isLogged**: `boolean`
+> **isLogged**: `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:191](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L191)
+Defined in: [CozyClient.js:189](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L189)
 
 ***
 
 ### isRevoked
 
-• **isRevoked**: `boolean`
+> **isRevoked**: `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:509](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L509)
+Defined in: [CozyClient.js:507](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L507)
 
 ***
 
 ### links
 
-• **links**: `any`\[]
+> **links**: `any`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1914](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1914)
+Defined in: [CozyClient.js:1917](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1917)
 
 ***
 
 ### loginPromise
 
-• **loginPromise**: `Promise`<`void`>
+> **loginPromise**: `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:185](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L185)
+Defined in: [CozyClient.js:183](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L183)
 
 ***
 
 ### options
 
-• **options**: `Object`
+> **options**: `object`
 
-*Type declaration*
+Defined in: [CozyClient.js:186](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L186)
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `autoHydrate` | `boolean` | If set to true, all documents will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc. |
-| `backgroundFetching` | `boolean` | If set to true, backgroundFetching will be enabled by default on every query. Meaning that, when the fetchStatus has already been loaded, it won't be updated during future fetches. Instead, a `isFetching` attribute will be used to indicate when background fetching is started. |
-| `client` | `any` | - |
-| `disableStoreForQueries` | `boolean` | If set to true, the client will not leverage the redux store to execute queries and store data. |
-| `oauth` | `any` | - |
-| `onError` | `Function` | Default callback if a query is errored |
-| `onTokenRefresh` | `Function` | - |
-| `stackClient` | `any` | - |
-| `token` | `any` | - |
-| `uri` | `string` | - |
-| `useCustomStore` | `boolean` | If set to true, the client will not instantiate a Redux store automatically. Use this if you want to merge cozy-client's store with your own redux store. Note will have to call `setStore` eventually. See [here](https://docs.cozy.io/en/cozy-client/react-integration/#1b-use-your-own-redux-store) for more information. |
-| `warningForCustomHandlers` | `boolean` | - |
+#### autoHydrate?
 
-*Defined in*
+> `optional` **autoHydrate?**: `boolean`
 
-[packages/cozy-client/src/CozyClient.js:188](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L188)
+If set to true, all documents will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc.
+
+#### backgroundFetching?
+
+> `optional` **backgroundFetching?**: `boolean`
+
+If set to true, backgroundFetching will be enabled by default on every query. Meaning that, when the fetchStatus has already been loaded, it won't be updated during future fetches. Instead, a `isFetching` attribute will be used to indicate when background fetching is started.
+
+#### client?
+
+> `optional` **client?**: `any`
+
+#### disableStoreForQueries?
+
+> `optional` **disableStoreForQueries?**: `boolean`
+
+If set to true, the client will not leverage the redux store to execute queries and store data.
+
+#### oauth?
+
+> `optional` **oauth?**: `any`
+
+#### onError?
+
+> `optional` **onError?**: `Function`
+
+Default callback if a query is errored
+
+#### onTokenRefresh?
+
+> `optional` **onTokenRefresh?**: `Function`
+
+#### stackClient?
+
+> `optional` **stackClient?**: `any`
+
+#### token?
+
+> `optional` **token?**: `any`
+
+#### uri?
+
+> `optional` **uri?**: `string`
+
+#### useCustomStore?
+
+> `optional` **useCustomStore?**: `boolean`
+
+If set to true, the client will not instantiate a Redux store automatically. Use this if you want to merge cozy-client's store with your own redux store. Note will have to call `setStore` eventually. See [here](https://docs.cozy.io/en/cozy-client/react-integration/#1b-use-your-own-redux-store) for more information.
+
+#### warningForCustomHandlers?
+
+> `optional` **warningForCustomHandlers?**: `boolean`
 
 ***
 
 ### performanceApi
 
-• **performanceApi**: `PerformanceAPI`
+> **performanceApi**: `PerformanceAPI`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:182](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L182)
+Defined in: [CozyClient.js:180](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L180)
 
 ***
 
 ### plugins
 
-• **plugins**: `Object`
+> **plugins**: `object`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:215](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L215)
+Defined in: [CozyClient.js:213](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L213)
 
 ***
 
 ### queryIdGenerator
 
-• **queryIdGenerator**: `QueryIDGenerator`
+> **queryIdGenerator**: `QueryIDGenerator`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:190](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L190)
+Defined in: [CozyClient.js:188](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L188)
 
 ***
 
 ### schema
 
-• **schema**: `Schema`
+> **schema**: `Schema`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:207](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L207)
+Defined in: [CozyClient.js:205](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L205)
 
 ***
 
 ### stackClient
 
-• **stackClient**: `any`
+> **stackClient**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1753](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1753)
+Defined in: [CozyClient.js:1754](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1754)
 
 ***
 
 ### store
 
-• **store**: `any`
+> **store**: `Store`<`any`, `any`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1683](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1683)
+Defined in: [CozyClient.js:1684](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1684)
 
 ***
 
 ### storeAccesors
 
-• **storeAccesors**: `any`
+> **storeAccesors**: `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:240](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L240)
+Defined in: [CozyClient.js:238](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L238)
 
 ***
 
 ### storeAccessors
 
-• **storeAccessors**: `Object`
+> **storeAccessors**: `object`
 
-*Type declaration*
+Defined in: [CozyClient.js:1418](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1418)
 
-| Name | Type |
-| :------ | :------ |
-| `dispatch` | `any` |
-| `get` | `any` |
-| `mutate` | (`def`: `any`, `opts`: `any`) => `any` |
-| `query` | (`def`: `any`, `opts`: `any`) => `any` |
-| `save` | (`document`: `any`, `opts`: `any`) => `any` |
+#### dispatch
 
-*Defined in*
+> **dispatch**: `any`
 
-[packages/cozy-client/src/CozyClient.js:1417](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1417)
+#### get
+
+> **get**: `any`
+
+#### mutate
+
+> **mutate**: (`def`, `opts`) => `any`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `def` | `any` |
+| `opts` | `any` |
+
+*Returns*
+
+`any`
+
+#### query
+
+> **query**: (`def`, `opts`) => `any`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `def` | `any` |
+| `opts` | `any` |
+
+*Returns*
+
+`any`
+
+#### save
+
+> **save**: (`document`, `opts`) => `any`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+| `opts` | `any` |
+
+*Returns*
+
+`any`
 
 ***
 
 ### useCustomStore
 
-• **useCustomStore**: `boolean`
+> **useCustomStore**: `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:242](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L242)
+Defined in: [CozyClient.js:240](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L240)
 
 ***
 
 ### fetchPolicies
 
-▪ `Static` **fetchPolicies**: `Object`
+> `static` **fetchPolicies**: `object`
 
-*Type declaration*
+Defined in: [CozyClient.js:1992](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1992)
 
-| Name | Type |
-| :------ | :------ |
-| `noFetch` | () => `boolean` |
-| `olderThan` | (`delay`: `number`) => `Function` |
+#### noFetch
+
+> **noFetch**: () => `boolean`
+
+Fetch policy that deactivates any fetching.
+
+*Returns*
+
+`boolean`
+
+#### olderThan
+
+> **olderThan**: (`delay`) => `Function`
+
+Returns a fetchPolicy that will only re-fetch queries that are older
+than `<delay>` ms.
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `delay` | `number` | Milliseconds since the query has been fetched |
+
+*Returns*
+
+`Function`
+
+Fetch policy to be used with `<Query />`
 
 ***
 
 ### hooks
 
-▪ `Static` **hooks**: `Object`
+> `static` **hooks**: `object`
+
+Defined in: [CozyClient.js:1990](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1990)
 
 ***
 
 ### version
 
-▪ `Static` **version**: `string`
+> `static` **version**: `string`
+
+Defined in: [CozyClient.js:1994](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1994)
 
 ## Methods
 
-### \_login
+### \_login()
 
-▸ **\_login**(`options`): `Promise`<`void`>
+> **\_login**(`options`): `Promise`<`void`>
+
+Defined in: [CozyClient.js:486](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L486)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `options` | `any` |
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:488](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L488)
-
 ***
 
-### addSchema
+### addSchema()
 
-▸ **addSchema**(`schemaDefinition`): `void`
+> **addSchema**(`schemaDefinition`): `void`
+
+Defined in: [CozyClient.js:442](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L442)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `schemaDefinition` | `any` |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:444](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L444)
-
 ***
 
-### all
+### all()
 
-▸ **all**(`doctype`): [`QueryDefinition`](QueryDefinition.md)
+> **all**(`doctype`): [`QueryDefinition`](QueryDefinition.md)
+
+Defined in: [CozyClient.js:588](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L588)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `doctype` | `any` |
 
 *Returns*
 
 [`QueryDefinition`](QueryDefinition.md)
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:590](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L590)
-
 ***
 
-### authorize
+### authorize()
 
-▸ **authorize**(`[options]?`): `Promise`<`any`>
+> **authorize**(`options?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:1600](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1600)
 
 Creates an OAuth token with needed permissions for the current client.
 The authorization page URL generation can be overriding by passing a function pointer as `openURLCallback` parameter
@@ -379,12 +449,12 @@ It is possible to skip the session creation process (when using an in-app browse
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `[options]` | `Object` | Authorization options |
-| `[options].openURLCallback` | `OpenURLCallback` | - |
-| `[options].pkceCodes` | `PKCECodes` | - |
-| `[options].sessionCode` | `string` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `openURLCallback?`: `OpenURLCallback`; `pkceCodes?`: `PKCECodes`; `sessionCode?`: `string`; } | Authorization options |
+| `options.openURLCallback?` | `OpenURLCallback` | Receives the URL to present to the user as a parameter, and should return a promise that resolves with the URL the user was redirected to after accepting the permissions. |
+| `options.pkceCodes?` | `PKCECodes` | code verifier and a code challenge that should be used in the PKCE verification process. |
+| `options.sessionCode?` | `string` | session code than can be added to the authorization URL to automatically create the session. |
 
 *Returns*
 
@@ -392,15 +462,13 @@ It is possible to skip the session creation process (when using an in-app browse
 
 Contains the fetched token and the client information. These should be stored and used to restore the client.
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1599](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1599)
-
 ***
 
-### certifyFlagship
+### certifyFlagship()
 
-▸ **certifyFlagship**(): `Promise`<`void`>
+> **certifyFlagship**(): `Promise`<`void`>
+
+Defined in: [CozyClient.js:1581](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1581)
 
 Perform the Flagship certification process for verifying that the current running app is a genuine Cozy application
 
@@ -410,15 +478,13 @@ This mechanism is described in https://github.com/cozy/cozy-client/blob/master/p
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1580](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1580)
-
 ***
 
-### checkForRevocation
+### checkForRevocation()
 
-▸ **checkForRevocation**(): `Promise`<`any`>
+> **checkForRevocation**(): `Promise`<`any`>
+
+Defined in: [CozyClient.js:1696](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1696)
 
 Returns whether the client has been revoked on the server
 
@@ -426,45 +492,55 @@ Returns whether the client has been revoked on the server
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1695](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1695)
-
 ***
 
-### collection
+### collection()
 
-▸ **collection**(`doctype`, `options?`): `any`
+> **collection**(`doctype`, `options?`): `DocumentCollection`
+
+Defined in: [CozyClient.js:580](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L580)
 
 Forwards to a stack client instance and returns
-a [DocumentCollection](https://docs.cozy.io/en/cozy-client/api/cozy-stack-client/#DocumentCollection) instance.
+a \[DocumentCollection]<https://docs.cozy.io/en/cozy-client/api/cozy-stack-client/#DocumentCollection> instance.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `doctype` | `string` | The collection doctype. |
-| `options` | `any` | Options to pass to the collection |
+| `options?` | `any` | Options to pass to the collection |
 
 *Returns*
 
-`any`
+`DocumentCollection`
 
 Collection corresponding to the doctype
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:582](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L582)
-
 ***
 
-### create
+### create()
 
-▸ **create**(`type`, `doc`, `references`, `options?`): `Promise`<`any`>
+> **create**(`type`, `doc`, `references?`, `options?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:639](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L639)
 
 Creates a document and saves it on the server
 
-**`example`**
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `type` | `string` | Doctype of the document |
+| `doc` | {\[`key`: `string`]: `any`; `_type?`: `string`; } | Document to save |
+| `doc._type?` | `string` | - |
+| `references?` | `ReferenceMap` | References are a special kind of relationship that is not stored inside the referencer document, they are used for example between a photo and its album. You should not need to use it normally. |
+| `options?` | `Partial`<`MutationOptions`> | Mutation options |
+
+*Returns*
+
+`Promise`<`any`>
+
+*Example*
 
 ```js
 await client.create('io.cozy.todos', {
@@ -477,28 +553,13 @@ await client.create('io.cozy.todos', {
 })
 ```
 
-*Parameters*
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `type` | `string` | Doctype of the document |
-| `doc` | `any` | Document to save |
-| `references` | `Object` | - |
-| `options` | `Partial`<`MutationOptions`> | - |
-
-*Returns*
-
-`Promise`<`any`>
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:641](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L641)
-
 ***
 
-### createAll
+### createAll()
 
-▸ **createAll**(`docs`, `options?`): `Promise`<`any`>
+> **createAll**(`docs`, `options?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:663](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L663)
 
 Create multiple documents in one batch.
 WARNING: this method is currently not supported by the stack, but
@@ -506,24 +567,22 @@ works with PouchDB
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `docs` | `CozyClientDocument`\[] | Documents to create. Should not have \_id nor \_rev |
-| `options` | `any` | - |
+| `options?` | `any` | options |
 
 *Returns*
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:665](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L665)
-
 ***
 
-### createClient
+### createClient()
 
-▸ **createClient**(): `void`
+> **createClient**(): `void`
+
+Defined in: [CozyClient.js:1734](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1734)
 
 If no stack client has been passed in options, creates a default stack
 client and attaches handlers for revocation and token refresh.
@@ -536,24 +595,22 @@ If `oauth` options are passed, stackClient is an OAuthStackClient.
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1733](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1733)
-
 ***
 
-### destroy
+### destroy()
 
-▸ **destroy**(`document`, `options?`): `Promise`<`CozyClientDocument`>
+> **destroy**(`document`, `options?`): `Promise`<`CozyClientDocument`>
+
+Defined in: [CozyClient.js:928](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L928)
 
 Destroys a document. {before,after}:destroy hooks will be fired.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `document` | `CozyClientDocument` | Document to be deleted |
-| `options` | `any` | - |
+| `options?` | `any` | options |
 
 *Returns*
 
@@ -561,24 +618,22 @@ Destroys a document. {before,after}:destroy hooks will be fired.
 
 The document that has been deleted
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:930](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L930)
-
 ***
 
-### destroyAll
+### destroyAll()
 
-▸ **destroyAll**(`documents`, `options?`): `Promise`<`CozyClientDocument`\[]>
+> **destroyAll**(`documents`, `options?`): `Promise`<`CozyClientDocument`\[]>
+
+Defined in: [CozyClient.js:942](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L942)
 
 Destroy multiple documents
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `documents` | `CozyClientDocument`\[] | Documents to be deleted |
-| `options` | `any` | - |
+| `options?` | `any` | options |
 
 *Returns*
 
@@ -586,35 +641,31 @@ Destroy multiple documents
 
 The deleted documents
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:944](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L944)
-
 ***
 
-### dispatch
+### dispatch()
 
-▸ **dispatch**(`action`): `any`
+> **dispatch**(`action`): `any`
+
+Defined in: [CozyClient.js:1805](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1805)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `action` | `any` |
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1804](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1804)
-
 ***
 
-### emit
+### emit()
 
-▸ **emit**(...`args`): `void`
+> **emit**(...`args`): `void`
+
+Defined in: [CozyClient.js:255](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L255)
 
 Gets overrided by MicroEE.mixin
 This is here just so typescript does not scream
@@ -624,106 +675,96 @@ a method from cozy-client
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `...args` | `any`\[] |
+| Parameter | Type |
+| ------ | ------ |
+| ...`args` | `any`\[] |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:257](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L257)
-
 ***
 
-### ensureCozyMetadata
+### ensureCozyMetadata()
 
-▸ **ensureCozyMetadata**(`document`, `options?`): `CozyClientDocument`
+> **ensureCozyMetadata**(`document`, `options?`): `CozyClientDocument`
+
+Defined in: [CozyClient.js:738](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L738)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `document` | `CozyClientDocument` | Document that will be saved |
-| `options` | `Object` | - |
-| `options.event` | `string` | - |
+| `options?` | { `event?`: `string`; } | Event |
+| `options.event?` | `string` | Mutation type |
 
 *Returns*
 
 `CozyClientDocument`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:740](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L740)
-
 ***
 
-### ensureQueryExists
+### ensureQueryExists()
 
-▸ **ensureQueryExists**(`queryId`, `queryDefinition`, `options`): `void`
+> **ensureQueryExists**(`queryId`, `queryDefinition`, `options?`): `void`
+
+Defined in: [CozyClient.js:965](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L965)
 
 Makes sure that the query exists in the store
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `queryId` | `string` | Id of the query |
 | `queryDefinition` | [`QueryDefinition`](QueryDefinition.md) | Definition of the query |
-| `options` | `QueryOptions` | - |
+| `options?` | `QueryOptions` | Additional options |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:967](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L967)
-
 ***
 
-### ensureStore
+### ensureStore()
 
-▸ **ensureStore**(): `void`
+> **ensureStore**(): `void`
+
+Defined in: [CozyClient.js:1687](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1687)
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1686](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1686)
-
 ***
 
-### fetch
+### fetch()
 
-▸ **fetch**(`method`, `path`, `body`, `options?`): `any`
+> **fetch**(`method`, `path`, `body`, `options?`): `any`
+
+Defined in: [CozyClient.js:584](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L584)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `method` | `any` |
 | `path` | `any` |
 | `body` | `any` |
-| `options` | `Object` |
+| `options?` | { } |
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:586](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L586)
-
 ***
 
-### fetchQueryAndGetFromState
+### fetchQueryAndGetFromState()
 
-▸ **fetchQueryAndGetFromState**(`query`): `Promise`<`QueryState`>
+> **fetchQueryAndGetFromState**(`query`): `Promise`<`QueryState`>
+
+Defined in: [CozyClient.js:1535](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1535)
 
 Executes a query and returns the results from internal store.
 
@@ -732,9 +773,9 @@ Has a behavior close to <Query /> or useQuery
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `query` | `Object` | Query with definition and options |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `query` | { `definition`: [`QueryDefinition`](QueryDefinition.md); `options`: `QueryOptions`; } | Query with definition and options |
 | `query.definition` | [`QueryDefinition`](QueryDefinition.md) | Query Definition |
 | `query.options` | `QueryOptions` | Query Options |
 
@@ -744,55 +785,49 @@ Has a behavior close to <Query /> or useQuery
 
 Query state
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1534](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1534)
-
 ***
 
-### find
+### find()
 
-▸ **find**(`doctype`, `selector?`): [`QueryDefinition`](QueryDefinition.md)
+> **find**(`doctype`, `selector?`): [`QueryDefinition`](QueryDefinition.md)
+
+Defined in: [CozyClient.js:597](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L597)
 
 *Parameters*
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
+| Parameter | Type | Default value |
+| ------ | ------ | ------ |
 | `doctype` | `any` | `undefined` |
-| `selector` | `any` | `undefined` |
+| `selector?` | `any` | `undefined` |
 
 *Returns*
 
 [`QueryDefinition`](QueryDefinition.md)
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:599](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L599)
-
 ***
 
-### generateRandomId
+### generateRandomId()
 
-▸ **generateRandomId**(): `string`
+> **generateRandomId**(): `string`
+
+Defined in: [CozyClient.js:1393](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1393)
 
 *Returns*
 
 `string`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1392](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1392)
-
 ***
 
-### get
+### get()
 
-▸ **get**(`doctype`, `id`): [`QueryDefinition`](QueryDefinition.md)
+> **get**(`doctype`, `id`): [`QueryDefinition`](QueryDefinition.md)
+
+Defined in: [CozyClient.js:604](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L604)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `doctype` | `any` |
 | `id` | `any` |
 
@@ -800,22 +835,20 @@ Query state
 
 [`QueryDefinition`](QueryDefinition.md)
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:606](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L606)
-
 ***
 
-### getAssociation
+### getAssociation()
 
-▸ **getAssociation**(`document`, `associationName`): `any`
+> **getAssociation**(`document`, `associationName`): `any`
+
+Defined in: [CozyClient.js:1400](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1400)
 
 Creates an association that is linked to the store.
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `document` | `any` |
 | `associationName` | `any` |
 
@@ -823,36 +856,32 @@ Creates an association that is linked to the store.
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1399](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1399)
-
 ***
 
-### getClient
+### getClient()
 
-▸ **getClient**(): `any`
+> **getClient**(): `any`
+
+Defined in: [CozyClient.js:1787](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1787)
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1786](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1786)
-
 ***
 
-### getCollectionFromState
+### getCollectionFromState()
 
-▸ **getCollectionFromState**(`type`): `CozyClientDocument`\[]
+> **getCollectionFromState**(`type`): `CozyClientDocument`\[]
+
+Defined in: [CozyClient.js:1436](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1436)
 
 Get a collection of documents from the internal store.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `type` | `string` | Doctype of the collection |
 
 *Returns*
@@ -861,22 +890,20 @@ Get a collection of documents from the internal store.
 
 Array of documents or null if the collection does not exist.
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1435](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1435)
-
 ***
 
-### getDocumentFromState
+### getDocumentFromState()
 
-▸ **getDocumentFromState**(`type`, `id`): `CozyClientDocument`
+> **getDocumentFromState**(`type`, `id`): `CozyClientDocument`
+
+Defined in: [CozyClient.js:1453](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1453)
 
 Get a document from the internal store.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `type` | `string` | Doctype of the document |
 | `id` | `string` | Id of the document |
 
@@ -886,15 +913,13 @@ Get a document from the internal store.
 
 Document or null if the object does not exist.
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1452](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1452)
-
 ***
 
-### getDocumentSavePlan
+### getDocumentSavePlan()
 
-▸ **getDocumentSavePlan**(`document`, `referencesByName`): `any`
+> **getDocumentSavePlan**(`document`, `referencesByName?`): `Mutation` | (`Mutation` | ((`response`) => `Mutation`\[]))\[]
+
+Defined in: [CozyClient.js:837](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L837)
 
 Creates a list of mutations to execute to create a document and its relationships.
 
@@ -910,46 +935,42 @@ client.getDocumentSavePlan(baseDoc, relationships)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `document` | `CozyClientDocument` | Document to create |
-| `referencesByName` | `Object` | - |
+| `referencesByName?` | `ReferenceMap` | References to the created document. The relationship class associated to each reference list should support references, otherwise this method will throw. |
 
 *Returns*
 
-`any`
+`Mutation` | (`Mutation` | ((`response`) => `Mutation`\[]))\[]
 
-One or more mutation to execute
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:839](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L839)
+One mutation, or the save mutation followed by a function that builds the mutations of the references from its response
 
 ***
 
-### getIncludesRelationships
+### getIncludesRelationships()
 
-▸ **getIncludesRelationships**(`queryDefinition`): `Dictionary`<`any`>
+> **getIncludesRelationships**(`queryDefinition`): `Dictionary`<`any`>
+
+Defined in: [CozyClient.js:1317](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1317)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `queryDefinition` | `any` |
 
 *Returns*
 
 `Dictionary`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1316](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1316)
-
 ***
 
-### getInstanceOptions
+### getInstanceOptions()
 
-▸ **getInstanceOptions**(): `any`
+> **getInstanceOptions**(): `any`
+
+Defined in: [CozyClient.js:1814](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1814)
 
 getInstanceOptions - Returns current instance options, such as domain or app slug
 
@@ -957,26 +978,24 @@ getInstanceOptions - Returns current instance options, such as domain or app slu
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1813](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1813)
-
 ***
 
-### getQueryFromState
+### getQueryFromState()
 
-▸ **getQueryFromState**(`id`, `options?`): `QueryState`
+> **getQueryFromState**(`id`, `options?`): `QueryState`
+
+Defined in: [CozyClient.js:1474](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1474)
 
 Get a query from the internal store.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `id` | `string` | Id of the query (set via Query.props.as) |
-| `options` | `Object` | Options |
-| `options.hydrated` | `boolean` | - |
-| `options.singleDocData` | `any` | - |
+| `options?` | { `hydrated?`: `boolean`; `singleDocData?`: `boolean`; } | Options |
+| `options.hydrated?` | `boolean` | Whether documents should be returned already hydrated |
+| `options.singleDocData?` | `boolean` | If true, the "data" returned will be a single doc instead of an array for single doc queries. Defaults to false for backward compatibility but will be set to true in the future. |
 
 *Returns*
 
@@ -984,15 +1003,13 @@ Get a query from the internal store.
 
 *   Query state or null if it does not exist.
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1473](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1473)
-
 ***
 
-### getRelationshipStoreAccessors
+### getRelationshipStoreAccessors()
 
-▸ **getRelationshipStoreAccessors**(): `Object`
+> **getRelationshipStoreAccessors**(): `object`
+
+Defined in: [CozyClient.js:1416](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1416)
 
 Returns the accessors that are given to the relationships for them
 to deal with the stores.
@@ -1003,39 +1020,82 @@ the store up, which in turn will update the `<Query>`s and re-render the data.
 
 *Returns*
 
-`Object`
+`object`
 
-| Name | Type |
-| :------ | :------ |
-| `dispatch` | `any` |
-| `get` | `any` |
-| `mutate` | (`def`: `any`, `opts`: `any`) => `any` |
-| `query` | (`def`: `any`, `opts`: `any`) => `any` |
-| `save` | (`document`: `any`, `opts`: `any`) => `any` |
+##### dispatch
 
-*Defined in*
+> **dispatch**: `any`
 
-[packages/cozy-client/src/CozyClient.js:1415](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1415)
+##### get
+
+> **get**: `any`
+
+##### mutate
+
+> **mutate**: (`def`, `opts`) => `any`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `def` | `any` |
+| `opts` | `any` |
+
+*Returns*
+
+`any`
+
+##### query
+
+> **query**: (`def`, `opts`) => `any`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `def` | `any` |
+| `opts` | `any` |
+
+*Returns*
+
+`any`
+
+##### save
+
+> **save**: (`document`, `opts`) => `any`
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `document` | `any` |
+| `opts` | `any` |
+
+*Returns*
+
+`any`
 
 ***
 
-### getSettings
+### getSettings()
 
-▸ **getSettings**<`T`>(`slug`, `keys`): `Promise`<`Record`<`T`, `any`>>
+> **getSettings**<`T`>(`slug`, `keys`): `Promise`<`Record`<`T`, `any`>>
+
+Defined in: [CozyClient.js:1945](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1945)
 
 Query the cozy-app settings corresponding to the given slug and
 extract the value corresponding to the given `key`
 
-#### Type parameters
+*Type Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends `string` |
+| Type Parameter | Description |
+| ------ | ------ |
+| <a id="type-parameter-t"></a> `T` *extends* `string` |  |
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `slug` | `string` | the cozy-app's slug containing the setting (can be 'instance' for global settings) |
 | `keys` | `T`\[] | The names of the settings to retrieve |
 
@@ -1045,73 +1105,65 @@ extract the value corresponding to the given `key`
 
 *   The value of the requested setting
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1942](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1942)
-
 ***
 
-### getStackClient
+### getStackClient()
 
-▸ **getStackClient**(): `any`
+> **getStackClient**(): `any`
+
+Defined in: [CozyClient.js:1794](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1794)
 
 *Returns*
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1793](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1793)
-
 ***
 
-### handleRevocationChange
+### handleRevocationChange()
 
-▸ **handleRevocationChange**(`state`): `void`
+> **handleRevocationChange**(`state`): `void`
+
+Defined in: [CozyClient.js:1705](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1705)
 
 Sets public attribute and emits event related to revocation
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `state` | `any` |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1704](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1704)
-
 ***
 
-### handleTokenRefresh
+### handleTokenRefresh()
 
-▸ **handleTokenRefresh**(`token`): `void`
+> **handleTokenRefresh**(`token`): `void`
+
+Defined in: [CozyClient.js:1716](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1716)
 
 Emits event when token is refreshed
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `token` | `any` |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1715](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1715)
-
 ***
 
-### hydrateDocument
+### hydrateDocument()
 
-▸ **hydrateDocument**(`document`, `schemaArg`, `[options]?`): `any`
+> **hydrateDocument**(`document`, `schemaArg?`, `options?`): `HydratedDocument`
+
+Defined in: [CozyClient.js:1363](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1363)
 
 Resolves relationships on a document.
 
@@ -1120,26 +1172,24 @@ the relationship.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `document` | `CozyClientDocument` | for which relationships must be resolved |
-| `schemaArg` | `Schema` | - |
-| `[options]` | `Object` | Options |
-| `[options].forceHydratation` | `boolean` | - |
+| `schemaArg?` | `Schema` | The schema describing the relationships |
+| `options?` | { `forceHydratation?`: `boolean`; } | Options |
+| `options.forceHydratation?` | `boolean` | If set to true, the doc will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc. |
 
 *Returns*
 
-`any`
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1362](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1362)
+`HydratedDocument`
 
 ***
 
-### hydrateDocuments
+### hydrateDocuments()
 
-▸ **hydrateDocuments**(`doctype`, `documents`, `[options]?`): `any`\[]
+> **hydrateDocuments**(`doctype`, `documents`, `options?`): `HydratedDocument`\[]
+
+Defined in: [CozyClient.js:1339](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1339)
 
 Returns documents with their relationships resolved according to their schema.
 If related documents are not in the store, they will not be fetched automatically.
@@ -1147,85 +1197,77 @@ Instead, the relationships will have null documents.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `doctype` | `string` | Doctype of the documents being hydrated |
 | `documents` | `CozyClientDocument`\[] | Documents to be hydrated |
-| `[options]` | `Object` | Options |
-| `[options].forceHydratation` | `boolean` | - |
+| `options?` | { `forceHydratation?`: `boolean`; } | Options |
+| `options.forceHydratation?` | `boolean` | If set to true, all documents will be hydrated w.r.t. the provided schema's relationships, even if the relationship does not exist on the doc. |
 
 *Returns*
 
-`any`\[]
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1338](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1338)
+`HydratedDocument`\[]
 
 ***
 
-### hydrateRelationships
+### hydrateRelationships()
 
-▸ **hydrateRelationships**(`document`, `schemaRelationships`, `__namedParameters?`): `Object`
+> **hydrateRelationships**(`document`, `schemaRelationships`, `__namedParameters?`): `object`
+
+Defined in: [CozyClient.js:1380](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1380)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `document` | `any` |
 | `schemaRelationships` | `any` |
-| `__namedParameters` | `Object` |
-| `__namedParameters.forceHydratation` | `boolean` |
+| `__namedParameters?` | { `forceHydratation?`: `boolean`; } |
+| `__namedParameters.forceHydratation?` | `boolean` |
 
 *Returns*
 
-`Object`
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1379](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1379)
+`object`
 
 ***
 
-### isReactNative
+### isReactNative()
 
-▸ **isReactNative**(): `boolean`
+> **isReactNative**(): `boolean`
+
+Defined in: [CozyClient.js:1557](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1557)
 
 *Returns*
 
 `boolean`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1556](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1556)
-
 ***
 
-### loadInstanceOptionsFromDOM
+### loadInstanceOptionsFromDOM()
 
-▸ **loadInstanceOptionsFromDOM**(`selector?`): `void`
+> **loadInstanceOptionsFromDOM**(`selector?`): `void`
+
+Defined in: [CozyClient.js:1825](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1825)
 
 loadInstanceOptionsFromDOM - Loads the dataset injected by the Stack in web pages and exposes it through getInstanceOptions
 
 *Parameters*
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `selector` | `string` | `'[role=application]'` |
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `selector?` | `string` | `'[role=application]'` | A selector for the node that holds the dataset to load |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1824](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1824)
-
 ***
 
-### loadInstanceOptionsFromStack
+### loadInstanceOptionsFromStack()
 
-▸ **loadInstanceOptionsFromStack**(): `Promise`<`void`>
+> **loadInstanceOptionsFromStack**(): `Promise`<`void`>
+
+Defined in: [CozyClient.js:1846](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1846)
 
 loadInstanceOptionsFromStack - Loads the instance options from cozy-stack and exposes it through getInstanceOptions
 
@@ -1235,15 +1277,13 @@ This method is not iso with loadInstanceOptionsFromDOM for now.
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1845](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1845)
-
 ***
 
-### login
+### login()
 
-▸ **login**(`options`): `Promise`<`any`>
+> **login**(`options?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:475](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L475)
 
 Notify the links that they can start and set isLogged to true.
 
@@ -1257,9 +1297,9 @@ Emits
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `options` | `Object` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `token`: `string`; `uri`: `string`; } | Options |
 | `options.token` | `string` | If passed, the token is set on the client |
 | `options.uri` | `string` | If passed, the uri is set on the client |
 
@@ -1269,15 +1309,13 @@ Emits
 
 *   Resolves when all links have been setup and client is fully logged in
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:477](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L477)
-
 ***
 
-### logout
+### logout()
 
-▸ **logout**(): `Promise`<`any`>
+> **logout**(): `Promise`<`any`>
+
+Defined in: [CozyClient.js:526](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L526)
 
 Logs out the client and reset all the links
 
@@ -1292,101 +1330,91 @@ Emits
 
 *   Resolves when all links have been reset and client is fully logged out
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:528](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L528)
-
 ***
 
-### makeObservableQuery
+### makeObservableQuery()
 
-▸ **makeObservableQuery**(`queryDefinition`, `options?`): `default`
+> **makeObservableQuery**(`queryDefinition`, `options?`): `ObservableQuery`
+
+Defined in: [CozyClient.js:1143](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1143)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `queryDefinition` | `any` |
-| `options` | `Object` |
+| `options?` | { } |
 
 *Returns*
 
-`default`
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1145](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1145)
+`ObservableQuery`
 
 ***
 
-### mutate
+### mutate()
 
-▸ **mutate**(`mutationDefinition`, `[params]?`): `Promise`<`any`>
+> **mutate**(`mutationDefinition`, `params?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:1161](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1161)
 
 Mutate a document
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `mutationDefinition` | `any` | Describe the mutation |
-| `[params]` | `Partial`<`MutationOptions`> & { `options?`: `any`  } | Mutation options |
+| `params?` | `Partial`<`MutationOptions`> & `object` | Mutation options |
 
 *Returns*
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1163](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1163)
-
 ***
 
-### on
+### on()
 
-▸ **on**(...`args`): `void`
+> **on**(...`args`): `void`
+
+Defined in: [CozyClient.js:256](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L256)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `...args` | `any`\[] |
+| Parameter | Type |
+| ------ | ------ |
+| ...`args` | `any`\[] |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:258](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L258)
-
 ***
 
-### prepareDocumentForSave
+### prepareDocumentForSave()
 
-▸ **prepareDocumentForSave**(`doc`): `CozyClientDocument`
+> **prepareDocumentForSave**(`doc`): `CozyClientDocument`
+
+Defined in: [CozyClient.js:808](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L808)
 
 Dehydrates and adds metadata before saving a document
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `doc` | `CozyClientDocument` | Document that will be saved |
 
 *Returns*
 
 `CozyClientDocument`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:810](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L810)
-
 ***
 
-### query
+### query()
 
-▸ **query**(`queryDefinition`, `[options]?`): `Promise`<`any`>
+> **query**(`queryDefinition`, `options?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:992](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L992)
 
 Executes a query and returns its results.
 
@@ -1400,24 +1428,24 @@ please use `fetchQueryAndGetFromState` instead
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `queryDefinition` | [`QueryDefinition`](QueryDefinition.md) | Definition that will be executed |
-| `[options]` | `QueryOptions` | Options |
+| `options?` | `QueryOptions` | Options |
 
 *Returns*
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:994](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L994)
+The response of the links (see the `QueryResult` type), or nothing when the query is not executed or when its error is given to `onError`
 
 ***
 
-### queryAll
+### queryAll()
 
-▸ **queryAll**(`queryDefinition`, `options?`): `Promise`<`any`>
+> **queryAll**(`queryDefinition`, `options?`): `Promise`<`any`\[]>
+
+Defined in: [CozyClient.js:1103](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1103)
 
 Will fetch all documents for a `queryDefinition`, automatically fetching more
 documents if the total of documents is superior to the pagination limit. Can
@@ -1425,68 +1453,44 @@ result in a lot of network requests.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `queryDefinition` | [`QueryDefinition`](QueryDefinition.md) | Definition to be executed |
-| `options` | `QueryOptions` | - |
+| `options?` | `QueryOptions` | Options |
 
 *Returns*
 
-`Promise`<`any`>
+`Promise`<`any`\[]>
 
 All documents matching the query
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1105](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1105)
-
 ***
 
-### reducer
+### reducer()
 
-▸ **reducer**(): (`state`: { `documents`: {} = {}; `queries`: {} = {} }, `action`: `any`) => { `documents`: `any` ; `queries`: `QueriesStateSlice`  }
+> **reducer**(): (`state`, `action`) => { `documents`: { }; `queries`: { }; } | { `documents`: `any`; `queries`: `QueriesStateSlice`; }
+
+Defined in: [CozyClient.js:1801](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1801)
 
 *Returns*
 
-`fn`
-
-▸ (`state?`, `action`): `Object`
-
-*Parameters*
-
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `state` | `Object` | `initialState` |
-| `state.documents` | `Object` | `{}` |
-| `state.queries` | `Object` | `{}` |
-| `action` | `any` | `undefined` |
-
-*Returns*
-
-`Object`
-
-| Name | Type |
-| :------ | :------ |
-| `documents` | `any` |
-| `queries` | `QueriesStateSlice` |
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1800](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1800)
+(`state`, `action`) => { `documents`: { }; `queries`: { }; } | { `documents`: `any`; `queries`: `QueriesStateSlice`; }
 
 ***
 
-### register
+### register()
 
-▸ **register**(`cozyURL`): `any`
+> **register**(`cozyURL`): `any`
+
+Defined in: [CozyClient.js:1551](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1551)
 
 Performs a complete OAuth flow using a React Native WebView for auth.
 The `register` method's name has been chosen for compat reasons with the Authentication compo.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `cozyURL` | `string` | Receives the URL of the cozy instance. |
 
 *Returns*
@@ -1495,29 +1499,25 @@ The `register` method's name has been chosen for compat reasons with the Authent
 
 Contains the fetched token and the client information.
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1550](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1550)
-
 ***
 
-### registerClientOnLinks
+### registerClientOnLinks()
 
-▸ **registerClientOnLinks**(): `void`
+> **registerClientOnLinks**(): `void`
+
+Defined in: [CozyClient.js:446](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L446)
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:448](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L448)
-
 ***
 
-### registerPlugin
+### registerPlugin()
 
-▸ **registerPlugin**(`Plugin`, `options`): `any`
+> **registerPlugin**(`Plugin`, `options`): `any`
+
+Defined in: [CozyClient.js:306](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L306)
 
 A plugin is a class whose constructor receives the client as first argument.
 The main mean of interaction with the client should be with events
@@ -1533,7 +1533,18 @@ and can be accessed via this mean. A plugin class must have the attribute
 
 Two plugins with the same `pluginName` cannot co-exist.
 
-**`example`**
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `Plugin` | `any` |
+| `options` | `any` |
+
+*Returns*
+
+`any`
+
+*Example*
 
 ```js
 class AlertPlugin {
@@ -1566,46 +1577,31 @@ client.registerPlugin(AlertPlugin, {
 client.plugins.alerts
 ```
 
-*Parameters*
-
-| Name | Type |
-| :------ | :------ |
-| `Plugin` | `any` |
-| `options` | `any` |
-
-*Returns*
-
-`any`
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:308](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L308)
-
 ***
 
-### removeListener
+### removeListener()
 
-▸ **removeListener**(...`args`): `void`
+> **removeListener**(...`args`): `void`
+
+Defined in: [CozyClient.js:257](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L257)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `...args` | `any`\[] |
+| Parameter | Type |
+| ------ | ------ |
+| ...`args` | `any`\[] |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:259](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L259)
-
 ***
 
-### renewAuthorization
+### renewAuthorization()
 
-▸ **renewAuthorization**(): `any`
+> **renewAuthorization**(): `any`
+
+Defined in: [CozyClient.js:1646](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1646)
 
 Renews the token if, for instance, new permissions are required or token
 has expired.
@@ -1616,20 +1612,18 @@ has expired.
 
 Contains the fetched token and the client information.
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1645](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1645)
-
 ***
 
-### requestMutation
+### requestMutation()
 
-▸ **requestMutation**(`definition`, `options`): `any`
+> **requestMutation**(`definition`, `options`): `any`
+
+Defined in: [CozyClient.js:1301](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1301)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `definition` | `any` |
 | `options` | `any` |
 
@@ -1637,15 +1631,13 @@ Contains the fetched token and the client information.
 
 `any`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1300](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1300)
-
 ***
 
-### resetQuery
+### resetQuery()
 
-▸ **resetQuery**(`queryId`): `Promise`<`QueryState`>
+> **resetQuery**(`queryId`): `Promise`<`QueryResult`>
+
+Defined in: [CozyClient.js:1974](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1974)
 
 Reset a query
 
@@ -1653,66 +1645,63 @@ This method will reset the query state to its initial state and refetch it.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `queryId` | `string` | Query id |
 
 *Returns*
 
-`Promise`<`QueryState`>
+`Promise`<`QueryResult`>
 
-*   Query state or null if the query does not exist
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1971](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1971)
+*   Result of the query, or null if the query does not exist
 
 ***
 
-### save
+### save()
 
-▸ **save**(`doc`, `options?`): `Promise`<`any`>
+> **save**(`doc`, `options?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:674](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L674)
 
 Create or update a document
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `doc` | `any` | Document to save |
-| `options` | `any` | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doc` | {\[`key`: `string`]: `any`; `_type?`: `string`; } | Document to save |
+| `doc._type?` | `string` | - |
+| `options?` | `any` | options |
 
 *Returns*
 
 `Promise`<`any`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:676](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L676)
-
 ***
 
-### saveAfterFetchSettings
+### saveAfterFetchSettings()
 
-▸ **saveAfterFetchSettings**<`T`>(`slug`, `itemsOrSetter`, `setterKeys`): `Promise`<`any`>
+> **saveAfterFetchSettings**<`T`>(`slug`, `itemsOrSetter`, `setterKeys`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:1962](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1962)
 
 Save the given value into the corresponding cozy-app setting
 
 This methods will first query the cozy-app's settings before injecting the new value and then
 save the new resulting settings into database
 
-#### Type parameters
+*Type Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends `string` |
+| Type Parameter | Description |
+| ------ | ------ |
+| <a id="type-parameter-t-1"></a> `T` *extends* `string` |  |
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `slug` | `string` | the cozy-app's slug containing the setting (can be 'instance' for global settings) |
-| `itemsOrSetter` | `Record`<`string`, `any`> | (`oldValue`: `any`) => `Record`<`T`, `any`> | The new values of the settings to save. It can be a raw dictionary, or a callback that should return a new dictionary |
+| `itemsOrSetter` | `Record`<`string`, `any`> | ((`oldValue`) => `Record`<`T`, `any`>) | The new values of the settings to save. It can be a raw dictionary, or a callback that should return a new dictionary |
 | `setterKeys` | `T`\[] | The new values of the settings to save. It can be a raw dictionary, or a callback that should return a new dictionary |
 
 *Returns*
@@ -1721,15 +1710,13 @@ save the new resulting settings into database
 
 *   The result of the `client.save()` call
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1959](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1959)
-
 ***
 
-### saveAll
+### saveAll()
 
-▸ **saveAll**(`docs`, `options?`): `Promise`<`void`>
+> **saveAll**(`docs`, `options?`): `Promise`<`void`>
+
+Defined in: [CozyClient.js:707](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L707)
 
 Create or update multiple documents in one batch
 
@@ -1742,44 +1729,40 @@ works with PouchDB
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `docs` | `CozyClientDocument`\[] | Documents from the same doctype |
-| `options` | `any` | - |
+| `options?` | `any` | options |
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:709](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L709)
-
 ***
 
-### setAppMetadata
+### setAppMetadata()
 
-▸ **setAppMetadata**(`newAppMetadata`): `void`
+> **setAppMetadata**(`newAppMetadata`): `void`
+
+Defined in: [CozyClient.js:1900](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1900)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `newAppMetadata` | `AppMetadata` | AppMetadata to update |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1899](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1899)
-
 ***
 
-### setData
+### setData()
 
-▸ **setData**(`data`): `void`
+> **setData**(`data`): `void`
+
+Defined in: [CozyClient.js:1873](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1873)
 
 Directly set the data in the store, without using a query
 This is useful for cases like Pouch replication, which wants to
@@ -1787,23 +1770,21 @@ set some data in the store.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `data` | `any` | Data that is inserted in the store. Shape: { doctype: \[data] } |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1872](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1872)
-
 ***
 
-### setLinks
+### setLinks()
 
-▸ **setLinks**(`links`): `Promise`<`void`>
+> **setLinks**(`links`): `Promise`<`void`>
+
+Defined in: [CozyClient.js:1914](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1914)
 
 Set links, e.g. PouchLink or StackLink.
 When this method is called manually, i.e. after a client instanciation,
@@ -1811,47 +1792,45 @@ we manually call the links onLogin methods
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `links` | `any`\[] | The links to handle |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `links` | (`Link` | `LinkHandler`)\[] | The links to handle: links or handler functions |
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1913](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1913)
-
 ***
 
-### setOnError
+### setOnError()
 
-▸ **setOnError**(`onError`): `void`
+> **setOnError**(`onError?`): `void`
+
+Defined in: [CozyClient.js:1886](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1886)
 
 At any time put an error function
 
-**`throws`** {Error} onError should not have been defined yet
-
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `onError` | `Function` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `onError?` | `Function` | Set a callback for queries which are errored |
 
 *Returns*
 
 `void`
 
-*Defined in*
+*Throws*
 
-[packages/cozy-client/src/CozyClient.js:1885](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1885)
+onError should not have been defined yet
 
 ***
 
-### setStore
+### setStore()
 
-▸ **setStore**(`store`, `[options]?`): `void`
+> **setStore**(`store`, `options?`): `void`
+
+Defined in: [CozyClient.js:1672](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1672)
 
 Sets the internal store of the client. Use this when you want to have cozy-client's
 internal store colocated with your existing Redux store.
@@ -1860,7 +1839,19 @@ Typically, you would need to do this only once in your application, this is why
 setStore throws if you do it twice. If you really need to set the store again,
 use options.force = true.
 
-**`example`**
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `store` | `Store`<`any`, `any`> | A redux store |
+| `options?` | { `force?`: `boolean`; } | Options |
+| `options.force?` | `boolean` | Will deactivate throwing when client's store already exists |
+
+*Returns*
+
+`void`
+
+*Example*
 
     const client = new CozyClient()
     const store = createStore(combineReducers({
@@ -1869,34 +1860,20 @@ use options.force = true.
     })
     client.setStore(store)
 
-*Parameters*
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `store` | `any` | A redux store |
-| `[options]` | `Object` | Options |
-| `[options].force` | `boolean` | - |
-
-*Returns*
-
-`void`
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1671](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1671)
-
 ***
 
-### startOAuthFlow
+### startOAuthFlow()
 
-▸ **startOAuthFlow**(`openURLCallback`): `Promise`<`any`>
+> **startOAuthFlow**(`openURLCallback`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:1567](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1567)
 
 Performs a complete OAuth flow, including updating the internal token at the end.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `openURLCallback` | `OpenURLCallback` | Receives the URL to present to the user as a parameter, and should return a promise that resolves with the URL the user was redirected to after accepting the permissions. |
 
 *Returns*
@@ -1905,34 +1882,30 @@ Performs a complete OAuth flow, including updating the internal token at the end
 
 Contains the fetched token and the client information. These should be stored and used to restore the client.
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1566](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1566)
-
 ***
 
-### toJSON
+### toJSON()
 
-▸ **toJSON**(): `CozyClient`
+> **toJSON**(): `CozyClient`
+
+Defined in: [CozyClient.js:1893](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1893)
 
 *Returns*
 
 `CozyClient`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1892](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1892)
-
 ***
 
-### triggerHook
+### triggerHook()
 
-▸ **triggerHook**(`name`, `document`): `void`
+> **triggerHook**(`name`, `document`): `void`
+
+Defined in: [CozyClient.js:912](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L912)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `name` | `any` |
 | `document` | `any` |
 
@@ -1940,48 +1913,44 @@ Contains the fetched token and the client information. These should be stored an
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:914](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L914)
-
 ***
 
-### updateAll
+### updateAll()
 
-▸ **updateAll**(`docs`, `options?`): `Promise`<`void`>
+> **updateAll**(`docs`, `options?`): `Promise`<`void`>
+
+Defined in: [CozyClient.js:690](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L690)
 
 Updates multiple documents in one batch. Should have \_id and \_rev
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `docs` | `CozyClientDocument`\[] | Documents from the same doctype |
-| `options` | `any` | - |
+| `options?` | `any` | options |
 
 *Returns*
 
 `Promise`<`void`>
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:692](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L692)
-
 ***
 
-### upload
+### upload()
 
-▸ **upload**(`file`, `dirPath`, `options?`): `Promise`<`any`>
+> **upload**(`file`, `dirPath`, `options?`): `Promise`<`any`>
+
+Defined in: [CozyClient.js:954](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L954)
 
 Upload a file
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `file` | `any` | File to be uploaded |
 | `dirPath` | `string` | Path to upload the file to. ie : /Administative/XXX/ |
-| `options` | `any` | - |
+| `options?` | `any` | Optionnal request options |
 
 *Returns*
 
@@ -1989,129 +1958,117 @@ Upload a file
 
 Created io.cozy.files
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:956](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L956)
-
 ***
 
-### validate
+### validate()
 
-▸ **validate**(`document`): `Promise`<{}>
+> **validate**(`document`): `Promise`<{ }>
+
+Defined in: [CozyClient.js:611](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L611)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
+| Parameter | Type |
+| ------ | ------ |
 | `document` | `any` |
 
 *Returns*
 
-`Promise`<{}>
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:613](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L613)
+`Promise`<{ }>
 
 ***
 
-### watchQuery
+### watchQuery()
 
-▸ **watchQuery**(...`args`): `default`
+> **watchQuery**(...`args`): `ObservableQuery`
+
+Defined in: [CozyClient.js:1136](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1136)
 
 *Parameters*
 
-| Name | Type |
-| :------ | :------ |
-| `...args` | `any`\[] |
+| Parameter | Type |
+| ------ | ------ |
+| ...`args` | `any`\[] |
 
 *Returns*
 
-`default`
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:1138](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1138)
+`ObservableQuery`
 
 ***
 
-### fromDOM
+### fromDOM()
 
-▸ `Static` **fromDOM**(`options?`, `selector?`): [`CozyClient`](CozyClient.md)
+> `static` **fromDOM**(`options?`, `selector?`): `CozyClient`
+
+Defined in: [CozyClient.js:409](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L409)
 
 When used from an app, CozyClient can be instantiated from the data injected by the stack in
 the DOM.
 
 *Parameters*
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `options` | `any` | `{}` | CozyClient constructor options |
-| `selector` | `string` | `'[role=application]'` | Options |
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `options?` | `any` | `{}` | CozyClient constructor options |
+| `selector?` | `string` | `'[role=application]'` | Options |
 
 *Returns*
 
-[`CozyClient`](CozyClient.md)
+`CozyClient`
 
 *   CozyClient instance
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:411](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L411)
-
 ***
 
-### fromEnv
+### fromEnv()
 
-▸ `Static` **fromEnv**(`envArg`, `options?`): [`CozyClient`](CozyClient.md)
+> `static` **fromEnv**(`envArg?`, `options?`): `CozyClient`
+
+Defined in: [CozyClient.js:380](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L380)
 
 In konnector/service context, CozyClient can be instantiated from
 environment variables
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `envArg` | `any` | - |
-| `options` | `any` | Options |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `envArg?` | `NodeEnvironment` | The environment |
+| `options?` | `ClientOptions` & `Record`<`string`, `any`> | Options |
 
 *Returns*
 
-[`CozyClient`](CozyClient.md)
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:382](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L382)
+`CozyClient`
 
 ***
 
-### fromOldClient
+### fromOldClient()
 
-▸ `Static` **fromOldClient**(`oldClient`, `options`): [`CozyClient`](CozyClient.md)
+> `static` **fromOldClient**(`oldClient`, `options`): `CozyClient`
+
+Defined in: [CozyClient.js:330](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L330)
 
 To help with the transition from cozy-client-js to cozy-client, it is possible to instantiate
 a client with a cookie-based instance of cozy-client-js.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `oldClient` | `any` | An instance of the deprecated cozy-client |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `oldClient` | `OldCozyClient` | An instance of the deprecated cozy-client |
 | `options` | `any` | CozyStackClient options |
 
 *Returns*
 
-[`CozyClient`](CozyClient.md)
-
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:332](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L332)
+`CozyClient`
 
 ***
 
-### fromOldOAuthClient
+### fromOldOAuthClient()
 
-▸ `Static` **fromOldOAuthClient**(`oldClient`, `options`): `Promise`<[`CozyClient`](CozyClient.md)>
+> `static` **fromOldOAuthClient**(`oldClient`, `options`): `Promise`<`CozyClient`>
+
+Defined in: [CozyClient.js:348](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L348)
 
 To help with the transition from cozy-client-js to cozy-client, it is possible to instantiate
 a client with an OAuth-based instance of cozy-client-js.
@@ -2120,26 +2077,24 @@ Warning: unlike other instantiators, this one needs to be awaited.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `oldClient` | `any` | An OAuth instance of the deprecated cozy-client |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `oldClient` | `OldCozyClient` | An OAuth instance of the deprecated cozy-client |
 | `options` | `any` | CozyStackClient options |
 
 *Returns*
 
-`Promise`<[`CozyClient`](CozyClient.md)>
+`Promise`<`CozyClient`>
 
 An instance of a client, configured from the old client
 
-*Defined in*
-
-[packages/cozy-client/src/CozyClient.js:350](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L350)
-
 ***
 
-### registerHook
+### registerHook()
 
-▸ `Static` **registerHook**(`doctype`, `name`, `fn`): `void`
+> `static` **registerHook**(`doctype`, `name`, `fn`): `void`
+
+Defined in: [CozyClient.js:906](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L906)
 
 Hooks are an observable system for events on documents.
 There are at the moment only 2 hooks available.
@@ -2147,16 +2102,10 @@ There are at the moment only 2 hooks available.
 *   before:destroy, called just before a document is destroyed via CozyClient::destroy
 *   after:destroy, called after a document is destroyed via CozyClient::destroy
 
-**`example`**
-
-    CozyClient.registerHook('io.cozy.bank.accounts', 'before:destroy', () => {
-      console.log('A io.cozy.bank.accounts is being destroyed')
-    })
-
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `doctype` | `string` | Doctype on which the hook will be registered |
 | `name` | `string` | Name of the hook |
 | `fn` | `Function` | Callback to be executed |
@@ -2165,6 +2114,8 @@ There are at the moment only 2 hooks available.
 
 `void`
 
-*Defined in*
+*Example*
 
-[packages/cozy-client/src/CozyClient.js:908](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L908)
+    CozyClient.registerHook('io.cozy.bank.accounts', 'before:destroy', () => {
+      console.log('A io.cozy.bank.accounts is being destroyed')
+    })

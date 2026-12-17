@@ -6,7 +6,7 @@
 import DatabaseQueryEngine from './db/dbInterface'
 
 /**
- * @typedef {Promise & Cancelable} CancelablePromise
+ * @typedef {Promise<any> & Cancelable} CancelablePromise
  */
 
 /**
@@ -25,9 +25,9 @@ import DatabaseQueryEngine from './db/dbInterface'
 
 /**
  * @typedef {object} LocalStorage
- * @property {function(string): Promise<string | null>} getItem
- * @property {function(string, string): Promise<void>} setItem
- * @property {function(string): Promise<void>} removeItem
+ * @property {(key: string) => Promise<string | null>} getItem
+ * @property {(key: string, value: string) => Promise<void>} setItem
+ * @property {(key: string) => Promise<void>} removeItem
  */
 
 /**
@@ -35,15 +35,38 @@ import DatabaseQueryEngine from './db/dbInterface'
  * @property {LocalStorage} storage Methods to access local storage
  * @property {any} pouchAdapter PouchDB class (can be pouchdb-core or pouchdb-browser)
  * @property { DatabaseQueryEngine } queryEngine
- * @property {function(): Promise<boolean>} isOnline Method that check if the app is connected to internet
+ * @property {() => Promise<boolean>} isOnline Method that check if the app is connected to internet
  */
 
 /**
- * @typedef {Object} MangoPartialFilter
+ * @typedef {object} WarmupQuery
+ * @property {() => import('cozy-client').QueryDefinition} definition - Function returning the definition of the query to warm up
+ * @property {import('cozy-client/types/types').QueryOptions} options - The query options. Its `as` name identifies the warmed up query
  */
 
 /**
- * @typedef {object} MangoSelector
+ * The replication options of a doctype: any option supported by the Pouch
+ * replication API (https://pouchdb.com/api.html#replication), as well as the
+ * options specific to the link:
+ *
+ * - `strategy`: the direction of the replication. Can be "sync" (default), "fromRemote" or "toRemote"
+ * - `driveId`: ID of the shared drive to replicate (enables shared drive mode)
+ * - `warmupQueries`: the queries to warmup
+ *
+ * @typedef {{
+ *   [pouchOption: string]: any;
+ *   strategy?: string;
+ *   driveId?: string;
+ *   warmupQueries?: Array<WarmupQuery>;
+ * }} DoctypeReplicationOptions
+ */
+
+/**
+ * @typedef {Record<string, any>} MangoPartialFilter
+ */
+
+/**
+ * @typedef {Record<string, any>} MangoSelector
  */
 
 /**

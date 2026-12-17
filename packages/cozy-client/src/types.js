@@ -22,7 +22,8 @@ import { QueryDefinition } from './queries/dsl'
  * @typedef {object} AccountsDocument
  * @property {String} [_id] - document identifier
  * @property {String} account_type - slug of the associated konnector
- * @property {object} auth - user credentials
+ * @property {Record<string, any>} auth - user credentials
+ * @property {Record<string, any>} [data] - additional data of the account, not encrypted by the stack (e.g. configuration)
  * @property {String} [identifier] - Name of the attribute in the auth object that can be used to name the account.
  * @property {Array} [mutedErrors] - list of ignored errors
  * @property {String} [state] - used by harvest and the konnectors to communicate
@@ -43,7 +44,7 @@ import { QueryDefinition } from './queries/dsl'
  * @property {String} editor - name of the editor
  * @property {object[]} [features] - list of features added in the konnector
  * @property {ManifestFields} [fields] - konnector fields
- * @property {object[]} [folders] - list of folders required by the konnector to store files according to data types
+ * @property {Array<{ defaultDir?: string }>} [folders] - list of folders required by the konnector to store files according to data types
  * @property {"monthly"|"weekly"|"daily"} [frequency] - interval of time between two runs of the konnector (default: weekly)
  * @property {String} [icon] - path to the icon for the cozy-home
  * @property {string[]} [langs] - available languages (may differ from local)
@@ -137,6 +138,7 @@ import { QueryDefinition } from './queries/dsl'
  * @property {boolean} [accept_from_flagship] - Whether to accept file upload from cozy-flagship.
  * @property {string[]} categories - array of categories for your apps (see authorized categories), it will be ['others'] by default if empty
  * @property {string} checksum
+ * @property {string} [client_url_flag] - (standalone apps) name of the flag holding the URL of the app
  * @property {string} created_at
  * @property {Developer} developer - name and url for the developer
  * @property {string} editor - the editor’s name to display on the cozy-bar
@@ -144,6 +146,7 @@ import { QueryDefinition } from './queries/dsl'
  * @property {Intent[]} intents - (application specific) a list of intents provided by this app
  * @property {string[]} langs - 	Languages available in the app
  * @property {string} licence - the SPDX license identifier
+ * @property {{ related?: string }} [links] - links returned by cozy-stack with the app, `related` being the URL of the app
  * @property {Object.<string, Locale>} locales - an object with language slug as property, each name property is an object of localized informations
  * @property {string} name - the name to display on the home
  * @property {string} name_prefix - the prefix to display with the name
@@ -154,6 +157,7 @@ import { QueryDefinition } from './queries/dsl'
  * @property {Object.<string, Service>} services - 	(application specific) a map of the services associated with the app
  * @property {string} slug - the default slug that should never change (alpha-numeric lowercase)
  * @property {string} source - where the files of the app can be downloaded
+ * @property {boolean} [standalone] - whether the app is a standalone app, whose URL is given by the flag named in client_url_flag
  * @property {string} state
  * @property {Terms} terms - an object defining properties for terms that need to be displayed/accepted by the user when installing the application
  * @property {"webapp"} type - type of application
@@ -192,16 +196,122 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * @typedef {object} Link
- * @typedef {object} Mutation
- * @typedef {object} DocumentCollection
+ * A collection of cozy-stack-client: an instance of its `DocumentCollection` class, or of the class
+ * dedicated to the doctype (`FileCollection`, `PermissionCollection`…). cozy-stack-client does not
+ * provide types, so its methods are not described.
+ *
+ * @typedef {Record<string, any>} DocumentCollection
+ */
+
+/**
+ * Response of a query, following the JSON-API format
+ *
  * @typedef {object} QueryResult
- * @typedef {object} HydratedDocument
- * @typedef {object} ReduxStore
- * @typedef {object} Token
- * @typedef {object} ClientResponse
- * @typedef {object} Manifest
- * @typedef {object} SanitizedManifest
+ * @property {any} data - The document, or the array of documents, matching the query (`null` when a single document is not found)
+ * @property {Array<any>} [included] - Documents related to the ones in `data` (i.e. the files referenced by a document)
+ * @property {{ count?: number, [key: string]: any }} [meta] - Meta information, like the total number of documents matching the query
+ * @property {Record<string, any>} [links] - Links sent by cozy-stack with the response, like the pagination links
+ * @property {boolean} [next] - Whether there are more documents to fetch
+ * @property {number} [skip] - Number of documents skipped by the query
+ * @property {string} [bookmark] - Bookmark to use to fetch the next documents
+ * @property {Record<string, any>} [execution_stats] - Execution statistics of the query, when requested
+ */
+
+/**
+ * Methods that a link can implement to be notified by the client
+ *
+ * @typedef {object} LinkHooks
+ * @property {(client: import('./CozyClient').default) => any} [registerClient] - Called when the link is set on a client
+ * @property {() => any} [onLogin] - Called (and awaited) when the client logs in
+ */
+
+/**
+ * A link of the client: an instance of `CozyLink` or of one of its subclasses (`StackLink`, `PouchLink`…)
+ *
+ * @typedef {import('./links/CozyLink').default & LinkHooks} Link
+ */
+
+/**
+ * A function given in place of a link: the client wraps it in a `CozyLink`, of which it becomes
+ * the `request` method
+ *
+ * @typedef {(operation: any, options: any, result: any, forward: any) => any} LinkHandler
+ */
+
+/**
+ * A redux store, like the one made by `createStore` of redux. The types of its state and of its
+ * actions belong to the application, so they are not described.
+ *
+ * @typedef {import('redux').Store<any, any>} ReduxStore
+ */
+
+/**
+ * A token for the cozy-stack: a string, or an `AppToken`/`AccessToken` of cozy-stack-client
+ * (OAuth clients also accept the token as a plain object)
+ *
+ * @typedef {string|object} Token
+ */
+
+/**
+ * A document whose relationships have been resolved: for each relationship of its schema, the
+ * attribute named after the relationship holds the association (`HasMany`, `HasOne`…)
+ *
+ * @typedef {CozyClientDocument & Record<string, any>} HydratedDocument
+ */
+
+/**
+ * Response of a link to a query
+ *
+ * @typedef {QueryResult} ClientResponse
+ */
+
+/**
+ * A mutation, as the `Mutations` helpers build it: its `mutationType` and the
+ * documents or the references it applies to
+ *
+ * @typedef {{ mutationType: string, [key: string]: any }} Mutation
+ */
+
+/**
+ * An app or konnector manifest, as returned by cozy-stack or by the registry.
+ * Only the attributes read by `models/manifest` are described, the other ones are kept untouched.
+ *
+ * - `categories`: list of categories
+ * - `category`: legacy single category, replaced by `categories`
+ * - `name`: name of the app (legacy manifests have an object with the name in english)
+ * - `available_version`: version available for an update
+ * - `latest_version`: latest version published on the registry
+ * - `fields`: konnector fields
+ *
+ * @typedef {{
+ *   [key: string]: any;
+ *   categories?: string[];
+ *   category?: string;
+ *   name?: string | { en: string };
+ *   available_version?: string;
+ *   latest_version?: string | object;
+ *   fields?: ManifestFields;
+ * }} Manifest
+ */
+
+/**
+ * A manifest normalized by `sanitize` of `models/manifest`.
+ * Only the attributes changed by the normalization are described, the other ones are kept untouched.
+ *
+ * - `categories`: list of authorized categories, ['others'] by default
+ * - `name`: name of the app
+ * - `availableVersion`: version available for an update (`available_version` in the manifest)
+ * - `latestVersion`: latest version published on the registry (`latest_version` in the manifest)
+ * - `fields`: sanitized konnector fields
+ *
+ * @typedef {{
+ *   [key: string]: any;
+ *   categories: string[];
+ *   name?: string;
+ *   availableVersion?: string;
+ *   latestVersion?: string | object;
+ *   fields?: ManifestFields;
+ * }} SanitizedManifest
  */
 
 /**
@@ -231,11 +341,27 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
+ * An instance of the deprecated cozy-client-js
+ *
  * @typedef {object} OldCozyClient
+ * @property {string} [_url] - URL of the Cozy
+ * @property {{ token: string }} [_token] - Token of a cookie-based instance
+ * @property {boolean} [_oauth] - Whether the instance is an OAuth one
+ * @property {() => Promise<{ client: object, token: Record<string, any> }>} [authorize] - Resolves with the credentials of an OAuth instance: its OAuth client and its token
  */
 
 /**
- * @typedef {object} NodeEnvironment
+ * Environment variables, like `process.env`.
+ * Only the variables read by `CozyClient.fromEnv` are described.
+ *
+ * - `COZY_URL`: URL of the Cozy
+ * - `COZY_CREDENTIALS`: token of the Cozy, or the OAuth credentials serialized in JSON
+ *
+ * @typedef {{
+ *   [key: string]: string | undefined;
+ *   COZY_URL?: string;
+ *   COZY_CREDENTIALS?: string;
+ * }} NodeEnvironment
  */
 
 /**
@@ -243,7 +369,13 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * @typedef {Record<Doctype, QueryState>} QueriesStateSlice
+ * State of a query as it is saved in the store: `data` holds the ids of the documents, not the documents
+ *
+ * @typedef {Omit<QueryState, 'data'> & { data: Array<string> }} StoredQueryState
+ */
+
+/**
+ * @typedef {Record<Doctype, StoredQueryState>} QueriesStateSlice
  */
 
 /**
@@ -289,9 +421,9 @@ import { QueryDefinition } from './queries/dsl'
 
 /**
  * @typedef {object} AutoUpdateOptions
- * @param {boolean} update - Should documents be updated in the query (default: true)
- * @param {boolean} add - Should documents be added to the query (default: true)
- * @param {boolean} remove - Should documents be removed from the query (default: true)
+ * @property {boolean} [update] - Should documents be updated in the query (default: true)
+ * @property {boolean} [add] - Should documents be added to the query (default: true)
+ * @property {boolean} [remove] - Should documents be removed from the query (default: true)
  */
 
 /**
@@ -397,7 +529,7 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * @typedef {Object.<string, Array<Reference>>} ReferenceMap
+ * @typedef {Record<string, Array<Reference>>} ReferenceMap
  */
 
 /**
@@ -609,6 +741,7 @@ import { QueryDefinition } from './queries/dsl'
  * @property {string} [region] - Region name
  * @property {string} [number] - Lane number
  * @property {string} [code] - Postal code
+ * @property {string} [postcode] - Postal code, in the address format written by the connectors
  * @property {string} [country] - Country name
  * @property {string} [type] - A user-provided localized type (example: `"Personal"`, `"Professional"`, `"Other"`)
  * @property {'work'|'home'} [label] - A keyword to identify the type, must be `work|home`
@@ -719,8 +852,8 @@ import { QueryDefinition } from './queries/dsl'
  * @property {boolean} ok
  * @property {string} id
  * @property {string} rev
- * @property {string?} error?
- * @property {string?} reason?
+ * @property {string?} [error] - Name of the error, when the document could not be saved
+ * @property {string?} [reason] - Reason of the error, when the document could not be saved
  */
 
 /**

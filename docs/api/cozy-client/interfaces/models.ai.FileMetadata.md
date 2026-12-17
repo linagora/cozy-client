@@ -1,29 +1,25 @@
 [cozy-client](../README.md) / [models](../modules/models.md) / [ai](../modules/models.ai.md) / FileMetadata
 
-# Interface: FileMetadata<>
+# Interface: FileMetadata
 
-[models](../modules/models.md).[ai](../modules/models.ai.md).FileMetadata
+Defined in: [models/ai.js:4](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L4)
 
 ## Properties
 
 ### mime
 
-• **mime**: `string`
+> **mime**: `string`
+
+Defined in: [models/ai.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L6)
 
 File MIME type
-
-*Defined in*
-
-[packages/cozy-client/src/models/ai.js:6](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L6)
 
 ***
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
+
+Defined in: [models/ai.js:5](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L5)
 
 File name
-
-*Defined in*
-
-[packages/cozy-client/src/models/ai.js:5](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/ai.js#L5)

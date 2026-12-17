@@ -46,7 +46,10 @@
         "Uppercase": "Uppercase",
         "Lowercase": "Lowercase",
         "Capitalize": "Capitalize",
-        "Uncapitalize": "Uncapitalize"
+        "Uncapitalize": "Uncapitalize",
+
+        // The const assertion: `/** @type {const} */ (value)`
+        "const": "const"
       }
     },
     "react": {

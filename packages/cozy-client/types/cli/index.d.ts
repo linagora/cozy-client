@@ -1,7 +1,9 @@
-/**
- * Creates and starts and HTTP server suitable for OAuth authentication
- */
-export type DestroyableServer = any;
+import http from 'http';
+import fs from 'fs';
+import CozyClient from '../CozyClient';
+export type DestroyableServer = http.Server & {
+    destroy: (callback?: (err?: Error) => void) => void;
+};
 /**
  * Creates a client with interactive authentication.
  *
@@ -9,7 +11,17 @@ export type DestroyableServer = any;
  * - Starts a local server to listen for the oauth callback
  * - Resolves with the client after user authentication
  *
- * @param {object} clientOptions Same as CozyClient::constructor.
+ * @param {import('../CozyClient').ClientOptions & { scope: string[] }} clientOptions Same as CozyClient::constructor.
+ * @param {object} [serverOpts] - Options for the OAuth callback server, merged with the default ones
+ * @param {number} [serverOpts.port] - Port used for the OAuth callback server (default: 3333)
+ * @param {string} [serverOpts.route] - Route used for authentication (default: '/do_access')
+ * @param {(clientOptions: object) => string} [serverOpts.getSavedCredentials] - Returns the path of the file where
+ * the credentials are saved
+ * @param {Pick<typeof fs, 'existsSync' | 'readFileSync' | 'writeFileSync'>} [serverOpts.fs] - File system used to
+ * read and write the saved credentials (default: node's fs)
+ * @param {Function} [serverOpts.onListen] - Callback called with the authentication URL
+ * @param {boolean} [serverOpts.shouldOpenAuthenticationPage] - Whether the authentication
+ * page should be automatically opened (default: true)
  *
  * @example
  * ```
@@ -25,5 +37,14 @@ export type DestroyableServer = any;
  *
  * @returns {Promise<CozyClient>} - A client that is ready with a token
  */
-export function createClientInteractive(clientOptions: object, serverOpts: any): Promise<CozyClient>;
-import CozyClient from "../CozyClient";
+declare const createClientInteractive: (clientOptions: import('../CozyClient').ClientOptions & {
+    scope: string[];
+}, serverOpts?: {
+    port?: number;
+    route?: string;
+    getSavedCredentials?: (clientOptions: object) => string;
+    fs?: Pick<typeof fs, 'existsSync' | 'readFileSync' | 'writeFileSync'>;
+    onListen?: Function;
+    shouldOpenAuthenticationPage?: boolean;
+}) => Promise<CozyClient>;
+export { createClientInteractive };

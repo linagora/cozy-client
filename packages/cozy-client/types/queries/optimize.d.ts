@@ -1,4 +1,4 @@
-export default optimizeQueries;
+import { QueryDefinition } from './dsl';
 /**
  * Reduce the number of queries used to fetch documents.
  *
@@ -9,5 +9,5 @@ export default optimizeQueries;
  * @returns {QueryDefinition[]} Optimized queries
  * @private
  */
-declare function optimizeQueries(queries: QueryDefinition[]): QueryDefinition[];
-import { QueryDefinition } from "./dsl";
+declare const optimizeQueries: (queries: QueryDefinition[]) => QueryDefinition[];
+export default optimizeQueries;

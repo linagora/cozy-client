@@ -1,5 +1,5 @@
-export default useCapabilities;
-declare function useCapabilities(client: any): {
+declare const useCapabilities: (client: any) => {
     capabilities: undefined;
     fetchStatus: string;
 };
+export default useCapabilities;

@@ -1,11 +1,16 @@
+import { QueryDefinition } from '../queries/dsl';
+import Association from './Association';
 export default class HasOne extends Association {
-    constructor(target: any, name: string, doctype: string, options: {
-        get: Function;
-        query: Function;
-        mutate: Function;
-        save: Function;
-        dispatch: Function;
-    });
+    get raw(): any;
+    get data(): any;
+    /**
+     * @param {import("../types").CozyClientDocument} document - Document to query
+     * @param {object} client - The CozyClient instance
+     * @param {Association} assoc - The query params
+     *
+     * @returns {import("../types").CozyClientDocument | QueryDefinition}
+     */
+    static query(document: import("../types").CozyClientDocument, client: object, assoc: Association): import("../types").CozyClientDocument | QueryDefinition;
     /**
      * Add the relationship to the target document
      *
@@ -24,4 +29,3 @@ export default class HasOne extends Association {
     unset(): void;
     dehydrate(doc: any): any;
 }
-import Association from "./Association";

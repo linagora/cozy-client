@@ -24,7 +24,7 @@ const DEFAULT_ENSURE_DATABASES_RETRY_DELAY = 1000
 const DEFAULT_VIEW_UPDATE_BATCH = 1000
 
 /**
- * @param {import('cozy-client/types/types').Query} query The query definition whose name we're getting
+ * @param {import('./types').WarmupQuery} query The query definition whose name we're getting
  *
  * @returns {string} alias
  */
@@ -405,7 +405,7 @@ class PouchManager {
    * creates a new PouchDB instance for it, and sets up the query engine.
    *
    * @param {string} doctype - The name of the doctype to add.
-   * @param {Object} replicationOptions - The replication options for the doctype.
+   * @param {import('./types').DoctypeReplicationOptions} replicationOptions - The replication options for the doctype.
    */
   async addDoctype(doctype, replicationOptions) {
     if (!this.options?.doctypesReplicationOptions) {

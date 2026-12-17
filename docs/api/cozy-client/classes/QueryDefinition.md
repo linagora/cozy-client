@@ -2,231 +2,191 @@
 
 # Class: QueryDefinition
 
+Defined in: [queries/dsl.js:35](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L35)
+
 Chainable API to create query definitions to retrieve documents
 from a Cozy. `QueryDefinition`s are sent to links.
 
 ## Constructors
 
-### constructor
+### Constructor
 
-• **new QueryDefinition**(`options?`)
+> **new QueryDefinition**(`options?`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L56)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `options` | `Object` | Initial options for the query definition |
-| `options.bookmark` | `string` | - |
-| `options.cursor` | `CouchDBViewCursor` | - |
-| `options.doctype` | `string` | - |
-| `options.fields` | `string`\[] | - |
-| `options.id` | `string` | - |
-| `options.ids` | `string`\[] | - |
-| `options.includes` | `string`\[] | - |
-| `options.indexedFields` | `string`\[] | - |
-| `options.limit` | `number` | - |
-| `options.partialFilter` | `any` | - |
-| `options.referenced` | `string` | - |
-| `options.selector` | `any` | - |
-| `options.sharingId` | `string` | - |
-| `options.skip` | `number` | - |
-| `options.sort` | `any`\[] | - |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `options?` | { `bookmark?`: `string`; `cursor?`: `CouchDBViewCursor`; `doctype?`: `string`; `fields?`: `string`\[]; `id?`: `string`; `ids?`: `string`\[]; `includes?`: `string`\[]; `indexedFields?`: `string`\[]; `limit?`: `number`; `partialFilter?`: `MangoPartialFilter`; `referenced?`: `CozyClientDocument`; `selector?`: `MangoSelector`; `sharingId?`: `string`; `skip?`: `number`; `sort?`: `any`\[]; } | Initial options for the query definition |
+| `options.bookmark?` | `string` | The bookmark to paginate mango queries. |
+| `options.cursor?` | `CouchDBViewCursor` | The cursor to paginate views. |
+| `options.doctype?` | `string` | The doctype of the doc. |
+| `options.fields?` | `string`\[] | The fields to return. |
+| `options.id?` | `string` | The id of the doc. |
+| `options.ids?` | `string`\[] | The ids of the docs. |
+| `options.includes?` | `string`\[] | The docs to include. |
+| `options.indexedFields?` | `string`\[] | The fields to index. |
+| `options.limit?` | `number` | The document's limit to return. |
+| `options.partialFilter?` | `MangoPartialFilter` | The partial index definition to filter docs. |
+| `options.referenced?` | `CozyClientDocument` | The referenced document. |
+| `options.selector?` | `MangoSelector` | The selector to query the docs. |
+| `options.sharingId?` | `string` | The id of the sharing |
+| `options.skip?` | `number` | The number of docs to skip. |
+| `options.sort?` | `any`\[] | The sorting params. |
 
-*Defined in*
+*Returns*
 
-[packages/cozy-client/src/queries/dsl.js:52](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L52)
+`QueryDefinition`
 
 ## Properties
 
 ### bookmark
 
-• **bookmark**: `string`
+> **bookmark**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:66](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L66)
+Defined in: [queries/dsl.js:70](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L70)
 
 ***
 
 ### cursor
 
-• **cursor**: `CouchDBViewCursor`
+> **cursor**: `CouchDBViewCursor`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:65](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L65)
+Defined in: [queries/dsl.js:69](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L69)
 
 ***
 
 ### doctype
 
-• **doctype**: `string`
+> **doctype**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:53](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L53)
+Defined in: [queries/dsl.js:57](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L57)
 
 ***
 
 ### fields
 
-• **fields**: `string`\[]
+> **fields**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:57](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L57)
+Defined in: [queries/dsl.js:61](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L61)
 
 ***
 
 ### id
 
-• **id**: `string`
+> **id**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:54](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L54)
+Defined in: [queries/dsl.js:58](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L58)
 
 ***
 
 ### ids
 
-• **ids**: `string`\[]
+> **ids**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:55](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L55)
+Defined in: [queries/dsl.js:59](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L59)
 
 ***
 
 ### includes
 
-• **includes**: `string`\[]
+> **includes**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:61](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L61)
+Defined in: [queries/dsl.js:65](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L65)
 
 ***
 
 ### indexedFields
 
-• **indexedFields**: `string`\[]
+> **indexedFields**: `string`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:58](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L58)
+Defined in: [queries/dsl.js:62](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L62)
 
 ***
 
 ### limit
 
-• **limit**: `number`
+> **limit**: `number`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:63](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L63)
+Defined in: [queries/dsl.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L67)
 
 ***
 
 ### partialFilter
 
-• **partialFilter**: `any`
+> **partialFilter**: `MangoPartialFilter`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:59](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L59)
+Defined in: [queries/dsl.js:63](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L63)
 
 ***
 
 ### referenced
 
-• **referenced**: `string`
+> **referenced**: `CozyClientDocument`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:62](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L62)
+Defined in: [queries/dsl.js:66](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L66)
 
 ***
 
 ### selector
 
-• **selector**: `any`
+> **selector**: `MangoSelector`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:56](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L56)
+Defined in: [queries/dsl.js:60](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L60)
 
 ***
 
 ### sharingId
 
-• **sharingId**: `string`
+> **sharingId**: `string`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L67)
+Defined in: [queries/dsl.js:71](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L71)
 
 ***
 
 ### skip
 
-• **skip**: `number`
+> **skip**: `number`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:64](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L64)
+Defined in: [queries/dsl.js:68](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L68)
 
 ***
 
 ### sort
 
-• **sort**: `any`\[]
+> **sort**: `any`\[]
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:60](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L60)
+Defined in: [queries/dsl.js:64](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L64)
 
 ## Methods
 
-### UNSAFE_noLimit
+### checkSelectFields()
 
-▸ **UNSAFE_noLimit**(): [`QueryDefinition`](QueryDefinition.md)
+> **checkSelectFields**(`obj`): `void`
 
-*Returns*
-
-[`QueryDefinition`](QueryDefinition.md)
-
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:294](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L294)
-
-***
-
-### checkSelectFields
-
-▸ **checkSelectFields**(`obj`): `void`
+Defined in: [queries/dsl.js:161](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L161)
 
 Check if the selected fields are all included in the selectors
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `obj` | `PartialQueryDefinition` | A partial QueryDefinition to check |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:157](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L157)
-
 ***
 
-### checkSelector
+### checkSelector()
 
-▸ **checkSelector**(`selector`): `void`
+> **checkSelector**(`selector`): `void`
+
+Defined in: [queries/dsl.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L124)
 
 Checks the selector predicates.
 
@@ -234,23 +194,21 @@ It is useful to warn the developer when a partial index might be used.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `selector` | `any` | The selector definition |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `selector` | `MangoSelector` | The selector definition |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:120](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L120)
-
 ***
 
-### checkSortOrder
+### checkSortOrder()
 
-▸ **checkSortOrder**(`obj`): `void`
+> **checkSortOrder**(`obj`): `void`
+
+Defined in: [queries/dsl.js:85](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L85)
 
 Checks if the sort order matches the index' fields order.
 
@@ -263,171 +221,157 @@ See https://docs.cozy.io/en/tutorials/data/queries/#sort-data-with-mango
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `obj` | `PartialQueryDefinition` | A partial QueryDefinition to check |
 
 *Returns*
 
 `void`
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:81](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L81)
-
 ***
 
-### effectiveRecipients
+### effectiveRecipients()
 
-▸ **effectiveRecipients**(`fileId`, `options?`): [`QueryDefinition`](QueryDefinition.md)
+> **effectiveRecipients**(`fileId`, `options?`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:386](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L386)
 
 Query all recipients who can access a file or folder, either through a
 direct sharing on the target or through a sharing inherited from an ancestor.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `fileId` | `string` | The target file or folder id |
-| `options` | `Object` | - |
+| `options?` | { `driveId?`: `string`; } | Query options; driveId scopes a shared drive and defaults to null |
 | `options.driveId?` | `string` | - |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:382](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L382)
-
 ***
 
-### getById
+### getById()
 
-▸ **getById**(`id`): [`QueryDefinition`](QueryDefinition.md)
+> **getById**(`id`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:188](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L188)
 
 Query a single document on its id.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `id` | `string` | The document id. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:184](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L184)
-
 ***
 
-### getByIds
+### getByIds()
 
-▸ **getByIds**(`ids`): [`QueryDefinition`](QueryDefinition.md)
+> **getByIds**(`ids`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:201](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L201)
 
 Query several documents on their ids.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `ids` | `any`\[] | The documents ids. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:197](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L197)
-
 ***
 
-### include
+### include()
 
-▸ **include**(`includes`): [`QueryDefinition`](QueryDefinition.md)
+> **include**(`includes`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:281](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L281)
 
 Includes documents having a relationships with the ones queried.
 For example, query albums including the photos.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `includes` | `any`\[] | The documents to include. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:277](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L277)
-
 ***
 
-### indexFields
+### indexFields()
 
-▸ **indexFields**(`indexedFields`): [`QueryDefinition`](QueryDefinition.md)
+> **indexFields**(`indexedFields`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:237](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L237)
 
 Specify which fields should be indexed. This prevent the automatic indexing of the mango fields.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `indexedFields` | `any`\[] | The fields to index. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:233](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L233)
-
 ***
 
-### limitBy
+### limitBy()
 
-▸ **limitBy**(`limit`): [`QueryDefinition`](QueryDefinition.md)
+> **limitBy**(`limit`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:294](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L294)
 
 Maximum number of documents returned, useful for pagination. Default is 100.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `limit` | `number` | The document's limit. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:290](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L290)
-
 ***
 
-### offset
+### offset()
 
-▸ **offset**(`skip`): [`QueryDefinition`](QueryDefinition.md)
+> **offset**(`skip`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:311](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L311)
 
 Skip the first ‘n’ documents, where ‘n’ is the value specified.
 
@@ -436,25 +380,23 @@ Prefer cursor-based pagination in such situation.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `skip` | `number` | The number of documents to skip. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:307](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L307)
-
 ***
 
-### offsetBookmark
+### offsetBookmark()
 
-▸ **offsetBookmark**(`bookmark`): [`QueryDefinition`](QueryDefinition.md)
+> **offsetBookmark**(`bookmark`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:349](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L349)
 
 Use [bookmark](https://docs.couchdb.org/en/2.2.0/api/database/find.html#pagination) pagination.
 Note this only applies for mango-queries (not views) and is way more efficient than skip pagination.
@@ -463,25 +405,23 @@ the index for the next query.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `bookmark` | `string` | The bookmark to continue a previous paginated query. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:345](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L345)
-
 ***
 
-### offsetCursor
+### offsetCursor()
 
-▸ **offsetCursor**(`cursor`): [`QueryDefinition`](QueryDefinition.md)
+> **offsetCursor**(`cursor`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:331](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L331)
 
 Use [cursor-based](https://docs.cozy.io/en/cozy-stack/jsonapi/#pagination) pagination.
 *Warning*: this is only useful for views.
@@ -492,25 +432,23 @@ Use the last docid of each query as startkey_docid to paginate or leave blank fo
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `cursor` | `CouchDBViewCursor` | The cursor for pagination. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:327](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L327)
-
 ***
 
-### partialIndex
+### partialIndex()
 
-▸ **partialIndex**(`partialFilter`): [`QueryDefinition`](QueryDefinition.md)
+> **partialIndex**(`partialFilter`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:251](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L251)
 
 Specify a [partial index](https://docs.couchdb.org/en/stable/api/database/find.html#find-partial-indexes).
 The filter must follow the same syntax than the selector.
@@ -520,167 +458,205 @@ You can find more information about partial indexes [here](https://docs.cozy.io/
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `partialFilter` | `any` | The filter definition. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
-
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:247](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L247)
+`QueryDefinition`
 
 ***
 
-### referencedBy
+### referencedBy()
 
-▸ **referencedBy**(`document`): [`QueryDefinition`](QueryDefinition.md)
+> **referencedBy**(`document`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:364](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L364)
 
 Use the [file reference system](https://docs.cozy.io/en/cozy-stack/references-docs-in-vfs/)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `document` | `any` | The reference document |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `document` | `CozyClientDocument` | The reference document |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:360](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L360)
-
 ***
 
-### select
+### select()
 
-▸ **select**(`fields`): [`QueryDefinition`](QueryDefinition.md)
+> **select**(`fields`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:225](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L225)
 
 Specify which fields of each object should be returned. If it is omitted, the entire object is returned.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `fields` | `any`\[] | The fields to return. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:221](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L221)
-
 ***
 
-### sharingById
+### sharingById()
 
-▸ **sharingById**(`id`): [`QueryDefinition`](QueryDefinition.md)
+> **sharingById**(`id`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:374](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L374)
 
 Use a sharingId to query documents coming from a sharing
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `id` | `string` | The sharing doc id |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:370](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L370)
-
 ***
 
-### sortBy
+### sortBy()
 
-▸ **sortBy**(`sort`): [`QueryDefinition`](QueryDefinition.md)
+> **sortBy**(`sort`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:262](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L262)
 
 Specify how to sort documents, following the [sort syntax](http://docs.couchdb.org/en/latest/api/database/find.html#find-sort)
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
 | `sort` | `any`\[] | The list of field name and direction pairs. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
 
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:258](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L258)
-
 ***
 
-### toDefinition
+### toDefinition()
 
-▸ **toDefinition**(): `Object`
+> **toDefinition**(): `object`
+
+Defined in: [queries/dsl.js:403](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L403)
 
 *Returns*
 
-`Object`
+`object`
 
-| Name | Type |
-| :------ | :------ |
-| `bookmark` | `string` |
-| `cursor` | `CouchDBViewCursor` |
-| `doctype` | `string` |
-| `fields` | `string`\[] |
-| `id` | `string` |
-| `ids` | `string`\[] |
-| `includes` | `string`\[] |
-| `indexedFields` | `string`\[] |
-| `limit` | `number` |
-| `partialFilter` | `any` |
-| `referenced` | `string` |
-| `selector` | `any` |
-| `sharingId` | `string` |
-| `skip` | `number` |
-| `sort` | `any`\[] |
+##### bookmark
 
-*Defined in*
+> **bookmark**: `string`
 
-[packages/cozy-client/src/queries/dsl.js:399](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L399)
+##### cursor
+
+> **cursor**: `CouchDBViewCursor`
+
+##### doctype
+
+> **doctype**: `string`
+
+##### fields
+
+> **fields**: `string`\[]
+
+##### id
+
+> **id**: `string`
+
+##### ids
+
+> **ids**: `string`\[]
+
+##### includes
+
+> **includes**: `string`\[]
+
+##### indexedFields
+
+> **indexedFields**: `string`\[]
+
+##### limit
+
+> **limit**: `number`
+
+##### partialFilter
+
+> **partialFilter**: `MangoPartialFilter`
+
+##### referenced
+
+> **referenced**: `CozyClientDocument`
+
+##### selector
+
+> **selector**: `MangoSelector`
+
+##### sharingId
+
+> **sharingId**: `string`
+
+##### skip
+
+> **skip**: `number`
+
+##### sort
+
+> **sort**: `any`\[]
 
 ***
 
-### where
+### UNSAFE_noLimit()
 
-▸ **where**(`selector`): [`QueryDefinition`](QueryDefinition.md)
+> **UNSAFE_noLimit**(): `QueryDefinition`
+
+Defined in: [queries/dsl.js:298](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L298)
+
+*Returns*
+
+`QueryDefinition`
+
+***
+
+### where()
+
+> **where**(`selector`): `QueryDefinition`
+
+Defined in: [queries/dsl.js:212](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L212)
 
 Query documents with a [mango selector](http://docs.couchdb.org/en/latest/api/database/find.html#find-selectors).
 Each field passed in the selector will be indexed, except if the indexField option is used.
 
 *Parameters*
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `selector` | `any` | The Mango selector. |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `selector` | `MangoSelector` | The Mango selector. |
 
 *Returns*
 
-[`QueryDefinition`](QueryDefinition.md)
+`QueryDefinition`
 
 The QueryDefinition object.
-
-*Defined in*
-
-[packages/cozy-client/src/queries/dsl.js:208](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/queries/dsl.js#L208)

@@ -7,6 +7,14 @@ import { DOCTYPE_FILES_SHORTCUTS } from '../const'
 const DEFAULT_CACHE_TIMEOUT_QUERIES = 10 * 60 * 1000 // 10 minutes
 
 /**
+ * An io.cozy.files.shortcuts document, with the attributes read by useFetchShortcut
+ *
+ * @typedef {object} ShortcutDocument
+ * @property {string} url - URL targeted by the shortcut
+ * @property {{ target?: { app?: string } }} [metadata] - Metadata of the shortcut (target.app is the slug of the targeted application)
+ */
+
+/**
  * Fetch a shortcut and the icon to display for it.
  *
  * @param {import('../CozyClient').default} client - A CozyClient instance
@@ -24,20 +32,22 @@ const useFetchShortcut = (client, id, driveId) => {
       setFetchStatus('loading')
       try {
         const baseDefinition = Q(DOCTYPE_FILES_SHORTCUTS).getById(id)
-        const shortcutInfosResult = await client.fetchQueryAndGetFromState({
-          definition: driveId
-            ? baseDefinition.sharingById(driveId)
-            : baseDefinition,
-          options: {
-            as: driveId
-              ? `${DOCTYPE_FILES_SHORTCUTS}/${driveId}/${id}`
-              : `${DOCTYPE_FILES_SHORTCUTS}/${id}`,
-            fetchPolicy: CozyClient.fetchPolicies.olderThan(
-              DEFAULT_CACHE_TIMEOUT_QUERIES
-            ),
-            singleDocData: true
+        const shortcutInfosResult = /** @type {import('../types').QueryState & { data: ShortcutDocument }} */ (await client.fetchQueryAndGetFromState(
+          {
+            definition: driveId
+              ? baseDefinition.sharingById(driveId)
+              : baseDefinition,
+            options: {
+              as: driveId
+                ? `${DOCTYPE_FILES_SHORTCUTS}/${driveId}/${id}`
+                : `${DOCTYPE_FILES_SHORTCUTS}/${id}`,
+              fetchPolicy: CozyClient.fetchPolicies.olderThan(
+                DEFAULT_CACHE_TIMEOUT_QUERIES
+              ),
+              singleDocData: true
+            }
           }
-        })
+        ))
         if (isCancelled) return
 
         const targetApp = shortcutInfosResult?.data?.metadata?.target?.app

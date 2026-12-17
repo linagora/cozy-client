@@ -30,10 +30,12 @@ export const ensureFilePath = async (couchDBDoc, options = {}) => {
   if (couchDBDoc.path) return couchDBDoc
 
   const parentQuery = buildFileByIdQuery(couchDBDoc.dir_id, couchDBDoc.driveId)
-  const parentResult = await options.client.fetchQueryAndGetFromState({
-    definition: parentQuery.definition(),
-    options: parentQuery.options
-  })
+  const parentResult = /** @type {import("../types").QueryState & { data: import("../types").IOCozyFolder }} */ (await options.client.fetchQueryAndGetFromState(
+    {
+      definition: parentQuery.definition(),
+      options: parentQuery.options
+    }
+  ))
 
   if (!parentResult.data || !parentResult.data.path)
     throw new Error(

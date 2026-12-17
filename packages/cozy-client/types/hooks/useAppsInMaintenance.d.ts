@@ -1,7 +1,15 @@
-export default useAppsInMaintenance;
+export type AppInMaintenance = import("../types").CozyClientDocument & {
+    slug: string;
+};
+/**
+ * An app of the registry which is in maintenance, as stored by the io.cozy.apps_registry/maintenance query
+ *
+ * @typedef {import("../types").CozyClientDocument & { slug: string }} AppInMaintenance
+ */
 /**
  * Returns all apps in maintenance
  *
- * @returns {import("../types").AppsDoctype[]} An array with all apps in maintenance
+ * @returns {AppInMaintenance[]} An array with all apps in maintenance
  */
-declare function useAppsInMaintenance(): import("../types").AppsDoctype[];
+declare const useAppsInMaintenance: () => AppInMaintenance[];
+export default useAppsInMaintenance;

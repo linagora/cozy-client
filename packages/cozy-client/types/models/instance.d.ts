@@ -1,15 +1,6 @@
-export function isSelfHosted(instanceInfo: any): boolean;
-export function arePremiumLinksEnabled(instanceInfo: any): boolean;
-export function isFreemiumUser(instanceInfo: any): boolean;
-export function getUuid(instanceInfo: any): any;
-export function shouldDisplayOffers(data: SettingsInfo): boolean;
-export function hasAnOffer(data: SettingsInfo): boolean;
-export function buildPremiumLink(instanceInfo: InstanceInfo): string;
-export function hasPasswordDefinedAttribute(client: import("../CozyClient").default): Promise<boolean>;
-export function makeDiskInfos(usage: number | string, quota?: number | string): DiskInfos;
-export type InstanceInfo = any;
-export type ContextInfo = any;
-export type DiskUsageInfo = any;
+export type InstanceInfo = Record<string, any>;
+export type ContextInfo = Record<string, any>;
+export type DiskUsageInfo = Record<string, any>;
 export type SettingsInfo = {
     /**
      * - Object returned by /settings/context
@@ -24,6 +15,48 @@ export type SettingsInfo = {
      */
     diskUsage: DiskUsageInfo;
 };
+/**
+ * @typedef {Record<string, any>} InstanceInfo
+ * @typedef {Record<string, any>} ContextInfo
+ * @typedef {Record<string, any>} DiskUsageInfo
+ */
+/**
+ * @typedef SettingsInfo
+ * @property {ContextInfo} context - Object returned by /settings/context
+ * @property {InstanceInfo} instance - Object returned by /settings/instance
+ * @property {DiskUsageInfo} diskUsage - Object returned by /settings/disk-usage
+ */
+export declare const isSelfHosted: (instanceInfo: any) => boolean;
+export declare const arePremiumLinksEnabled: (instanceInfo: any) => boolean;
+export declare const isFreemiumUser: (instanceInfo: any) => boolean;
+export declare const getUuid: (instanceInfo: any) => any;
+/**
+ * Returns whether an instance is concerned by our offers
+ *
+ * @param {SettingsInfo} data Object containing all the results from /settings/*
+ * @returns {boolean} Should we display offers
+ */
+export declare const shouldDisplayOffers: (data: SettingsInfo) => boolean;
+/**
+ * Returns if an instance has subscribed to one of our offers
+ *
+ * @param {SettingsInfo} data Object containing all the results from /settings/*
+ * @returns {boolean} Does the cozy have offers
+ */
+export declare const hasAnOffer: (data: SettingsInfo) => boolean;
+/**
+ * Returns the link to the Premium page on the Cozy's Manager
+ *
+ * @param {InstanceInfo} instanceInfo - Instance information
+ */
+export declare const buildPremiumLink: (instanceInfo: InstanceInfo) => string;
+/**
+ * Checks the value of the password_defined attribute
+ *
+ * @param {import("../CozyClient").default} client - The CozyClient instance
+ * @returns {Promise<boolean>} - Returns the value of the password_defined attribute
+ */
+export declare const hasPasswordDefinedAttribute: (client: import("../CozyClient").default) => Promise<boolean>;
 export type DiskInfosRaw = {
     /**
      * - Space used in GB
@@ -52,3 +85,11 @@ export type DiskInfos = {
      */
     percentUsage: string;
 };
+/**
+ * Make human readable information from disk information (usage, quota)
+ *
+ * @param {number|string} usage - Value in bytes representing the space used
+ * @param {number|string} [quota] - Value in bytes representing the maximum space available
+ * @returns {DiskInfos} - Return a set of human readable information about disk
+ */
+export declare const makeDiskInfos: (usage: number | string, quota?: number | string) => DiskInfos;

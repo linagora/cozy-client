@@ -154,7 +154,7 @@ const triggers = {
    * @param  {import('../types').IOCozyKonnector} options.konnector - konnector object
    * @param  {import('../types').IOCozyAccount} options.account - account object
    * @param  {String} [options.cron] - cron string. Defaults to '0 0 0 * * 0'
-   * @param  {object} [options.folder] - folder object
+   * @param  {Pick<import('../types').IOCozyFolder, '_id'>} [options.folder] - folder object
    * @returns {import('../types').IOCozyTrigger} created trigger
    */
   buildTriggerAttributes: ({
