@@ -35,9 +35,11 @@ export default class ObservableQuery {
   /**
    * Returns the query from the store with hydrated documents.
    *
-   * @typedef {import('./types').QueryState} HydratedQueryState
+   * The state of the query, whose `data` is the hydrated document or documents
    *
-   * @returns {HydratedQueryState}
+   * @typedef {Omit<import('./types').QueryState, 'data'> & { data: any }} HydratedQueryState
+   *
+   * @returns {HydratedQueryState|null} The query, or null when it cannot be read from the store
    */
   currentResult() {
     return this.client.getQueryFromState(this.queryId, {

@@ -121,8 +121,8 @@ const DOC_UPDATE = 'update'
  * @property {object} [oauth]
  * @property {Function} [onTokenRefresh]
  * @property {Function} [onError] - Default callback if a query is errored
- * @property  {import("./types").Link}         [link]   - Backward compatibility
- * @property  {Array<import("./types").Link>}  [links]  - List of links
+ * @property  {import("./types").Link|import("./types").LinkHandler}         [link]   - Backward compatibility
+ * @property  {Array<import("./types").Link|import("./types").LinkHandler>}  [links]  - List of links: links or handler functions
  * @property  {import("./Schema").SchemaDefinition} [schema] - Schema description for each doctypes
  * @property  {import("./types").AppMetadata}  [appMetadata] - Metadata about the application that will be used in ensureCozyMetadata
  * @property  {import("./types").ClientCapabilities} [capabilities] - Capabilities sent by the stack
@@ -1909,10 +1909,11 @@ instantiation of the client.`
    * When this method is called manually, i.e. after a client instanciation,
    * we manually call the links onLogin methods
    *
-   * @param {Array<import("./types").Link>} links - The links to handle
+   * @param {Array<import("./types").Link|import("./types").LinkHandler>} links - The links to handle: links or handler functions
    */
   async setLinks(links) {
-    /** @type {Array<import("./types").Link>} */
+    // The links as they were given, hence links of any class and handler functions
+    /** @type {Array<any>} */
     this.links = links
       ? links
       : [new StackLink({ performanceApi: this.performanceApi })]

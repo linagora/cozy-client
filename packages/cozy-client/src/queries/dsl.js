@@ -573,7 +573,7 @@ export const Mutations = {
   uploadFile
 }
 
-export const MutationTypes = {
+export const MutationTypes = /** @type {const} */ ({
   CREATE_DOCUMENT,
   CREATE_DOCUMENTS,
   UPDATE_DOCUMENT,
@@ -585,6 +585,6 @@ export const MutationTypes = {
   ADD_REFERENCED_BY,
   REMOVE_REFERENCED_BY,
   UPLOAD_FILE
-}
+})
 
 export { QueryDefinition }

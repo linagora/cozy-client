@@ -88,6 +88,7 @@ const computeChildrenArgs = queryAttributes => {
   ]
 }
 
+/** @augments {Component<any, any, any>} */
 class Query extends Component {
   constructor(props, context) {
     super(props, context)

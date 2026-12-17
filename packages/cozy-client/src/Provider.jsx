@@ -8,6 +8,7 @@ const storePropType = PropTypes.shape({
   getState: PropTypes.func.isRequired
 })
 
+/** @augments {Component<any, any, any>} */
 export default class CozyProvider extends Component {
   static propTypes = {
     store: storePropType,

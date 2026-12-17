@@ -232,6 +232,13 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
+ * A function given in place of a link: the client wraps it in a `CozyLink`, of which it becomes
+ * the `request` method
+ *
+ * @typedef {(operation: any, options: any, result: any, forward: any) => any} LinkHandler
+ */
+
+/**
  * A redux store, like the one made by `createStore` of redux. The types of its state and of its
  * actions belong to the application, so they are not described.
  *

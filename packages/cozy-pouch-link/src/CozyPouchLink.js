@@ -261,6 +261,7 @@ class PouchLink extends CozyLink {
 
     this.queryEngine = this.options.platform?.queryEngine || PouchDBQueryEngine
 
+    /** @type {PouchManager} */
     this.pouches = new PouchManager(this.doctypes, {
       pouch: this.options.pouch,
       getReplicationURL: this.getReplicationURL.bind(this),
@@ -435,6 +436,12 @@ class PouchLink extends CozyLink {
     }
   }
 
+  /**
+   * Get the synchronization information of a doctype
+   *
+   * @param {string} doctype - The doctype
+   * @returns {import('./types').SyncInfo} The date and the status of its last synchronization
+   */
   getSyncInfo(doctype) {
     return this.pouches.getSyncInfo(doctype)
   }
