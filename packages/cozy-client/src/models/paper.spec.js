@@ -352,3 +352,47 @@ describe('Expiration', () => {
     })
   })
 })
+
+describe('expiration messages', () => {
+  beforeEach(() => {
+    MockDate.set('2024-01-01T00:00:00.000Z')
+  })
+
+  afterEach(() => {
+    MockDate.reset()
+  })
+
+  it('writes the duration in the language of the sentence', () => {
+    expect(
+      paperModel.makeExpiresInMessage('2024-04-01T00:00:00.000Z', {
+        lang: 'fr'
+      })
+    ).toBe('Expire dans 3\u00a0mois')
+    expect(
+      paperModel.makeExpiresInMessage('2024-04-01T00:00:00.000Z', {
+        lang: 'en'
+      })
+    ).toBe('Expires in 3 months')
+  })
+
+  it('rounds the duration to its largest unit', () => {
+    expect(
+      paperModel.makeExpiresInMessage('2024-01-02T00:00:00.000Z', {
+        lang: 'en'
+      })
+    ).toBe('Expires in 1 day')
+    expect(
+      paperModel.makeExpiresInMessage('2025-01-01T00:00:00.000Z', {
+        lang: 'en'
+      })
+    ).toBe('Expires in 1 year')
+  })
+
+  it('writes the duration in English with a sentence in English', () => {
+    expect(
+      paperModel.makeExpirationDescription('2024-01-15T00:00:00.000Z', {
+        lang: 'nl'
+      })
+    ).toBe('This document expires in 14 days, consider renewing it')
+  })
+})
