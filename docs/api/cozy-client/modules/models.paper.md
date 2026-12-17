@@ -8,7 +8,7 @@
 
 > **IOCozyFile** = `CozyClientDocument` & `FileDocument`
 
-Defined in: [types.js:645](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/types.js#L645)
+Defined in: [types.js:652](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/types.js#L652)
 
 An io.cozy.files document
 

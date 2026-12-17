@@ -1,4 +1,6 @@
-export type HydratedQueryState = import('./types').QueryState;
+export type HydratedQueryState = Omit<import('./types').QueryState, 'data'> & {
+    data: any;
+};
 export default class ObservableQuery {
     queryId: any;
     definition: any;
@@ -13,11 +15,13 @@ export default class ObservableQuery {
     /**
      * Returns the query from the store with hydrated documents.
      *
-     * @typedef {import('./types').QueryState} HydratedQueryState
+     * The state of the query, whose `data` is the hydrated document or documents
      *
-     * @returns {HydratedQueryState}
+     * @typedef {Omit<import('./types').QueryState, 'data'> & { data: any }} HydratedQueryState
+     *
+     * @returns {HydratedQueryState|null} The query, or null when it cannot be read from the store
      */
-    currentResult(): HydratedQueryState;
+    currentResult(): HydratedQueryState | null;
     fetch(): any;
     /**
      * Generates and executes a query that is offsetted by the number of documents

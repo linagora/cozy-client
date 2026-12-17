@@ -19,12 +19,20 @@ export default class HasManyFiles extends HasMany {
     addById(idsArg: any): Promise<void>;
     removeById(idsArg: any): Promise<void>;
     addReferences(referencedDocs: any): {
-        mutationType: string;
+        mutationType: "ADD_REFERENCES_TO";
+        referencedDocuments: any;
+        document: any;
+    } | {
+        mutationType: "ADD_REFERENCED_BY";
         referencedDocuments: any;
         document: any;
     };
     removeReferences(referencedDocs: any): {
-        mutationType: string;
+        mutationType: "REMOVE_REFERENCES_TO";
+        referencedDocuments: any;
+        document: any;
+    } | {
+        mutationType: "REMOVE_REFERENCED_BY";
         referencedDocuments: any;
         document: any;
     };

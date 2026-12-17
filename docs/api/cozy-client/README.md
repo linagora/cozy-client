@@ -114,7 +114,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.ADD_REFERENCED_BY`
+> **mutationType**: `"ADD_REFERENCED_BY"` = `MutationTypes.ADD_REFERENCED_BY`
 
 ###### referencedDocuments
 
@@ -141,7 +141,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.ADD_REFERENCES_TO`
+> **mutationType**: `"ADD_REFERENCES_TO"` = `MutationTypes.ADD_REFERENCES_TO`
 
 ###### referencedDocuments
 
@@ -167,7 +167,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.CREATE_DOCUMENT`
+> **mutationType**: `"CREATE_DOCUMENT"` = `MutationTypes.CREATE_DOCUMENT`
 
 ##### createDocuments
 
@@ -189,7 +189,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.CREATE_DOCUMENTS`
+> **mutationType**: `"CREATE_DOCUMENTS"` = `MutationTypes.CREATE_DOCUMENTS`
 
 ##### deleteDocument
 
@@ -211,7 +211,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.DELETE_DOCUMENT`
+> **mutationType**: `"DELETE_DOCUMENT"` = `MutationTypes.DELETE_DOCUMENT`
 
 ##### deleteDocuments
 
@@ -233,7 +233,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.DELETE_DOCUMENTS`
+> **mutationType**: `"DELETE_DOCUMENTS"` = `MutationTypes.DELETE_DOCUMENTS`
 
 ##### removeReferencedBy
 
@@ -256,7 +256,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.REMOVE_REFERENCED_BY`
+> **mutationType**: `"REMOVE_REFERENCED_BY"` = `MutationTypes.REMOVE_REFERENCED_BY`
 
 ###### referencedDocuments
 
@@ -283,7 +283,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.REMOVE_REFERENCES_TO`
+> **mutationType**: `"REMOVE_REFERENCES_TO"` = `MutationTypes.REMOVE_REFERENCES_TO`
 
 ###### referencedDocuments
 
@@ -309,7 +309,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.UPDATE_DOCUMENT`
+> **mutationType**: `"UPDATE_DOCUMENT"` = `MutationTypes.UPDATE_DOCUMENT`
 
 ##### updateDocuments
 
@@ -331,7 +331,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.UPDATE_DOCUMENTS`
+> **mutationType**: `"UPDATE_DOCUMENTS"` = `MutationTypes.UPDATE_DOCUMENTS`
 
 ##### uploadFile
 
@@ -358,7 +358,7 @@ Defined in: [queries/dsl.js:562](https://github.com/linagora/cozy-client/blob/ma
 
 ###### mutationType
 
-> **mutationType**: `string` = `MutationTypes.UPLOAD_FILE`
+> **mutationType**: `"UPLOAD_FILE"` = `MutationTypes.UPLOAD_FILE`
 
 ***
 
@@ -372,47 +372,47 @@ Defined in: [queries/dsl.js:576](https://github.com/linagora/cozy-client/blob/ma
 
 ##### ADD_REFERENCED_BY
 
-> **ADD_REFERENCED_BY**: `string`
+> **ADD_REFERENCED_BY**: `"ADD_REFERENCED_BY"`
 
 ##### ADD_REFERENCES_TO
 
-> **ADD_REFERENCES_TO**: `string`
+> **ADD_REFERENCES_TO**: `"ADD_REFERENCES_TO"`
 
 ##### CREATE_DOCUMENT
 
-> **CREATE_DOCUMENT**: `string`
+> **CREATE_DOCUMENT**: `"CREATE_DOCUMENT"`
 
 ##### CREATE_DOCUMENTS
 
-> **CREATE_DOCUMENTS**: `string`
+> **CREATE_DOCUMENTS**: `"CREATE_DOCUMENTS"`
 
 ##### DELETE_DOCUMENT
 
-> **DELETE_DOCUMENT**: `string`
+> **DELETE_DOCUMENT**: `"DELETE_DOCUMENT"`
 
 ##### DELETE_DOCUMENTS
 
-> **DELETE_DOCUMENTS**: `string`
+> **DELETE_DOCUMENTS**: `"DELETE_DOCUMENTS"`
 
 ##### REMOVE_REFERENCED_BY
 
-> **REMOVE_REFERENCED_BY**: `string`
+> **REMOVE_REFERENCED_BY**: `"REMOVE_REFERENCED_BY"`
 
 ##### REMOVE_REFERENCES_TO
 
-> **REMOVE_REFERENCES_TO**: `string`
+> **REMOVE_REFERENCES_TO**: `"REMOVE_REFERENCES_TO"`
 
 ##### UPDATE_DOCUMENT
 
-> **UPDATE_DOCUMENT**: `string`
+> **UPDATE_DOCUMENT**: `"UPDATE_DOCUMENT"`
 
 ##### UPDATE_DOCUMENTS
 
-> **UPDATE_DOCUMENTS**: `string`
+> **UPDATE_DOCUMENTS**: `"UPDATE_DOCUMENTS"`
 
 ##### UPLOAD_FILE
 
-> **UPLOAD_FILE**: `string`
+> **UPLOAD_FILE**: `"UPLOAD_FILE"`
 
 ***
 

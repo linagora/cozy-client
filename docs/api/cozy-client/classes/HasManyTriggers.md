@@ -172,6 +172,159 @@ The original document declaring the relationship
 
 [`HasMany`](HasMany.md).[`target`](HasMany.md#target)
 
+***
+
+### getHasManyItem
+
+> `static` **getHasManyItem**: (`doc`, `relName`, `relItemId`) => `any`
+
+Defined in: [associations/HasMany.js:293](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L293)
+
+Gets a relationship item with the relationship name and id
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doc` | `any` | Document to be updated |
+| `relName` | `string` | Name of the relationship |
+| `relItemId` | `string` | Id of the relationship item |
+
+*Returns*
+
+`any`
+
+*Inherited from*
+
+[`HasMany`](HasMany.md).[`getHasManyItem`](HasMany.md#gethasmanyitem)
+
+***
+
+### getHasManyItems
+
+> `static` **getHasManyItems**: (`doc`, `relName`) => `any`
+
+Defined in: [associations/HasMany.js:298](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L298)
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `doc` | `any` |
+| `relName` | `any` |
+
+*Returns*
+
+`any`
+
+*Inherited from*
+
+[`HasMany`](HasMany.md).[`getHasManyItems`](HasMany.md#gethasmanyitems)
+
+***
+
+### removeHasManyItem
+
+> `static` **removeHasManyItem**: (`doc`, `relName`, `relItemId`) => `any`
+
+Defined in: [associations/HasMany.js:339](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L339)
+
+Remove one relationship item
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doc` | `any` | Document to be updated |
+| `relName` | `string` | Name of the relationship |
+| `relItemId` | `string` | Id of the relationship item |
+
+*Returns*
+
+`any`
+
+*Inherited from*
+
+[`HasMany`](HasMany.md).[`removeHasManyItem`](HasMany.md#removehasmanyitem)
+
+***
+
+### setHasManyItem
+
+> `static` **setHasManyItem**: (`doc`, `relName`, `relItemId`, `relItemAttrs`) => `any`
+
+Defined in: [associations/HasMany.js:321](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L321)
+
+Sets a relationship item with the relationship name and id
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doc` | `any` | Document to be updated |
+| `relName` | `string` | Name of the relationship |
+| `relItemId` | `string` | Id of the relationship item |
+| `relItemAttrs` | `any` | Attributes to be set (at least \_id and \_type) |
+
+*Returns*
+
+`any`
+
+*Inherited from*
+
+[`HasMany`](HasMany.md).[`setHasManyItem`](HasMany.md#sethasmanyitem)
+
+***
+
+### updateHasManyItem
+
+> `static` **updateHasManyItem**: (`doc`, `relName`, `relItemId`, `updater`) => `any`
+
+Defined in: [associations/HasMany.js:356](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L356)
+
+Updates a relationship item with the relationship name and id
+
+*Parameters*
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doc` | `any` | Document to be updated |
+| `relName` | `string` | Name of the relationship |
+| `relItemId` | `string` | Id of the relationship item |
+| `updater` | `Function` | receives the current relationship item and should return an updated version. Merge should be used in the updater if previous relationship item fields are to be kept. |
+
+*Returns*
+
+`any`
+
+*Inherited from*
+
+[`HasMany`](HasMany.md).[`updateHasManyItem`](HasMany.md#updatehasmanyitem)
+
+***
+
+### updateRelationship
+
+> `static` **updateRelationship**: (`doc`, `relName`, `updateFn`) => `any`
+
+Defined in: [associations/HasMany.js:370](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L370)
+
+*Parameters*
+
+| Parameter | Type |
+| ------ | ------ |
+| `doc` | `any` |
+| `relName` | `any` |
+| `updateFn` | `any` |
+
+*Returns*
+
+`any`
+
+*Inherited from*
+
+[`HasMany`](HasMany.md).[`updateRelationship`](HasMany.md#updaterelationship)
+
 ## Accessors
 
 ### count
@@ -591,7 +744,7 @@ Defined in: [associations/HasMany.js:228](https://github.com/linagora/cozy-clien
 
 *Inherited from*
 
-[`HasMany`](HasMany.md).[`updateRelationship`](HasMany.md#updaterelationship)
+[`HasMany`](HasMany.md).[`updateRelationship`](HasMany.md#updaterelationship-1)
 
 ***
 
@@ -640,53 +793,6 @@ Defined in: [associations/HasMany.js:221](https://github.com/linagora/cozy-clien
 
 ***
 
-### getHasManyItem()
-
-> `static` **getHasManyItem**(`doc`, `relName`, `relItemId`): `any`
-
-Defined in: [associations/HasMany.js:289](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L289)
-
-*Parameters*
-
-| Parameter | Type |
-| ------ | ------ |
-| `doc` | `any` |
-| `relName` | `string` |
-| `relItemId` | `string` |
-
-*Returns*
-
-`any`
-
-*Inherited from*
-
-[`HasMany`](HasMany.md).[`getHasManyItem`](HasMany.md#gethasmanyitem)
-
-***
-
-### getHasManyItems()
-
-> `static` **getHasManyItems**(`doc`, `relName`): `any`
-
-Defined in: [associations/HasMany.js:298](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L298)
-
-*Parameters*
-
-| Parameter | Type |
-| ------ | ------ |
-| `doc` | `any` |
-| `relName` | `any` |
-
-*Returns*
-
-`any`
-
-*Inherited from*
-
-[`HasMany`](HasMany.md).[`getHasManyItems`](HasMany.md#gethasmanyitems)
-
-***
-
 ### query()
 
 > `static` **query**(`doc`, `client`): [`QueryDefinition`](QueryDefinition.md)
@@ -711,101 +817,3 @@ having for the 'konnector' worker, and then filter them based on their
 *Overrides*
 
 [`HasMany`](HasMany.md).[`query`](HasMany.md#query-1)
-
-***
-
-### removeHasManyItem()
-
-> `static` **removeHasManyItem**(`doc`, `relName`, `relItemId`): `any`
-
-Defined in: [associations/HasMany.js:336](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L336)
-
-*Parameters*
-
-| Parameter | Type |
-| ------ | ------ |
-| `doc` | `any` |
-| `relName` | `string` |
-| `relItemId` | `string` |
-
-*Returns*
-
-`any`
-
-*Inherited from*
-
-[`HasMany`](HasMany.md).[`removeHasManyItem`](HasMany.md#removehasmanyitem)
-
-***
-
-### setHasManyItem()
-
-> `static` **setHasManyItem**(`doc`, `relName`, `relItemId`, `relItemAttrs`): `any`
-
-Defined in: [associations/HasMany.js:310](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L310)
-
-*Parameters*
-
-| Parameter | Type |
-| ------ | ------ |
-| `doc` | `any` |
-| `relName` | `string` |
-| `relItemId` | `string` |
-| `relItemAttrs` | `any` |
-
-*Returns*
-
-`any`
-
-*Inherited from*
-
-[`HasMany`](HasMany.md).[`setHasManyItem`](HasMany.md#sethasmanyitem)
-
-***
-
-### updateHasManyItem()
-
-> `static` **updateHasManyItem**(`doc`, `relName`, `relItemId`, `updater`): `any`
-
-Defined in: [associations/HasMany.js:360](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L360)
-
-*Parameters*
-
-| Parameter | Type |
-| ------ | ------ |
-| `doc` | `any` |
-| `relName` | `string` |
-| `relItemId` | `string` |
-| `updater` | `Function` |
-
-*Returns*
-
-`any`
-
-*Inherited from*
-
-[`HasMany`](HasMany.md).[`updateHasManyItem`](HasMany.md#updatehasmanyitem)
-
-***
-
-### updateRelationship()
-
-> `static` **updateRelationship**(`doc`, `relName`, `updateFn`): `any`
-
-Defined in: [associations/HasMany.js:371](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/associations/HasMany.js#L371)
-
-*Parameters*
-
-| Parameter | Type |
-| ------ | ------ |
-| `doc` | `any` |
-| `relName` | `any` |
-| `updateFn` | `any` |
-
-*Returns*
-
-`any`
-
-*Inherited from*
-
-[`HasMany`](HasMany.md).[`updateRelationship`](HasMany.md#updaterelationship-1)

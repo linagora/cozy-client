@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import PropTypes from 'prop-types';
-export default class CozyProvider extends Component {
+/** @augments {Component<any, any, any>} */
+export default class CozyProvider extends Component<any, any, any> {
     static propTypes: {
         store: PropTypes.Requireable<PropTypes.InferProps<{
             subscribe: PropTypes.Validator<(...args: any[]) => any>;

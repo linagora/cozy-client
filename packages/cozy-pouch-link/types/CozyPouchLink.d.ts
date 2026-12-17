@@ -1,4 +1,5 @@
 import { CozyLink } from 'cozy-client';
+import PouchManager from './PouchManager';
 import { PouchLocalStorage } from './localStorage';
 import PouchDBQueryEngine from './db/pouchdb/pouchdb';
 /**
@@ -119,7 +120,8 @@ declare class PouchLink extends CozyLink {
     performanceApi: import('cozy-client/types/performances/types').PerformanceAPI;
     client: any;
     queryEngine: import("./db/dbInterface").default | typeof PouchDBQueryEngine;
-    pouches: any;
+    /** @type {PouchManager} */
+    pouches: PouchManager;
     /**
      * constructor - Initializes a new PouchLink
      *
@@ -211,7 +213,13 @@ declare class PouchLink extends CozyLink {
      */
     stopReplication(): void;
     onSyncError(error: any): Promise<void>;
-    getSyncInfo(doctype: any): any;
+    /**
+     * Get the synchronization information of a doctype
+     *
+     * @param {string} doctype - The doctype
+     * @returns {import('./types').SyncInfo} The date and the status of its last synchronization
+     */
+    getSyncInfo(doctype: string): import('./types').SyncInfo;
     /**
      * Returns the registered physical doctype for a given logical doctype and query options.
      *

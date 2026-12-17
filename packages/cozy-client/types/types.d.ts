@@ -453,6 +453,7 @@ export type LinkHooks = {
     onLogin?: () => any;
 };
 export type Link = import('./links/CozyLink').default & LinkHooks;
+export type LinkHandler = (operation: any, options: any, result: any, forward: any) => any;
 export type ReduxStore = import('redux').Store<any, any>;
 export type Token = string | object;
 export type HydratedDocument = CozyClientDocument & Record<string, any>;
@@ -2084,6 +2085,12 @@ export type Country = {
  * A link of the client: an instance of `CozyLink` or of one of its subclasses (`StackLink`, `PouchLink`…)
  *
  * @typedef {import('./links/CozyLink').default & LinkHooks} Link
+ */
+/**
+ * A function given in place of a link: the client wraps it in a `CozyLink`, of which it becomes
+ * the `request` method
+ *
+ * @typedef {(operation: any, options: any, result: any, forward: any) => any} LinkHandler
  */
 /**
  * A redux store, like the one made by `createStore` of redux. The types of its state and of its

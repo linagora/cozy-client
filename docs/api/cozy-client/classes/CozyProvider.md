@@ -2,7 +2,7 @@
 
 # Class: CozyProvider
 
-Defined in: [Provider.jsx:11](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L11)
+Defined in: [Provider.jsx:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L12)
 
 ## Extends
 
@@ -14,7 +14,7 @@ Defined in: [Provider.jsx:11](https://github.com/linagora/cozy-client/blob/maste
 
 > **new CozyProvider**(`props`, `context`): `CozyProvider`
 
-Defined in: [Provider.jsx:21](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L21)
+Defined in: [Provider.jsx:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L22)
 
 *Parameters*
 
@@ -37,7 +37,7 @@ Defined in: [Provider.jsx:21](https://github.com/linagora/cozy-client/blob/maste
 
 > `static` **childContextTypes**: `object`
 
-Defined in: [Provider.jsx:31](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L31)
+Defined in: [Provider.jsx:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L32)
 
 #### client
 
@@ -53,7 +53,7 @@ Defined in: [Provider.jsx:31](https://github.com/linagora/cozy-client/blob/maste
 
 > `static` **contextTypes**: `object`
 
-Defined in: [Provider.jsx:36](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L36)
+Defined in: [Provider.jsx:37](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L37)
 
 #### store
 
@@ -65,7 +65,7 @@ Defined in: [Provider.jsx:36](https://github.com/linagora/cozy-client/blob/maste
 
 > `static` **propTypes**: `object`
 
-Defined in: [Provider.jsx:12](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L12)
+Defined in: [Provider.jsx:13](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L13)
 
 #### children
 
@@ -85,7 +85,7 @@ Defined in: [Provider.jsx:12](https://github.com/linagora/cozy-client/blob/maste
 
 > **getChildContext**(): `object`
 
-Defined in: [Provider.jsx:40](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L40)
+Defined in: [Provider.jsx:41](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L41)
 
 *Returns*
 
@@ -105,7 +105,7 @@ Defined in: [Provider.jsx:40](https://github.com/linagora/cozy-client/blob/maste
 
 > **render**(): `Element`
 
-Defined in: [Provider.jsx:47](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L47)
+Defined in: [Provider.jsx:48](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/Provider.jsx#L48)
 
 *Returns*
 

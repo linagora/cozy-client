@@ -79,7 +79,7 @@ Defined in: [CozyClient.js:210](https://github.com/linagora/cozy-client/blob/mas
 
 > **chain**: `any`
 
-Defined in: [CozyClient.js:1920](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1920)
+Defined in: [CozyClient.js:1921](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1921)
 
 ***
 
@@ -125,9 +125,9 @@ Defined in: [CozyClient.js:507](https://github.com/linagora/cozy-client/blob/mas
 
 ### links
 
-> **links**: `Link`\[]
+> **links**: `any`\[]
 
-Defined in: [CozyClient.js:1916](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1916)
+Defined in: [CozyClient.js:1917](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1917)
 
 ***
 
@@ -334,7 +334,7 @@ Defined in: [CozyClient.js:240](https://github.com/linagora/cozy-client/blob/mas
 
 > `static` **fetchPolicies**: `object`
 
-Defined in: [CozyClient.js:1991](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1991)
+Defined in: [CozyClient.js:1992](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1992)
 
 #### noFetch
 
@@ -371,7 +371,7 @@ Fetch policy to be used with `<Query />`
 
 > `static` **hooks**: `object`
 
-Defined in: [CozyClient.js:1989](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1989)
+Defined in: [CozyClient.js:1990](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1990)
 
 ***
 
@@ -379,7 +379,7 @@ Defined in: [CozyClient.js:1989](https://github.com/linagora/cozy-client/blob/ma
 
 > `static` **version**: `string`
 
-Defined in: [CozyClient.js:1993](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1993)
+Defined in: [CozyClient.js:1994](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1994)
 
 ## Methods
 
@@ -1081,7 +1081,7 @@ the store up, which in turn will update the `<Query>`s and re-render the data.
 
 > **getSettings**<`T`>(`slug`, `keys`): `Promise`<`Record`<`T`, `any`>>
 
-Defined in: [CozyClient.js:1944](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1944)
+Defined in: [CozyClient.js:1945](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1945)
 
 Query the cozy-app settings corresponding to the given slug and
 extract the value corresponding to the given `key`
@@ -1637,7 +1637,7 @@ Defined in: [CozyClient.js:1301](https://github.com/linagora/cozy-client/blob/ma
 
 > **resetQuery**(`queryId`): `Promise`<`QueryResult`>
 
-Defined in: [CozyClient.js:1973](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1973)
+Defined in: [CozyClient.js:1974](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1974)
 
 Reset a query
 
@@ -1683,7 +1683,7 @@ Create or update a document
 
 > **saveAfterFetchSettings**<`T`>(`slug`, `itemsOrSetter`, `setterKeys`): `Promise`<`any`>
 
-Defined in: [CozyClient.js:1961](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1961)
+Defined in: [CozyClient.js:1962](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/CozyClient.js#L1962)
 
 Save the given value into the corresponding cozy-app setting
 
@@ -1794,7 +1794,7 @@ we manually call the links onLogin methods
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `links` | `Link`\[] | The links to handle |
+| `links` | (`Link` | `LinkHandler`)\[] | The links to handle: links or handler functions |
 
 *Returns*
 

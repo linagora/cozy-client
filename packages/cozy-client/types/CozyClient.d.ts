@@ -28,11 +28,11 @@ export type ClientOptions = {
     /**
      * - Backward compatibility
      */
-    link?: import("./types").Link;
+    link?: import("./types").Link | import("./types").LinkHandler;
     /**
-     * - List of links
+     * - List of links: links or handler functions
      */
-    links?: Array<import("./types").Link>;
+    links?: Array<import("./types").Link | import("./types").LinkHandler>;
     /**
      * - Schema description for each doctypes
      */
@@ -72,8 +72,8 @@ export type ClientOptions = {
  * @property {object} [oauth]
  * @property {Function} [onTokenRefresh]
  * @property {Function} [onError] - Default callback if a query is errored
- * @property  {import("./types").Link}         [link]   - Backward compatibility
- * @property  {Array<import("./types").Link>}  [links]  - List of links
+ * @property  {import("./types").Link|import("./types").LinkHandler}         [link]   - Backward compatibility
+ * @property  {Array<import("./types").Link|import("./types").LinkHandler>}  [links]  - List of links: links or handler functions
  * @property  {import("./Schema").SchemaDefinition} [schema] - Schema description for each doctypes
  * @property  {import("./types").AppMetadata}  [appMetadata] - Metadata about the application that will be used in ensureCozyMetadata
  * @property  {import("./types").ClientCapabilities} [capabilities] - Capabilities sent by the stack
@@ -142,8 +142,8 @@ declare class CozyClient {
     store: import("redux").Store<any, any>;
     stackClient: any;
     client: any;
-    /** @type {Array<import("./types").Link>} */
-    links: Array<import("./types").Link>;
+    /** @type {Array<any>} */
+    links: Array<any>;
     chain: any;
     /**
      * @param  {ClientOptions} rawOptions - Options
@@ -785,9 +785,9 @@ declare class CozyClient {
      * When this method is called manually, i.e. after a client instanciation,
      * we manually call the links onLogin methods
      *
-     * @param {Array<import("./types").Link>} links - The links to handle
+     * @param {Array<import("./types").Link|import("./types").LinkHandler>} links - The links to handle: links or handler functions
      */
-    setLinks(links: Array<import("./types").Link>): Promise<void>;
+    setLinks(links: Array<import("./types").Link | import("./types").LinkHandler>): Promise<void>;
     /**
      * Query the cozy-app settings corresponding to the given slug and
      * extract the value corresponding to the given `key`

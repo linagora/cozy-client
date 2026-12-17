@@ -279,51 +279,51 @@ export declare const Q: (doctype: import('../types').Doctype) => QueryDefinition
  */
 export declare const isAGetByIdQuery: (queryDefinition: QueryDefinition) => boolean;
 export declare const createDocument: (document: any) => {
-    mutationType: string;
+    mutationType: "CREATE_DOCUMENT";
     document: any;
 };
 export declare const createDocuments: (documents: any) => {
-    mutationType: string;
+    mutationType: "CREATE_DOCUMENTS";
     documents: any;
 };
 export declare const updateDocument: (document: any) => {
-    mutationType: string;
+    mutationType: "UPDATE_DOCUMENT";
     document: any;
 };
 export declare const updateDocuments: (documents: any) => {
-    mutationType: string;
+    mutationType: "UPDATE_DOCUMENTS";
     documents: any;
 };
 export declare const deleteDocument: (document: any) => {
-    mutationType: string;
+    mutationType: "DELETE_DOCUMENT";
     document: any;
 };
 export declare const deleteDocuments: (documents: any) => {
-    mutationType: string;
+    mutationType: "DELETE_DOCUMENTS";
     documents: any;
 };
 export declare const addReferencesTo: (document: any, referencedDocuments: any) => {
-    mutationType: string;
+    mutationType: "ADD_REFERENCES_TO";
     referencedDocuments: any;
     document: any;
 };
 export declare const removeReferencesTo: (document: any, referencedDocuments: any) => {
-    mutationType: string;
+    mutationType: "REMOVE_REFERENCES_TO";
     referencedDocuments: any;
     document: any;
 };
 export declare const addReferencedBy: (document: any, referencedDocuments: any) => {
-    mutationType: string;
+    mutationType: "ADD_REFERENCED_BY";
     referencedDocuments: any;
     document: any;
 };
 export declare const removeReferencedBy: (document: any, referencedDocuments: any) => {
-    mutationType: string;
+    mutationType: "REMOVE_REFERENCED_BY";
     referencedDocuments: any;
     document: any;
 };
 export declare const uploadFile: (file: any, dirPath: any) => {
-    mutationType: string;
+    mutationType: "UPLOAD_FILE";
     file: any;
     dirPath: any;
 };
@@ -342,16 +342,16 @@ export declare const Mutations: {
     uploadFile: typeof uploadFile;
 };
 export declare const MutationTypes: {
-    CREATE_DOCUMENT: string;
-    CREATE_DOCUMENTS: string;
-    UPDATE_DOCUMENT: string;
-    UPDATE_DOCUMENTS: string;
-    DELETE_DOCUMENT: string;
-    DELETE_DOCUMENTS: string;
-    ADD_REFERENCES_TO: string;
-    REMOVE_REFERENCES_TO: string;
-    ADD_REFERENCED_BY: string;
-    REMOVE_REFERENCED_BY: string;
-    UPLOAD_FILE: string;
+    readonly CREATE_DOCUMENT: "CREATE_DOCUMENT";
+    readonly CREATE_DOCUMENTS: "CREATE_DOCUMENTS";
+    readonly UPDATE_DOCUMENT: "UPDATE_DOCUMENT";
+    readonly UPDATE_DOCUMENTS: "UPDATE_DOCUMENTS";
+    readonly DELETE_DOCUMENT: "DELETE_DOCUMENT";
+    readonly DELETE_DOCUMENTS: "DELETE_DOCUMENTS";
+    readonly ADD_REFERENCES_TO: "ADD_REFERENCES_TO";
+    readonly REMOVE_REFERENCES_TO: "REMOVE_REFERENCES_TO";
+    readonly ADD_REFERENCED_BY: "ADD_REFERENCED_BY";
+    readonly REMOVE_REFERENCED_BY: "REMOVE_REFERENCED_BY";
+    readonly UPLOAD_FILE: "UPLOAD_FILE";
 };
 export { QueryDefinition };

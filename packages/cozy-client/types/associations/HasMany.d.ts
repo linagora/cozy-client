@@ -133,18 +133,12 @@ declare class HasMany extends Association {
     static query(document: import("../types").CozyClientDocument, client: object, assoc: Association): import("../types").CozyClientDocument | QueryDefinition;
 }
 declare namespace HasMany {
-    var _a: (doc: any, relName: any, relItemId: any) => any;
-    export { _a as getHasManyItem };
-    export var _b: (doc: any, relName: any) => any;
-    export { _b as getHasManyItems };
-    export var _c: (doc: any, relName: any, relItemId: any, relItemAttrs: any) => any;
-    export { _c as setHasManyItem };
-    export var _d: (doc: any, relName: any, relItemId: any) => any;
-    export { _d as removeHasManyItem };
-    export var _e: (doc: any, relName: any, relItemId: any, updater: any) => any;
-    export { _e as updateHasManyItem };
-    export var _f: (doc: any, relName: any, updateFn: any) => any;
-    export { _f as updateRelationship };
+    export { getHasManyItem };
+    export { getHasManyItems };
+    export { setHasManyItem };
+    export { removeHasManyItem };
+    export { updateHasManyItem };
+    export { updateRelationship };
 }
 /**
  * Gets a relationship item with the relationship name and id
@@ -153,7 +147,7 @@ declare namespace HasMany {
  * @param {string} relName - Name of the relationship
  * @param {string} relItemId - Id of the relationship item
  */
-export declare const getHasManyItem: (doc: any, relName: any, relItemId: any) => any;
+export declare const getHasManyItem: (doc: object, relName: string, relItemId: string) => any;
 export declare const getHasManyItems: (doc: any, relName: any) => any;
 /**
  * Sets a relationship item with the relationship name and id
@@ -163,7 +157,7 @@ export declare const getHasManyItems: (doc: any, relName: any) => any;
  * @param {string} relItemId - Id of the relationship item
  * @param {object} relItemAttrs - Attributes to be set (at least _id and _type)
  */
-export declare const setHasManyItem: (doc: any, relName: any, relItemId: any, relItemAttrs: any) => any;
+export declare const setHasManyItem: (doc: object, relName: string, relItemId: string, relItemAttrs: object) => any;
 /**
  * Remove one relationship item
  *
@@ -171,7 +165,7 @@ export declare const setHasManyItem: (doc: any, relName: any, relItemId: any, re
  * @param {string} relName - Name of the relationship
  * @param {string} relItemId - Id of the relationship item
  */
-export declare const removeHasManyItem: (doc: any, relName: any, relItemId: any) => any;
+export declare const removeHasManyItem: (doc: object, relName: string, relItemId: string) => any;
 /**
  * Updates a relationship item with the relationship name and id
  *
@@ -182,6 +176,6 @@ export declare const removeHasManyItem: (doc: any, relName: any, relItemId: any)
  * return an updated version. Merge should be used in the updater
  * if previous relationship item fields are to be kept.
  */
-export declare const updateHasManyItem: (doc: any, relName: any, relItemId: any, updater: any) => any;
+export declare const updateHasManyItem: (doc: object, relName: string, relItemId: string, updater: Function) => any;
 export declare const updateRelationship: (doc: any, relName: any, updateFn: any) => any;
 export default HasMany;

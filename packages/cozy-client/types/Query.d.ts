@@ -19,7 +19,8 @@ declare const getQueryAttributes: (client: any, props: any) => {
     mutations: any;
 };
 declare const computeChildrenArgs: (queryAttributes: any) => any[];
-declare class Query extends Component {
+/** @augments {Component<any, any, any>} */
+declare class Query extends Component<any, any, any> {
     /**
      * Current client
      *

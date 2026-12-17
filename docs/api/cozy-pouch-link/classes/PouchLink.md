@@ -106,7 +106,7 @@ Defined in: [CozyPouchLink.js:127](https://github.com/linagora/cozy-client/blob/
 
 > **pouches**: `PouchManager`
 
-Defined in: [CozyPouchLink.js:264](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L264)
+Defined in: [CozyPouchLink.js:265](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L265)
 
 ***
 
@@ -158,7 +158,7 @@ Stable name used to target this link via the `forceLink` query option.
 
 > **addDoctype**(`doctype`, `replicationOptions`, `options`): `Promise`<`void`>
 
-Defined in: [CozyPouchLink.js:879](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L879)
+Defined in: [CozyPouchLink.js:886](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L886)
 
 Adds a new doctype to the list of managed doctypes, sets its replication options,
 adds it to the pouches, and starts replication. Does nothing when the doctype is
@@ -183,7 +183,7 @@ already managed, so the list stays free of duplicates.
 
 > **addReferencesTo**(`mutation`): `Promise`<`void`>
 
-Defined in: [CozyPouchLink.js:827](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L827)
+Defined in: [CozyPouchLink.js:834](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L834)
 
 *Parameters*
 
@@ -201,7 +201,7 @@ Defined in: [CozyPouchLink.js:827](https://github.com/linagora/cozy-client/blob/
 
 > **bulkMutation**(`mutation`): `Promise`<`any`\[]>
 
-Defined in: [CozyPouchLink.js:813](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L813)
+Defined in: [CozyPouchLink.js:820](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L820)
 
 *Parameters*
 
@@ -219,7 +219,7 @@ Defined in: [CozyPouchLink.js:813](https://github.com/linagora/cozy-client/blob/
 
 > **createDocument**(`mutation`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:776](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L776)
+Defined in: [CozyPouchLink.js:783](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L783)
 
 *Parameters*
 
@@ -237,7 +237,7 @@ Defined in: [CozyPouchLink.js:776](https://github.com/linagora/cozy-client/blob/
 
 > **createDocuments**(`mutation`): `Promise`<`any`\[]>
 
-Defined in: [CozyPouchLink.js:781](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L781)
+Defined in: [CozyPouchLink.js:788](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L788)
 
 *Parameters*
 
@@ -255,7 +255,7 @@ Defined in: [CozyPouchLink.js:781](https://github.com/linagora/cozy-client/blob/
 
 > **dbMethod**(`method`, `mutation`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:831](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L831)
+Defined in: [CozyPouchLink.js:838](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L838)
 
 *Parameters*
 
@@ -274,7 +274,7 @@ Defined in: [CozyPouchLink.js:831](https://github.com/linagora/cozy-client/blob/
 
 > **deleteDocument**(`mutation`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:794](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L794)
+Defined in: [CozyPouchLink.js:801](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L801)
 
 *Parameters*
 
@@ -292,7 +292,7 @@ Defined in: [CozyPouchLink.js:794](https://github.com/linagora/cozy-client/blob/
 
 > **deleteDocuments**(`mutation`): `Promise`<`any`\[]>
 
-Defined in: [CozyPouchLink.js:805](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L805)
+Defined in: [CozyPouchLink.js:812](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L812)
 
 *Parameters*
 
@@ -310,7 +310,7 @@ Defined in: [CozyPouchLink.js:805](https://github.com/linagora/cozy-client/blob/
 
 > **executeMutation**(`mutation`, `options`, `result`, `forward`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:732](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L732)
+Defined in: [CozyPouchLink.js:739](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L739)
 
 *Parameters*
 
@@ -331,7 +331,7 @@ Defined in: [CozyPouchLink.js:732](https://github.com/linagora/cozy-client/blob/
 
 > **executeQuery**(`operation`, `options?`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:677](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L677)
+Defined in: [CozyPouchLink.js:684](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L684)
 
 *Parameters*
 
@@ -350,7 +350,7 @@ Defined in: [CozyPouchLink.js:677](https://github.com/linagora/cozy-client/blob/
 
 > **getChanges**(`doctype`, `options`): `Promise`<`PouchDBChangesResults`>
 
-Defined in: [CozyPouchLink.js:576](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L576)
+Defined in: [CozyPouchLink.js:583](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L583)
 
 Get PouchDB changes
 See https://pouchdb.com/api.html#changes
@@ -374,7 +374,7 @@ The changes
 
 > **getDbDoctype**(`logicalDoctype`, `options?`): `any`
 
-Defined in: [CozyPouchLink.js:448](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L448)
+Defined in: [CozyPouchLink.js:455](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L455)
 
 Returns the registered physical doctype for a given logical doctype and query options.
 
@@ -396,7 +396,7 @@ Returns the registered physical doctype for a given logical doctype and query op
 
 > **getDbInfo**(`doctype`): `Promise`<`PouchDBInfo`>
 
-Defined in: [CozyPouchLink.js:591](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L591)
+Defined in: [CozyPouchLink.js:598](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L598)
 
 Get PouchDB database info
 See https://pouchdb.com/api.html#database_information
@@ -419,7 +419,7 @@ The db info
 
 > **getPouch**(`doctype`): `any`
 
-Defined in: [CozyPouchLink.js:485](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L485)
+Defined in: [CozyPouchLink.js:492](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L492)
 
 *Parameters*
 
@@ -437,7 +437,7 @@ Defined in: [CozyPouchLink.js:485](https://github.com/linagora/cozy-client/blob/
 
 > **getQueryEngineFromDoctype**(`doctype`, `options?`): `any`
 
-Defined in: [CozyPouchLink.js:461](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L461)
+Defined in: [CozyPouchLink.js:468](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L468)
 
 *Parameters*
 
@@ -479,7 +479,7 @@ The authenticated replication URL
 
 > **getSharedDriveDoctypes**(): `string`\[]
 
-Defined in: [CozyPouchLink.js:911](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L911)
+Defined in: [CozyPouchLink.js:918](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L918)
 
 *Returns*
 
@@ -489,19 +489,23 @@ Defined in: [CozyPouchLink.js:911](https://github.com/linagora/cozy-client/blob/
 
 ### getSyncInfo()
 
-> **getSyncInfo**(`doctype`): `any`
+> **getSyncInfo**(`doctype`): `SyncInfo`
 
-Defined in: [CozyPouchLink.js:438](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L438)
+Defined in: [CozyPouchLink.js:445](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L445)
+
+Get the synchronization information of a doctype
 
 *Parameters*
 
-| Parameter | Type |
-| ------ | ------ |
-| `doctype` | `any` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `doctype` | `string` | The doctype |
 
 *Returns*
 
-`any`
+`SyncInfo`
+
+The date and the status of its last synchronization
 
 ***
 
@@ -509,7 +513,7 @@ Defined in: [CozyPouchLink.js:438](https://github.com/linagora/cozy-client/blob/
 
 > **handleDoctypeSyncEnd**(`doctype`): `void`
 
-Defined in: [CozyPouchLink.js:334](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L334)
+Defined in: [CozyPouchLink.js:335](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L335)
 
 *Parameters*
 
@@ -527,7 +531,7 @@ Defined in: [CozyPouchLink.js:334](https://github.com/linagora/cozy-client/blob/
 
 > **handleDoctypeSyncStart**(`doctype`): `void`
 
-Defined in: [CozyPouchLink.js:329](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L329)
+Defined in: [CozyPouchLink.js:330](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L330)
 
 *Parameters*
 
@@ -545,7 +549,7 @@ Defined in: [CozyPouchLink.js:329](https://github.com/linagora/cozy-client/blob/
 
 > **handleOnSync**(`doctypeUpdates`): `void`
 
-Defined in: [CozyPouchLink.js:307](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L307)
+Defined in: [CozyPouchLink.js:308](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L308)
 
 Receives PouchDB updates (documents grouped by doctype).
 Normalizes the data (.id -> .\_id, .rev -> \_rev).
@@ -569,7 +573,7 @@ Emits an event (pouchlink:sync:end) when the sync (all doctypes) is done
 
 > **hasIndex**(`name`): `boolean`
 
-Defined in: [CozyPouchLink.js:669](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L669)
+Defined in: [CozyPouchLink.js:676](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L676)
 
 *Parameters*
 
@@ -607,7 +611,7 @@ Migrate the current adapter
 
 > **needsToWaitWarmup**(`doctype`): `Promise`<`boolean`>
 
-Defined in: [CozyPouchLink.js:655](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L655)
+Defined in: [CozyPouchLink.js:662](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L662)
 
 Check if there is warmup queries for this doctype
 and return if those queries are already warmed up or not
@@ -642,7 +646,7 @@ Defined in: [CozyPouchLink.js:222](https://github.com/linagora/cozy-client/blob/
 
 > **onSyncError**(`error`): `Promise`<`void`>
 
-Defined in: [CozyPouchLink.js:412](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L412)
+Defined in: [CozyPouchLink.js:413](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L413)
 
 *Parameters*
 
@@ -660,7 +664,7 @@ Defined in: [CozyPouchLink.js:412](https://github.com/linagora/cozy-client/blob/
 
 > **persistCozyData**(`doc`, `forward?`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:606](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L606)
+Defined in: [CozyPouchLink.js:613](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L613)
 
 We persist in the local Pouch database all the documents that do not
 exist on the remote Couch database.
@@ -707,7 +711,7 @@ Defined in: [CozyPouchLink.js:188](https://github.com/linagora/cozy-client/blob/
 
 > **removeDoctype**(`doctype`): `Promise`<`void`>
 
-Defined in: [CozyPouchLink.js:905](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L905)
+Defined in: [CozyPouchLink.js:912](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L912)
 
 Removes a doctype from the list of managed doctypes, deletes its replication options,
 and removes it from the pouches.
@@ -728,7 +732,7 @@ and removes it from the pouches.
 
 > **request**(`operation`, `options`, `result?`, `forward?`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:515](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L515)
+Defined in: [CozyPouchLink.js:522](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L522)
 
 Request the given operation from the link
 
@@ -755,7 +759,7 @@ Request the given operation from the link
 
 > **reset**(): `Promise`<`void`>
 
-Defined in: [CozyPouchLink.js:290](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L290)
+Defined in: [CozyPouchLink.js:291](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L291)
 
 Reset the link data
 
@@ -773,7 +777,7 @@ Reset the link data
 
 > **startReplication**(`options?`): `void`
 
-Defined in: [CozyPouchLink.js:368](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L368)
+Defined in: [CozyPouchLink.js:369](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L369)
 
 User of the link can call this to start ongoing replications.
 Typically, it can be used when the application regains focus.
@@ -797,7 +801,7 @@ Emits pouchlink:sync:start event when the replication begins
 
 > **startReplicationWithDebounce**(`options?`): `void`
 
-Defined in: [CozyPouchLink.js:385](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L385)
+Defined in: [CozyPouchLink.js:386](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L386)
 
 Debounced version of startReplication() method
 
@@ -820,7 +824,7 @@ Debounce delay can be configured through constructor's `syncDebounceDelayInMs` o
 
 > **stopReplication**(): `void`
 
-Defined in: [CozyPouchLink.js:404](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L404)
+Defined in: [CozyPouchLink.js:405](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L405)
 
 User of the link can call this to stop ongoing replications.
 Typically, it can be used when the applications loses focus.
@@ -837,7 +841,7 @@ Emits pouchlink:sync:stop event
 
 > **supportsOperation**(`operation`, `options`): `boolean`
 
-Defined in: [CozyPouchLink.js:493](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L493)
+Defined in: [CozyPouchLink.js:500](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L500)
 
 *Parameters*
 
@@ -856,7 +860,7 @@ Defined in: [CozyPouchLink.js:493](https://github.com/linagora/cozy-client/blob/
 
 > **syncImmediately**(): `Promise`<`void`>
 
-Defined in: [CozyPouchLink.js:861](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L861)
+Defined in: [CozyPouchLink.js:868](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L868)
 
 *Returns*
 
@@ -868,7 +872,7 @@ Defined in: [CozyPouchLink.js:861](https://github.com/linagora/cozy-client/blob/
 
 > **updateDocument**(`mutation`): `Promise`<`any`>
 
-Defined in: [CozyPouchLink.js:785](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L785)
+Defined in: [CozyPouchLink.js:792](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L792)
 
 *Parameters*
 
@@ -886,7 +890,7 @@ Defined in: [CozyPouchLink.js:785](https://github.com/linagora/cozy-client/blob/
 
 > **updateDocuments**(`mutation`): `Promise`<`any`\[]>
 
-Defined in: [CozyPouchLink.js:790](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L790)
+Defined in: [CozyPouchLink.js:797](https://github.com/linagora/cozy-client/blob/master/packages/cozy-pouch-link/src/CozyPouchLink.js#L797)
 
 *Parameters*
 
