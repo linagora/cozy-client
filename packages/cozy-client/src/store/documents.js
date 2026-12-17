@@ -1,27 +1,13 @@
 import get from 'lodash/get'
 import omit from 'lodash/omit'
 import fastEqual from 'fast-deep-equal'
-import deepmerge from '@fastify/deepmerge'
 import logger from '../logger'
 import { isReceivingData } from './queries'
 import { MutationTypes } from '../queries/dsl'
 import { isReceivingMutationResult } from './mutations'
 
 import { properId } from './helpers'
-
-// By default, deepmerge concatenate array values.
-// We do not want concatenation and we do not know how to do partial updates
-// so we decide to keep the array of the new data.
-
-// In deepmerge semantics, source object is applied on target object
-const replaceByClonedSource = options => {
-  const clone = options.clone
-  return function(target, source) {
-    return clone(source)
-  }
-}
-
-const deepmergeFn = deepmerge({ mergeArray: replaceByClonedSource })
+import { mergeDocument } from './mergeDocument'
 
 const storeDocument = (state, document) => {
   const type = document._type
@@ -257,7 +243,7 @@ export const extractAndMergeDocument = (newData, updatedStateWithIncluded) => {
       //    in io.cozy.files, and the io.cozy.settings.instance doc, with additional
       //    fields added by the stack
       //  - some documents don't have any revision
-      mergedState[doctype][id] = deepmergeFn(mergedState[doctype][id], newDoc)
+      mergedState[doctype][id] = mergeDocument(mergedState[doctype][id], newDoc)
       haveDocumentsChanged = true
     }
   })
