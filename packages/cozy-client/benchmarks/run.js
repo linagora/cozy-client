@@ -4,8 +4,13 @@ const path = require('path')
 const { runSuite } = require('./harness')
 const { getSpecs: getStoreQueriesSpecs } = require('./store-queries.bench')
 const { getSpecs: getNormalizeDocsSpecs } = require('./normalize-docs.bench')
+const { getSpecs: getStoreDocumentsSpecs } = require('./store-documents.bench')
 
-const getSpecs = () => [...getStoreQueriesSpecs(), ...getNormalizeDocsSpecs()]
+const getSpecs = () => [
+  ...getStoreQueriesSpecs(),
+  ...getStoreDocumentsSpecs(),
+  ...getNormalizeDocsSpecs()
+]
 
 const parseOut = argv => {
   const flag = argv.find(arg => arg.startsWith('--out='))
