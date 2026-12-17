@@ -267,6 +267,57 @@ describe('use query', () => {
       expect(onError).toBeCalled()
     }, 100)
   })
+
+  describe('when the request fails', () => {
+    const onUnhandledRejection = jest.fn()
+
+    beforeEach(() => {
+      jest.spyOn(console, 'error').mockImplementation(() => null)
+      process.on('unhandledRejection', onUnhandledRejection)
+    })
+
+    afterEach(() => {
+      process.removeListener('unhandledRejection', onUnhandledRejection)
+      onUnhandledRejection.mockClear()
+    })
+
+    it.each([
+      ['its own request', false],
+      ['a request already in flight', true]
+    ])(
+      'should give the error in its state only, for %s',
+      async (_, isInFlight) => {
+        const error = new TypeError('Failed to fetch')
+        const client = new CozyClient({
+          links: [
+            new CozyLink(
+              () =>
+                new Promise((resolve, reject) =>
+                  setTimeout(() => reject(error), 0)
+                )
+            )
+          ]
+        })
+        const queryDefinition = () => Q('io.cozy.todos')
+        if (isInFlight) {
+          client.query(queryDefinition(), { as: 'todos' }).catch(() => null)
+        }
+
+        const { hookResult } = setupQuery({
+          customClient: client,
+          queryOptions: { as: 'todos' },
+          queryDefinition
+        })
+        await hookResult.waitFor(() =>
+          expect(hookResult.result.current.fetchStatus).toBe('failed')
+        )
+        await new Promise(resolve => setTimeout(resolve, 0))
+
+        expect(hookResult.result.current.lastError).toBe(error)
+        expect(onUnhandledRejection).not.toHaveBeenCalled()
+      }
+    )
+  })
 })
 
 describe('use queries', () => {
