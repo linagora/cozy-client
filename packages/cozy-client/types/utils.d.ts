@@ -4,6 +4,7 @@ export function isQueriesLoading(queriesResults: any): boolean;
 export function hasQueriesBeenLoaded(queriesResults: any): boolean;
 export function isReactNativeOfflineError(err: Error): boolean;
 export function isDebug(): boolean;
+export function stableStringify(value: any): string;
 export type CancelablePromise = Promise<any>;
 /**
  * @typedef {Promise} CancelablePromise

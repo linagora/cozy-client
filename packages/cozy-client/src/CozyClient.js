@@ -48,8 +48,8 @@ import { defaultPerformanceApi } from './performances/defaultPerformanceApi'
 import { CozyClient as SnapshotClient } from './testing/snapshots'
 import logger from './logger'
 import { QueryIDGenerator } from './store/queries'
-import stringify from 'json-stable-stringify'
 import PromiseCache from './promise-cache'
+import { stableStringify } from './utils'
 
 import { certifyFlagship } from './flagship-certification/flagship-certification'
 import { persistVirtualDocuments } from './storage'
@@ -1033,7 +1033,7 @@ client.query(Q('io.cozy.bills'))`)
     // have in the promiseCache
     if (existingQuery && Object.keys(existingQuery).length > 0) {
       if (existingQuery.fetchStatus === 'loading') {
-        return this._promiseCache.get(() => stringify(definition))
+        return this._promiseCache.get(() => stableStringify(definition))
       }
     }
     if (!this.disableStoreForQueries) {
@@ -1056,7 +1056,7 @@ client.query(Q('io.cozy.bills'))`)
             )
         : () => this.requestQuery(definition, linkOptions)
       const response = await this._promiseCache.exec(requestFn, () =>
-        stringify(definition)
+        stableStringify(definition)
       )
       if (this.disableStoreForQueries) {
         return response

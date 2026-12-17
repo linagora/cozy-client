@@ -1,4 +1,4 @@
-import { cancelable } from './utils'
+import { cancelable, stableStringify } from './utils'
 
 describe('cancelable', () => {
   const setup = () => {
@@ -41,5 +41,45 @@ describe('cancelable', () => {
       done()
     })
     wrapped.cancel()
+  })
+})
+
+describe('stableStringify', () => {
+  it('gives the same JSON whatever the order of the keys', () => {
+    const a = {
+      doctype: 'io.cozy.files',
+      selector: { dir_id: '1', trashed: false }
+    }
+    const b = {
+      selector: { trashed: false, dir_id: '1' },
+      doctype: 'io.cozy.files'
+    }
+
+    expect(stableStringify(a)).toBe(stableStringify(b))
+    expect(stableStringify(a)).toBe(
+      '{"doctype":"io.cozy.files","selector":{"dir_id":"1","trashed":false}}'
+    )
+  })
+
+  it('keeps the order of arrays and skips undefined values', () => {
+    expect(
+      stableStringify({
+        sort: [{ name: 'asc' }, { date: 'desc' }],
+        limit: undefined
+      })
+    ).toBe('{"sort":[{"name":"asc"},{"date":"desc"}]}')
+  })
+
+  it('serializes class instances and values with toJSON', () => {
+    class Definition {
+      constructor() {
+        this.id = 'abc'
+        this.date = new Date('2026-01-02T00:00:00.000Z')
+      }
+    }
+
+    expect(stableStringify(new Definition())).toBe(
+      '{"date":"2026-01-02T00:00:00.000Z","id":"abc"}'
+    )
   })
 })
