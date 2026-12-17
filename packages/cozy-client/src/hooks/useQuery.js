@@ -70,7 +70,9 @@ const useQuery = (queryDefinition, options) => {
       if (enabled === false) {
         return
       }
-      client.query(definition, options)
+      // A failure is read from the query state: the rejection has no other
+      // reader here, and would be reported as unhandled
+      Promise.resolve(client.query(definition, options)).catch(() => {})
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [as, enabled]
