@@ -1,19 +1,52 @@
 import add from 'date-fns/add'
 import sub from 'date-fns/sub'
 import formatDistanceToNowStrict from 'date-fns/formatDistanceToNowStrict'
-import fr from 'date-fns/locale/fr'
-import es from 'date-fns/locale/es'
-import de from 'date-fns/locale/de'
-import it from 'date-fns/locale/it'
-import ru from 'date-fns/locale/ru'
-import vi from 'date-fns/locale/vi'
 import { getLocalizer as localizerDocument } from './document/locales'
 import { getLocalizer as localizerCountry } from './country/locales'
 import { getDisplayName } from './contact'
 import get from 'lodash/get'
 import { isValidCountryCodeTranslation } from './country/countries'
 
-const DATE_FNS_LOCALES = { fr, es, de, it, ru, vi }
+// The languages of the document dictionaries, which write the sentence
+// around the duration
+const DURATION_LANGS = ['en', 'fr', 'es', 'de', 'it', 'ru', 'vi']
+const DURATION_UNITS = {
+  xSeconds: 'second',
+  xMinutes: 'minute',
+  xHours: 'hour',
+  xDays: 'day',
+  xMonths: 'month',
+  xYears: 'year'
+}
+
+/**
+ * Formats the duration from now to a date, rounded to its largest unit as
+ * date-fns' formatDistanceToNowStrict does ("3 months"). Its words come from
+ * Intl rather than from the locales of date-fns, which would weigh ~50 kB in
+ * every app.
+ *
+ * @param {string} date - Date
+ * @param {string} lang - Lang requested for the translation
+ * @returns {string}
+ */
+const formatDurationToNow = (date, lang) => {
+  const locale = DURATION_LANGS.includes(lang) ? lang : 'en'
+  try {
+    return formatDistanceToNowStrict(new Date(date), {
+      locale: {
+        formatDistance: (token, count) =>
+          new Intl.NumberFormat(locale, {
+            style: 'unit',
+            unit: DURATION_UNITS[token],
+            unitDisplay: 'long'
+          }).format(count)
+      }
+    })
+  } catch {
+    // Intl without units, as in Safari before 14.1
+    return formatDistanceToNowStrict(new Date(date))
+  }
+}
 
 /**
  * @typedef {import("../types").IOCozyFile} IOCozyFile
@@ -482,9 +515,7 @@ export const makeExpiredMessage = ({ lang }) => {
 export const makeExpiresInMessage = (expirationDate, { lang }) => {
   const t = localizerDocument(lang)
 
-  const distance = formatDistanceToNowStrict(new Date(expirationDate), {
-    locale: DATE_FNS_LOCALES[lang] // fallbacks to english if undefined
-  })
+  const distance = formatDurationToNow(expirationDate, lang)
 
   return t('Scan.expiration.expiresIn', { duration: distance })
 }
@@ -498,9 +529,7 @@ export const makeExpiresInMessage = (expirationDate, { lang }) => {
 export const makeExpirationDescription = (expirationDate, { lang }) => {
   const t = localizerDocument(lang)
 
-  const distance = formatDistanceToNowStrict(new Date(expirationDate), {
-    locale: DATE_FNS_LOCALES[lang] // fallbacks to english if undefined
-  })
+  const distance = formatDurationToNow(expirationDate, lang)
 
   return t('Scan.expiration.description', { duration: distance })
 }
