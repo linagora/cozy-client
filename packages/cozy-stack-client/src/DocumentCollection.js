@@ -2,10 +2,10 @@ import flag from 'cozy-flags'
 import { uri, attempt, sleep } from './utils'
 import uniq from 'lodash/uniq'
 import omit from 'lodash/omit'
+import omitBy from 'lodash/omitBy'
 import head from 'lodash/head'
 import merge from 'lodash/merge'
 import startsWith from 'lodash/startsWith'
-import qs from 'qs'
 import {
   MangoQueryOptions,
   MangoSelector,
@@ -719,10 +719,15 @@ The returned documents are paginated by the stack.
   async fetchChangesRaw(couchOptions) {
     const hasDocIds = couchOptions.doc_ids && couchOptions.doc_ids.length > 0
     const urlParams = `?${[
-      qs.stringify({
-        ...omit(couchOptions, ['doc_ids', 'includeDocs']),
-        include_docs: couchOptions.includeDocs
-      }),
+      querystring.encode(
+        omitBy(
+          {
+            ...omit(couchOptions, ['doc_ids', 'includeDocs']),
+            include_docs: couchOptions.includeDocs
+          },
+          value => value === undefined
+        )
+      ),
       hasDocIds && couchOptions.filter === undefined
         ? 'filter=_doc_ids'
         : undefined
