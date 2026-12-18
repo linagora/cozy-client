@@ -111,7 +111,7 @@ const triggers = {
    *
    * @param {import('../types').IOCozyTrigger} trigger io.cozy.triggers
    *
-   * @returns {String} Id for an io.cozy.accounts
+   * @returns {string|void} Id for an io.cozy.accounts
    */
   getAccountId: trigger => {
     const legacyData = trigger?.message?.Data

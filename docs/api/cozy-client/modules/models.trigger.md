@@ -37,7 +37,7 @@ Trigger states come from /jobs/triggers
 | Name | Type |
 | :------ | :------ |
 | `buildTriggerAttributes` | (`options`: { `account`: `IOCozyAccount` ; `cron`: `string` ; `folder`: `any` ; `konnector`: `IOCozyKonnector`  }) => `IOCozyTrigger` |
-| `getAccountId` | (`trigger`: `IOCozyTrigger`) => `string` |
+| `getAccountId` | (`trigger`: `IOCozyTrigger`) => `string` | `void` |
 | `getKonnector` | (`trigger`: `IOCozyTrigger`) => `string` | `void` |
 | `hasActionableError` | (`trigger`: `IOCozyTrigger`) => `boolean` |
 | `isKonnector` | (`trigger`: `any`) => `boolean` |
