@@ -9,7 +9,7 @@ export namespace triggers {
     function isKonnectorWorker(trigger: import("../types").IOCozyTrigger): boolean;
     function isKonnector(trigger: any): boolean;
     function getKonnector(trigger: import("../types").IOCozyTrigger): string | void;
-    function getAccountId(trigger: import("../types").IOCozyTrigger): string;
+    function getAccountId(trigger: import("../types").IOCozyTrigger): string | void;
     function isLatestErrorMuted(trigger: import("../types").IOCozyTrigger, account: import("../types").IOCozyAccount): boolean;
     function hasActionableError(trigger: import("../types").IOCozyTrigger): boolean;
     function buildTriggerAttributes({ account, cron, folder, konnector }: {
