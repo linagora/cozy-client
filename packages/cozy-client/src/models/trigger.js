@@ -75,6 +75,24 @@ const decodeLegacyData = data => {
   return {}
 }
 
+/**
+ * getAccountId - Returns the account id for a trigger
+ *
+ * @param {import('../types').IOCozyTrigger} trigger io.cozy.triggers
+ *
+ * @returns {string | undefined} Id for an io.cozy.accounts
+ */
+function getAccountId(trigger) {
+  const legacyData = trigger?.message?.Data
+
+  if (legacyData) {
+    const message = decodeLegacyData(legacyData)
+    return message.account
+  } else {
+    return trigger?.message?.account
+  }
+}
+
 const triggers = {
   /**
    * Returns whether the given trigger is associated to a konnector or not
@@ -106,23 +124,7 @@ const triggers = {
     }
   },
 
-  /**
-   * getAccountId - Returns the account id for a trigger
-   *
-   * @param {import('../types').IOCozyTrigger} trigger io.cozy.triggers
-   *
-   * @returns {string|void} Id for an io.cozy.accounts
-   */
-  getAccountId: trigger => {
-    const legacyData = trigger?.message?.Data
-
-    if (legacyData) {
-      const message = decodeLegacyData(legacyData)
-      return message.account
-    } else {
-      return trigger?.message?.account
-    }
-  },
+  getAccountId,
 
   /**
    * Checks if the triggers current error has been muted in the corresponding io.cozy.accounts
