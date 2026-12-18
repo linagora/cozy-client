@@ -37,8 +37,8 @@ Trigger states come from /jobs/triggers
 | Name | Type |
 | :------ | :------ |
 | `buildTriggerAttributes` | (`options`: { `account`: `IOCozyAccount` ; `cron`: `string` ; `folder`: `any` ; `konnector`: `IOCozyKonnector`  }) => `IOCozyTrigger` |
-| `getAccountId` | (`trigger`: `IOCozyTrigger`) => `string` | `void` |
-| `getKonnector` | (`trigger`: `IOCozyTrigger`) => `string` | `void` |
+| `getAccountId` | (`trigger`: `IOCozyTrigger`) => `string` |
+| `getKonnector` | (`trigger`: `IOCozyTrigger`) => `string` \| `void` |
 | `hasActionableError` | (`trigger`: `IOCozyTrigger`) => `boolean` |
 | `isKonnector` | (`trigger`: `any`) => `boolean` |
 | `isKonnectorWorker` | (`trigger`: `IOCozyTrigger`) => `boolean` |
@@ -46,4 +46,4 @@ Trigger states come from /jobs/triggers
 
 *Defined in*
 
-[packages/cozy-client/src/models/trigger.js:78](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/trigger.js#L78)
+[packages/cozy-client/src/models/trigger.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/trigger.js#L96)

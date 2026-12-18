@@ -72,7 +72,7 @@ Component.constructor
 
 | Name | Type |
 | :------ | :------ |
-| `children` | `Validator`<`ReactElementLike` | `ReactElementLike`\[]> |
+| `children` | `Validator`<`ReactElementLike` \| `ReactElementLike`\[]> |
 | `client` | `Validator`<`object`> |
 | `store` | `Requireable`<`InferProps`<{ `dispatch`: `Validator`<(...`args`: `any`\[]) => `any`> = PropTypes.func.isRequired; `getState`: `Validator`<(...`args`: `any`\[]) => `any`> = PropTypes.func.isRequired; `subscribe`: `Validator`<(...`args`: `any`\[]) => `any`> = PropTypes.func.isRequired }>> |
 
