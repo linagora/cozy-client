@@ -63,6 +63,18 @@ const triggerStates = {
 
 const DEFAULT_CRON = '0 0 0 * * 0' // Once a week, sunday at midnight
 
+const decodeLegacyData = data => {
+  try {
+    const parsed = JSON.parse(atob(data))
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed
+    }
+  } catch (e) {
+    // Malformed legacy data carries no account or konnector information
+  }
+  return {}
+}
+
 const triggers = {
   /**
    * Returns whether the given trigger is associated to a konnector or not
@@ -89,7 +101,7 @@ const triggers = {
       return trigger.message.konnector
     } else if (trigger.message && trigger.message.Data) {
       // Legacy triggers
-      const message = JSON.parse(atob(trigger.message.Data))
+      const message = decodeLegacyData(trigger.message.Data)
       return message.konnector
     }
   },
@@ -105,7 +117,7 @@ const triggers = {
     const legacyData = trigger?.message?.Data
 
     if (legacyData) {
-      const message = JSON.parse(atob(legacyData))
+      const message = decodeLegacyData(legacyData)
       return message.account
     } else {
       return trigger?.message?.account
