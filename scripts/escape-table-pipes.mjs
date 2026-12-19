@@ -70,7 +70,7 @@ const escapeTableRows = contents => {
         fenceMatch &&
         fenceMatch[1][0] === fence[0] &&
         fenceMatch[1].length >= fence.length &&
-        lines[i].slice(fenceMatch.index + fenceMatch[1].length).trim() === ''
+        lines[i].slice(fenceMatch.index + fenceMatch[0].length).trim() === ''
       ) {
         fence = null
       }
