@@ -114,6 +114,21 @@ describe('trigger model', () => {
     it('should work with clisk triggers', () => {
       expect(triggerModel.getKonnector(cliskTrigger)).toBe('orangemobile')
     })
+
+    it('should tolerate malformed legacy message.Data', () => {
+      const badData = [
+        '%%%',
+        btoa('not json'),
+        btoa('null'),
+        btoa('42'),
+        btoa('[1,2]')
+      ]
+      for (const Data of badData) {
+        const legacy = { worker: 'konnector', message: { Data } }
+        expect(triggerModel.getKonnector(legacy)).toBe(undefined)
+        expect(triggerModel.getAccountId(legacy)).toBe(undefined)
+      }
+    })
   })
 
   describe('getAccountId', () => {
