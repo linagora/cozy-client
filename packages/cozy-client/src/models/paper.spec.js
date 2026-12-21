@@ -1,5 +1,14 @@
+import add from 'date-fns/add'
+import formatDistanceToNowStrict from 'date-fns/formatDistanceToNowStrict'
+import deLocale from 'date-fns/locale/de'
+import esLocale from 'date-fns/locale/es'
+import frLocale from 'date-fns/locale/fr'
+import itLocale from 'date-fns/locale/it'
+import ruLocale from 'date-fns/locale/ru'
+import viLocale from 'date-fns/locale/vi'
 import MockDate from 'mockdate'
 
+import { getLocalizer } from './document/locales'
 import * as paperModel from './paper'
 
 /**
@@ -350,5 +359,62 @@ describe('Expiration', () => {
 
       expect(res).toBe(false)
     })
+  })
+})
+
+describe('expiration messages', () => {
+  const locales = {
+    fr: frLocale,
+    es: esLocale,
+    de: deLocale,
+    it: itLocale,
+    ru: ruLocale,
+    vi: viLocale
+  }
+
+  beforeEach(() => {
+    MockDate.set('2024-01-01T00:00:00.000Z')
+  })
+
+  afterEach(() => {
+    MockDate.reset()
+  })
+
+  it('words the duration as the whole date-fns locales do', () => {
+    const durations = [
+      { seconds: 30 },
+      { minutes: 1 },
+      { minutes: 45 },
+      { hours: 1 },
+      { hours: 21 },
+      { days: 1 },
+      { days: 2 },
+      { days: 5 },
+      { days: 21 },
+      { months: 1 },
+      { months: 3 },
+      { months: 11 },
+      { years: 1 },
+      { years: 2 },
+      { years: 5 },
+      { years: 21 }
+    ]
+
+    for (const lang of ['en', 'nl', ...Object.keys(locales)]) {
+      const t = getLocalizer(lang)
+      for (const duration of durations) {
+        const expirationDate = add(new Date(), duration).toISOString()
+        const expected = formatDistanceToNowStrict(new Date(expirationDate), {
+          locale: locales[lang]
+        })
+
+        expect(paperModel.makeExpiresInMessage(expirationDate, { lang })).toBe(
+          t('Scan.expiration.expiresIn', { duration: expected })
+        )
+        expect(
+          paperModel.makeExpirationDescription(expirationDate, { lang })
+        ).toBe(t('Scan.expiration.description', { duration: expected }))
+      }
+    }
   })
 })

@@ -12,7 +12,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:19](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L19)
+[packages/cozy-client/src/models/paper.js:29](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L29)
 
 ***
 
@@ -22,7 +22,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:287](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L287)
+[packages/cozy-client/src/models/paper.js:297](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L297)
 
 ## Variables
 
@@ -32,7 +32,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:58](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L58)
+[packages/cozy-client/src/models/paper.js:68](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L68)
 
 ***
 
@@ -42,7 +42,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:32](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L32)
+[packages/cozy-client/src/models/paper.js:42](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L42)
 
 ***
 
@@ -52,7 +52,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:45](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L45)
+[packages/cozy-client/src/models/paper.js:55](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L55)
 
 ***
 
@@ -62,7 +62,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:57](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L57)
+[packages/cozy-client/src/models/paper.js:67](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L67)
 
 ## Functions
 
@@ -86,7 +86,7 @@ Expiration date
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:133](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L133)
+[packages/cozy-client/src/models/paper.js:143](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L143)
 
 ***
 
@@ -110,7 +110,7 @@ Expiration notice date
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:169](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L169)
+[packages/cozy-client/src/models/paper.js:179](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L179)
 
 ***
 
@@ -134,7 +134,7 @@ Expiration notice link
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:188](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L188)
+[packages/cozy-client/src/models/paper.js:198](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L198)
 
 ***
 
@@ -156,7 +156,7 @@ Formatted and translated value of an array of contact
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:459](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L459)
+[packages/cozy-client/src/models/paper.js:469](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L469)
 
 ***
 
@@ -181,7 +181,7 @@ Formatted and translated value for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:337](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L337)
+[packages/cozy-client/src/models/paper.js:347](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L347)
 
 ***
 
@@ -207,7 +207,7 @@ Formatted and translated value for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:380](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L380)
+[packages/cozy-client/src/models/paper.js:390](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L390)
 
 ***
 
@@ -231,7 +231,7 @@ Formatted and translated value for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:256](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L256)
+[packages/cozy-client/src/models/paper.js:266](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L266)
 
 ***
 
@@ -256,7 +256,7 @@ Formatted and translated value for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:434](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L434)
+[packages/cozy-client/src/models/paper.js:444](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L444)
 
 ***
 
@@ -280,7 +280,7 @@ The type of the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:295](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L295)
+[packages/cozy-client/src/models/paper.js:305](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L305)
 
 ***
 
@@ -303,7 +303,7 @@ Translated name for contact
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:449](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L449)
+[packages/cozy-client/src/models/paper.js:459](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L459)
 
 ***
 
@@ -327,7 +327,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:324](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L324)
+[packages/cozy-client/src/models/paper.js:334](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L334)
 
 ***
 
@@ -352,7 +352,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:357](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L357)
+[packages/cozy-client/src/models/paper.js:367](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L367)
 
 ***
 
@@ -376,7 +376,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:421](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L421)
+[packages/cozy-client/src/models/paper.js:431](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L431)
 
 ***
 
@@ -398,7 +398,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:200](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L200)
+[packages/cozy-client/src/models/paper.js:210](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L210)
 
 ***
 
@@ -420,7 +420,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:115](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L115)
+[packages/cozy-client/src/models/paper.js:125](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L125)
 
 ***
 
@@ -442,7 +442,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:212](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L212)
+[packages/cozy-client/src/models/paper.js:222](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L222)
 
 ***
 
@@ -462,7 +462,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:512](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L512)
+[packages/cozy-client/src/models/paper.js:522](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L522)
 
 ***
 
@@ -484,7 +484,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:498](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L498)
+[packages/cozy-client/src/models/paper.js:508](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L508)
 
 ***
 
@@ -505,7 +505,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:470](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L470)
+[packages/cozy-client/src/models/paper.js:480](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L480)
 
 ***
 
@@ -527,7 +527,7 @@ Translated name for the metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:482](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L482)
+[packages/cozy-client/src/models/paper.js:492](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L492)
 
 ***
 
@@ -557,4 +557,4 @@ displayable metadata
 
 *Defined in*
 
-[packages/cozy-client/src/models/paper.js:231](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L231)
+[packages/cozy-client/src/models/paper.js:241](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/paper.js#L241)

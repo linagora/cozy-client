@@ -1,19 +1,29 @@
 import add from 'date-fns/add'
 import sub from 'date-fns/sub'
 import formatDistanceToNowStrict from 'date-fns/formatDistanceToNowStrict'
-import fr from 'date-fns/locale/fr'
-import es from 'date-fns/locale/es'
-import de from 'date-fns/locale/de'
-import it from 'date-fns/locale/it'
-import ru from 'date-fns/locale/ru'
-import vi from 'date-fns/locale/vi'
+import frFormatDistance from 'date-fns/locale/fr/_lib/formatDistance'
+import esFormatDistance from 'date-fns/locale/es/_lib/formatDistance'
+import deFormatDistance from 'date-fns/locale/de/_lib/formatDistance'
+import itFormatDistance from 'date-fns/locale/it/_lib/formatDistance'
+import ruFormatDistance from 'date-fns/locale/ru/_lib/formatDistance'
+import viFormatDistance from 'date-fns/locale/vi/_lib/formatDistance'
 import { getLocalizer as localizerDocument } from './document/locales'
 import { getLocalizer as localizerCountry } from './country/locales'
 import { getDisplayName } from './contact'
 import get from 'lodash/get'
 import { isValidCountryCodeTranslation } from './country/countries'
 
-const DATE_FNS_LOCALES = { fr, es, de, it, ru, vi }
+// formatDistanceToNowStrict only reads the formatDistance function of a
+// locale: imported alone, rather than with the whole locales, it keeps the
+// same words without adding ~50 kB to every app
+const DATE_FNS_LOCALES = {
+  fr: { formatDistance: frFormatDistance },
+  es: { formatDistance: esFormatDistance },
+  de: { formatDistance: deFormatDistance },
+  it: { formatDistance: itFormatDistance },
+  ru: { formatDistance: ruFormatDistance },
+  vi: { formatDistance: viFormatDistance }
+}
 
 /**
  * @typedef {import("../types").IOCozyFile} IOCozyFile
