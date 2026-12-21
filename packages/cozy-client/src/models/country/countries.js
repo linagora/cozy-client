@@ -1,7 +1,34 @@
 // https://gist.github.com/incredimike/1469814
 
-import { getLocalizer } from './locales'
 import logger from '../../logger'
+
+// The paper labels exist in these languages only, so a country is named
+// in English for any other language, as the labels around it are.
+const COUNTRY_NAME_LANGS = ['en', 'fr', 'es', 'de', 'it', 'ru', 'vi']
+const countryNamesByLang = {}
+
+/**
+ * Name a country with the names the browser knows
+ *
+ * @param {string} code2 - ISO 3166-1 alpha-2 code, in upper case
+ * @param {string} [lang] - Language of the name
+ * @returns {string} - Name of the country, or its code where the browser cannot name countries
+ */
+const getCountryName = (code2, lang) => {
+  // The ES2015 types this package is checked with lack Intl.DisplayNames
+  const DisplayNames =
+    typeof Intl === 'undefined'
+      ? undefined
+      : /** @type {any} */ (Intl).DisplayNames
+  if (typeof DisplayNames !== 'function') {
+    return code2
+  }
+  const locale = COUNTRY_NAME_LANGS.includes(lang) ? lang : 'en'
+  if (!countryNamesByLang[locale]) {
+    countryNamesByLang[locale] = new DisplayNames([locale], { type: 'region' })
+  }
+  return countryNamesByLang[locale].of(code2)
+}
 
 /**
  * List of countries with their ISO codes
@@ -262,13 +289,12 @@ export const COUNTRIES_ISO = [
 /**
  * Check if a country code translation is valid
  *
- * @param {string} lang - Language of country names
+ * @param {string} lang - Language of country names, every country having a name in every language
  * @param {string} val - Country code
  * @returns {boolean} - True if the translation is valid, false otherwise
  */
 export const isValidCountryCodeTranslation = (lang, val) => {
-  const { polyglot } = getLocalizer(lang)
-  return isCountryCodeAlpha2(val) && polyglot.has(`countries.${val}`)
+  return isCountryCodeAlpha2(val) && val === val.toUpperCase()
 }
 
 /**
@@ -314,13 +340,11 @@ export const checkCountryCode = code => {
  * @returns {import('../../types').Country[]} - List of countries
  */
 export const getAllCountries = lang => {
-  const { t } = getLocalizer(lang)
-
   return COUNTRIES_ISO.map(country => ({
     code2: country.code2,
     code3: country.code3,
     number: country.number,
-    name: t(`countries.${country.code2}`)
+    name: getCountryName(country.code2, lang)
   }))
 }
 
@@ -351,14 +375,14 @@ const findCountryByISOCode = code => item => {
  * @returns {string|null} - Country name or null if not found
  */
 export const getCountryNameByCodeISO = (code, { lang } = { lang: 'en' }) => {
-  const country = getAllCountries(lang).find(findCountryByISOCode(code))
+  const country = COUNTRIES_ISO.find(findCountryByISOCode(code))
 
   if (!country) {
     logger.warn(`Country with code ${code} not found`)
     return null
   }
 
-  return country.name
+  return getCountryName(country.code2, lang)
 }
 
 /**

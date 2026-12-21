@@ -5,7 +5,8 @@ import {
   getCountryNameByCodeISO,
   getEmojiByCountry,
   isCountryCodeAlpha2,
-  isCountryCodeAlpha3
+  isCountryCodeAlpha3,
+  isValidCountryCodeTranslation
 } from './countries'
 import logger from '../../logger'
 
@@ -33,9 +34,22 @@ describe('getCountryNameByCodeISO', () => {
     expect(getCountryNameByCodeISO('FRA')).toBe('France')
     expect(getCountryNameByCodeISO('fra')).toBe('France')
     expect(getCountryNameByCodeISO('250')).toBe('France')
-    expect(getCountryNameByCodeISO('us', { lang: 'fr' })).toBe(
-      "États-Unis d'Amérique"
-    )
+    expect(getCountryNameByCodeISO('us', { lang: 'fr' })).toBe('États-Unis')
+  })
+
+  it('should name the country in English for the languages without paper labels', () => {
+    expect(getCountryNameByCodeISO('DE', { lang: 'nl' })).toBe('Germany')
+    expect(getCountryNameByCodeISO('DE', {})).toBe('Germany')
+  })
+
+  it('should return the country code where the browser cannot name countries', () => {
+    const DisplayNames = Intl.DisplayNames
+    delete Intl.DisplayNames
+    try {
+      expect(getCountryNameByCodeISO('fra', { lang: 'fr' })).toBe('FR')
+    } finally {
+      Intl.DisplayNames = DisplayNames
+    }
   })
 
   it('should return null for invalid country codes', () => {
@@ -62,7 +76,7 @@ describe('getAllCountries', () => {
           code2: 'US',
           code3: 'USA',
           number: '840',
-          name: 'United States of America'
+          name: 'United States'
         }
       ])
     )
@@ -82,7 +96,7 @@ describe('getAllCountries', () => {
           code2: 'US',
           code3: 'USA',
           number: '840',
-          name: "États-Unis d'Amérique"
+          name: 'États-Unis'
         }
       ])
     )
@@ -93,14 +107,14 @@ describe('getAllCountryNames', () => {
   it('should return array of country names', () => {
     const countryNames = getAllCountryNames()
     expect(countryNames).toEqual(
-      expect.arrayContaining(['Andorra', 'United States of America'])
+      expect.arrayContaining(['Andorra', 'United States'])
     )
   })
 
   it('should return array of country names in spécific lang', () => {
     const countryNames = getAllCountryNames('fr')
     expect(countryNames).toEqual(
-      expect.arrayContaining(['Andorre', "États-Unis d'Amérique"])
+      expect.arrayContaining(['Andorre', 'États-Unis'])
     )
   })
 })
@@ -178,5 +192,19 @@ describe('isCountryCodeAlpha2', () => {
     expect(isCountryCodeAlpha2('')).toBe(false)
     expect(isCountryCodeAlpha2('AA')).toBe(false)
     expect(isCountryCodeAlpha2('FRA')).toBe(false)
+  })
+})
+
+describe('isValidCountryCodeTranslation', () => {
+  it('should return true for upper case alpha-2 country codes', () => {
+    expect(isValidCountryCodeTranslation('fr', 'FR')).toBe(true)
+    expect(isValidCountryCodeTranslation('nl', 'US')).toBe(true)
+  })
+
+  it('should return false for other values', () => {
+    expect(isValidCountryCodeTranslation('fr', 'fr')).toBe(false)
+    expect(isValidCountryCodeTranslation('fr', 'FRA')).toBe(false)
+    expect(isValidCountryCodeTranslation('fr', 'AA')).toBe(false)
+    expect(isValidCountryCodeTranslation('fr', undefined)).toBe(false)
   })
 })
