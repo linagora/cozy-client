@@ -846,55 +846,6 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
- * @typedef {object} DACCMeasure
- * See https://github.com/cozy/DACC
- *
- * @property {string} measureName - It must match an existing measure name on the DACC server
- * @property {string} startDate - Start of the aggregation period. Should be in YYYY-MM-DD format
- * @property {number} value - The measured value on the aggregation period
- * @property {string} createdBy - The slug of the app creating the measure
- * @property {object} group1 - Should be a {key: value} where the key is set in the measure definition.
- * @property {object} group2 - Should be a {key: value} where the key is set in the measure definition.
- * @property {object} group3 - Should be a {key: value} where the key is set in the measure definition.
- */
-
-/**
- * @typedef {object} DACCAggregatesParams
- * See https://github.com/cozy/DACC
- *
- * @property {string} measureName - It must match an existing measure name on the DACC server
- * @property {string} startDate - Start of the aggregation period. Should be in YYYY-MM-DD format
- * @property {string} endDate - End of the aggregation period. Should be in YYYY-MM-DD format
- */
-
-/**
- * @typedef {Array<DACCAggregate>} DACCAggregatesResponse
- * See https://github.com/cozy/DACC
- */
-
-/**
- * @typedef {object} DACCAggregate
- * See https://github.com/cozy/DACC
- *
- * @property {string} measureName - The name of the measures aggregate
- * @property {string} startDate - The aggregation start date
- * @property {number} sum - The aggregate sum
- * @property {number} count - The aggregate count
- * @property {number} countNotZero - The aggregate count of values different from zero
- * @property {number} avg - The aggregate average
- * @property {number} min - The aggregate min
- * @property {number} max - The aggregate max
- * @property {number} std - The aggregate standard deviation
- *
- */
-
-/**
- * @typedef {object} Coordinates
- * @property {number} lat - The latitude, in decimal degrees
- * @property {number} lon - The longitude, in decimal degrees
- */
-
-/**
  * Receives the URL to present to the user as a parameter, and should return a promise that resolves with the URL the user was redirected to after accepting the permissions.
  *
  * @callback OpenURLCallback
