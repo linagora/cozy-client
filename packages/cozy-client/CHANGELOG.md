@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [63.0.2](https://github.com/linagora/cozy-client/compare/v63.0.1...v63.0.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **cozy-client:** Pin node-polyglot to 2.6.0 ([c5c0856](https://github.com/linagora/cozy-client/commit/c5c0856e988ef833e094011a9a032133be22bab9))
+
+
+
+
+
 ## [63.0.1](https://github.com/linagora/cozy-client/compare/v63.0.0...v63.0.1) (2026-12-16)
 
 **Note:** Version bump only for package cozy-client
