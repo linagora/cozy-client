@@ -3,16 +3,20 @@ const path = require('path')
 const distDir = path.join(__dirname, '..', 'dist')
 const queriesModule = require(path.join(distDir, 'store', 'queries.js'))
 const dsl = require(path.join(distDir, 'queries', 'dsl.js'))
-const {
-  defaultPerformanceApi
-} = require(path.join(distDir, 'performances', 'defaultPerformanceApi.js'))
+const { defaultPerformanceApi } = require(path.join(
+  distDir,
+  'performances',
+  'defaultPerformanceApi.js'
+))
 
-const siftPath = require.resolve('sift', { paths: [path.join(__dirname, '..')] })
+const siftPath = require.resolve('sift', {
+  paths: [path.join(__dirname, '..')]
+})
 const siftModule = require(siftPath)
 const sift = siftModule.default || siftModule
 
 const queries = queriesModule.default
-const { receiveQueryResult, updateData } = queriesModule
+const { receiveQueryResult, updateData, getQueryFromSlice } = queriesModule
 const { Q } = dsl
 
 const DOCTYPE = 'io.cozy.files'
@@ -78,6 +82,21 @@ const makeGetByIdHeavyState = () => {
   return state
 }
 
+const makeDirectoryQuery = (dirId, children) => ({
+  ...makeQueryState(`${DOCTYPE}/${dirId}`, Q(DOCTYPE).getById(dirId), [dirId]),
+  included: children.map(doc => ({ _id: doc._id, _type: DOCTYPE }))
+})
+
+const makeDirectory = dirId => ({
+  _id: dirId,
+  id: dirId,
+  _type: DOCTYPE,
+  _rev: '1-a',
+  type: 'directory',
+  name: dirId,
+  dir_id: 'io.cozy.files.root-dir'
+})
+
 const getSpecs = () => {
   const { docs, documents } = makeFilesFixture(N_DOCS)
 
@@ -111,6 +130,24 @@ const getSpecs = () => {
   })
   const selectorQuery = makeQueryState('selector_bench', selectorDefinition, [])
 
+  const directoryState = {
+    ...heavyState,
+    'io.cozy.files/dir_7': makeDirectoryQuery(
+      'dir_7',
+      docs.filter(doc => doc.dir_id === 'dir_7')
+    )
+  }
+  const directoryDocuments = {
+    [DOCTYPE]: { ...documents[DOCTYPE], dir_7: makeDirectory('dir_7') }
+  }
+
+  const bigDirectoryQueries = {
+    'io.cozy.files/big_dir': makeDirectoryQuery('big_dir', docs)
+  }
+  const bigDirectoryDocuments = {
+    [DOCTYPE]: { ...documents[DOCTYPE], big_dir: makeDirectory('big_dir') }
+  }
+
   const siftSelector = sift({
     class: 'text',
     dir_id: 'dir_7',
@@ -127,7 +164,13 @@ const getSpecs = () => {
       runs: 5,
       regressionThresholdPct: 25,
       run: () => {
-        queries(defaultPerformanceApi, heavyState, receiveAction, documents, true)
+        queries(
+          defaultPerformanceApi,
+          heavyState,
+          receiveAction,
+          documents,
+          true
+        )
       }
     },
     {
@@ -145,6 +188,40 @@ const getSpecs = () => {
           mixedAction,
           mixedDocuments,
           true
+        )
+      }
+    },
+    {
+      name: 'store-queries:receiveQueryResult-directory-children',
+      description:
+        'queries() reducer applying a RECEIVE_QUERY_RESULT of 10k io.cozy.files ' +
+        'against the getById-heavy store plus a directory query that keeps ' +
+        'its 200 children in included',
+      warmup: 1,
+      runs: 5,
+      regressionThresholdPct: 25,
+      run: () => {
+        queries(
+          defaultPerformanceApi,
+          directoryState,
+          receiveAction,
+          directoryDocuments,
+          true
+        )
+      }
+    },
+    {
+      name: 'store-queries:getQueryFromSlice-directory-10k-children',
+      description:
+        'getQueryFromSlice() resolving the 10k included children of a ' +
+        'directory query from the documents slice (run on every useQuery render)',
+      warmup: 3,
+      runs: 15,
+      run: () => {
+        getQueryFromSlice(
+          bigDirectoryQueries,
+          'io.cozy.files/big_dir',
+          bigDirectoryDocuments
         )
       }
     },
