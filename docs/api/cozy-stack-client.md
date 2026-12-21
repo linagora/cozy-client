@@ -856,7 +856,7 @@ files associated to a specific document
 * [FileCollection](#FileCollection)
     * [new FileCollection(doctype, stackClient, [options])](#new_FileCollection_new)
     * [.forceFileDownload](#FileCollection+forceFileDownload)
-    * [.get(id)](#FileCollection+get) ⇒ <code>Object</code>
+    * [.get(id, [options])](#FileCollection+get) ⇒ <code>Promise.&lt;{data, included, links, next, bookmark}&gt;</code>
     * [.getAll(ids)](#FileCollection+getAll) ⇒ <code>Promise.&lt;{data, meta, execution\_stats}&gt;</code>
     * [.find(selector, options)](#FileCollection+find) ⇒ <code>Promise.&lt;{data, meta, skip, next, bookmark, execution\_stats}&gt;</code>
     * [.search(q, [options])](#FileCollection+search) ⇒ <code>Promise.&lt;{data: Array.&lt;object&gt;, next: boolean, cursor: (string\|null)}&gt;</code>
@@ -917,15 +917,21 @@ Force a file download from the given href
 
 <a name="FileCollection+get"></a>
 
-### fileCollection.get(id) ⇒ <code>Object</code>
-Fetches the file's data
+### fileCollection.get(id, [options]) ⇒ <code>Promise.&lt;{data, included, links, next, bookmark}&gt;</code>
+Fetches the file's data. For a directory, `included` lists a page of its
+children; `next` and `bookmark` give the cursor of the next page.
 
 **Kind**: instance method of [<code>FileCollection</code>](#FileCollection)  
-**Returns**: <code>Object</code> - Information about the file or folder and it's descendents  
+**Returns**: <code>Promise.&lt;{data, included, links, next, bookmark}&gt;</code> - Information about the file or folder and its descendants; `next` tells whether there is a next page of children and `bookmark` is its cursor  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | id | <code>string</code> | File id |
+| [options] | <code>object</code> | Pagination options, usually a query definition |
+| [options.limit] | <code>number</code> \| <code>null</code> | Number of children per page |
+| [options.skip] | <code>number</code> \| <code>null</code> | Number of children to skip |
+| [options.bookmark] | <code>string</code> \| <code>null</code> | Cursor of the page to fetch, as returned in `bookmark` |
+| [options.cursor] | [<code>CouchDBViewCursor</code>](#CouchDBViewCursor) \| <code>null</code> | Cursor of the page to fetch |
 
 <a name="FileCollection+getAll"></a>
 

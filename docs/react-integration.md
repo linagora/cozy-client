@@ -325,6 +325,43 @@ function MyParentComponent(props) {
 
 You subscribe to changes for an entire doctype using `RealTimeQueries`, and as long as that component is rendered all documents from the given doctype in your queries will automatically stay up to date.
 
+### 2.f Listing the content of a directory
+
+The stack returns the children of a directory in the `included` part of
+`GET /files/:id`, one page at a time (30 children by default). A `getById`
+query on a directory keeps these children: `useQuery` returns them in
+`included`, read from the store, and `fetchMore` fetches the next page while
+`hasMore` is true. It works the same for a shared drive with `sharingById()`.
+
+```jsx
+import { useQuery, Q } from 'cozy-client'
+
+function Folder({ folderId }) {
+  const { data: folder, included: children, hasMore, fetchMore } = useQuery(
+    Q('io.cozy.files').getById(folderId).limitBy(100),
+    { as: `io.cozy.files/${folderId}`, singleDocData: true }
+  )
+  return <>
+    <h1>{folder?.name}</h1>
+    <ul>{children?.map(child => <li key={child._id}>{child.name}</li>)}</ul>
+    {hasMore && <button onClick={fetchMore}>More</button>}
+  </>
+}
+```
+
+- `limitBy()` sets the page size (`page[limit]`).
+- With `RealTimeQueries` on `io.cozy.files`, an update of a child shows in
+  `included`. A child created in or moved into the directory is appended at the
+  end, whatever the order of the stack, and a child deleted or moved out is
+  removed.
+- Re-running the query (or a background fetch) replaces `included` with the
+  first page.
+- The children are not hydrated: use `client.hydrateDocuments()` if you need
+  their relationships.
+- `included` is not available offline: `CozyPouchLink` answers a `getById` with
+  the document only. Query the children with `Q('io.cozy.files').where({ dir_id })`
+  there.
+
 ### 3. Mutating data
 
 The simplest way is to use the hook `useClient` to get the CozyClient instance you gave to the `<CozyProvider />` upper.
