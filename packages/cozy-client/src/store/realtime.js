@@ -1,3 +1,4 @@
+import omit from 'lodash/omit'
 import { Mutations } from '../queries/dsl'
 import { DOCTYPE_FILES } from '../const'
 import { receiveMutationResult } from './mutations'
@@ -56,6 +57,67 @@ const isOlderThanStoredDoc = (doc, storedDoc) => {
   return storedGenerations.some(
     storedGeneration => generation < storedGeneration
   )
+}
+
+const NON_ATTRIBUTE_FIELDS = [
+  '_id',
+  '_rev',
+  '_type',
+  'id',
+  'attributes',
+  'meta',
+  'relationships',
+  'links'
+]
+
+/**
+ * Updates the JSON:API fields of the stored document with a realtime document
+ *
+ * The realtime sends the CouchDB document, while a document fetched through
+ * JSON:API also keeps its `attributes`, its revision in `meta.rev` and the
+ * links of its relationships. Some collections send them back on save, like
+ * the instance settings: once stale, the stack answers a conflict or reverts
+ * the realtime change.
+ *
+ * @param {Object<string, any>} doc - Realtime document
+ * @param {Object<string, any>} storedDoc - Document in the store
+ * @returns {Object<string, any>} realtime document with the
+ * JSON:API fields of the stored document, up to date
+ */
+const alignWithStoredDoc = (doc, storedDoc) => {
+  const aligned = { ...doc }
+  // A CouchDB document may have its own `meta` or `attributes` field
+  if (storedDoc.meta && !doc.meta && doc._rev) {
+    aligned.meta = { ...storedDoc.meta, rev: doc._rev }
+  }
+  if (storedDoc.attributes && !doc.attributes) {
+    aligned.attributes = {
+      ...storedDoc.attributes,
+      ...omit(doc, NON_ATTRIBUTE_FIELDS)
+    }
+  }
+  if (storedDoc.relationships && doc.relationships) {
+    aligned.relationships = { ...doc.relationships }
+    for (const name of Object.keys(doc.relationships)) {
+      const storedLinks = storedDoc.relationships[name]?.links
+      if (storedLinks && !doc.relationships[name].links) {
+        aligned.relationships[name] = {
+          ...doc.relationships[name],
+          links: storedLinks
+        }
+      }
+    }
+  }
+  if (doc._type === DOCTYPE_FILES && doc.dir_id) {
+    const storedParent = storedDoc.relationships?.parent
+    if (storedParent && storedParent.data?.id !== doc.dir_id) {
+      aligned.relationships = {
+        ...aligned.relationships,
+        parent: { data: { id: doc.dir_id, type: DOCTYPE_FILES } }
+      }
+    }
+  }
+  return aligned
 }
 
 /**
@@ -123,8 +185,16 @@ const dispatchUpsert = async (
   })
   // Read after the enhancement, which can wait for the network
   const storedDoc = client.getDocumentFromState(doctype, enhancedDoc.id)
-  if (storedDoc && isOlderThanStoredDoc(enhancedDoc, storedDoc)) return
-  dispatchChange(client, enhancedDoc, mutationDefinitionCreator)
+  if (!storedDoc) {
+    dispatchChange(client, enhancedDoc, mutationDefinitionCreator)
+    return
+  }
+  if (isOlderThanStoredDoc(enhancedDoc, storedDoc)) return
+  dispatchChange(
+    client,
+    alignWithStoredDoc(enhancedDoc, storedDoc),
+    mutationDefinitionCreator
+  )
 }
 
 /**
@@ -137,7 +207,8 @@ const dispatchUpsert = async (
  * Dispatches a create action for a document to update CozyClient store from realtime callbacks.
  *
  * The event is ignored when the store already has a later revision of the
- * document.
+ * document. The JSON:API fields of the stored document (`attributes`,
+ * `meta.rev`, relationships) are updated along with the CouchDB fields.
  *
  * @param {object} client - CozyClient instance
  * @param {import("../types").Doctype} doctype - Doctype of the document to create
@@ -163,7 +234,8 @@ export const dispatchCreate = async (
  * Dispatches a update action for a document to update CozyClient store from realtime callbacks.
  *
  * The event is ignored when the store already has a later revision of the
- * document.
+ * document. The JSON:API fields of the stored document (`attributes`,
+ * `meta.rev`, relationships) are updated along with the CouchDB fields.
  *
  * @param {object} client - CozyClient instance
  * @param {import("../types").Doctype} doctype - Doctype of the document to create
