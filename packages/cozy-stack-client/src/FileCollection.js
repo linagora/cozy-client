@@ -303,13 +303,32 @@ class FileCollection extends DocumentCollection {
   }
 
   /**
-   * Fetches the file's data
+   * Fetches the file's data. For a directory, `included` lists a page of its
+   * children; `next` and `bookmark` give the cursor of the next page.
    *
    * @param {string} id File id
-   * @returns {{data, included}} Information about the file or folder and it's descendents
+   * @param {object} [options] - Pagination options, usually a query definition
+   * @param {number|null} [options.limit] - Number of children per page
+   * @param {number|null} [options.skip] - Number of children to skip
+   * @param {string|null} [options.bookmark] - Cursor of the page to fetch, as returned in `bookmark`
+   * @param {CouchDBViewCursor|null} [options.cursor] - Cursor of the page to fetch
+   * @returns {Promise<{data, included, links, next, bookmark}>} Information about the file or folder and its descendants; `next` tells whether there is a next page of children and `bookmark` is its cursor
    */
-  get(id) {
-    return this.statById(id)
+  async get(id, { limit, skip, bookmark, cursor } = {}) {
+    const resp = await this.statById(id, {
+      'page[limit]': limit,
+      'page[skip]': skip,
+      'page[cursor]': bookmark || cursor
+    })
+    const nextLink = get(resp, 'links.next', '')
+    const nextCursor = nextLink
+      ? new URL(nextLink, 'http://stack').searchParams.get('page[cursor]')
+      : null
+    return {
+      ...resp,
+      next: !!nextLink,
+      bookmark: nextCursor
+    }
   }
 
   /**

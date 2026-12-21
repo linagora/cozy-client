@@ -233,6 +233,71 @@ describe('FileCollection', () => {
     })
   })
 
+  describe('get', () => {
+    const NEXT_CURSOR = '["42","file","bill.pdf"]'
+    const PAGINATED_DIRECTORY_RESPONSE = {
+      ...STAT_DIRECTORY_WITH_CHILD_RESPONSE,
+      links: {
+        next: `/files/42?page%5Bcursor%5D=${encodeURIComponent(
+          NEXT_CURSOR
+        )}&page%5Blimit%5D=30`
+      }
+    }
+
+    afterEach(() => {
+      client.fetchJSON.mockReset()
+    })
+
+    it('should not send pagination parameters by default', async () => {
+      client.fetchJSON.mockResolvedValue(STAT_BY_ID_RESPONSE)
+      await collection.get('42')
+      expect(client.fetchJSON).toHaveBeenCalledWith('GET', '/files/42')
+    })
+
+    it('should forward the limit and the bookmark of a query as page parameters', async () => {
+      client.fetchJSON.mockResolvedValue(STAT_BY_ID_RESPONSE)
+      await collection.get('42', { limit: 100, bookmark: NEXT_CURSOR })
+      expect(client.fetchJSON).toHaveBeenCalledWith(
+        'GET',
+        `/files/42?page[limit]=100&page[cursor]=${encodeURIComponent(
+          NEXT_CURSOR
+        )}`
+      )
+    })
+
+    it('should return the cursor of the next page of children as bookmark', async () => {
+      client.fetchJSON.mockResolvedValue(PAGINATED_DIRECTORY_RESPONSE)
+      const resp = await collection.get('42')
+      expect(resp.next).toBe(true)
+      expect(resp.bookmark).toBe(NEXT_CURSOR)
+      expect(resp.included).toEqual([
+        expect.objectContaining({ _id: 'child-id', _type: 'io.cozy.files' })
+      ])
+    })
+
+    it('should say there is no next page on the last page', async () => {
+      client.fetchJSON.mockResolvedValue(STAT_DIRECTORY_WITH_CHILD_RESPONSE)
+      const resp = await collection.get('42')
+      expect(resp.next).toBe(false)
+      expect(resp.bookmark).toBe(null)
+    })
+
+    it('should paginate the children of a shared drive directory', async () => {
+      const driveCollection = new FileCollection('io.cozy.files', client, {
+        driveId: 'drive-id'
+      })
+      client.fetchJSON.mockResolvedValue(PAGINATED_DIRECTORY_RESPONSE)
+      const resp = await driveCollection.get('42', { bookmark: NEXT_CURSOR })
+      expect(client.fetchJSON).toHaveBeenCalledWith(
+        'GET',
+        `/sharings/drives/drive-id/42?page[cursor]=${encodeURIComponent(
+          NEXT_CURSOR
+        )}`
+      )
+      expect(resp.bookmark).toBe(NEXT_CURSOR)
+    })
+  })
+
   describe('statByPath', () => {
     afterEach(() => {
       client.fetchJSON.mockReset()

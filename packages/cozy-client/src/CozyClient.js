@@ -1110,7 +1110,8 @@ client.query(Q('io.cozy.bills'))`)
       let resp = await this.query(queryDefinition, mergedOptions)
       const documents = resp.data
 
-      while (resp && resp.next) {
+      // A single document response paginates its included documents, not its data
+      while (resp && resp.next && Array.isArray(documents)) {
         if (resp.bookmark) {
           resp = await this.query(
             queryDefinition.offsetBookmark(resp.bookmark),
