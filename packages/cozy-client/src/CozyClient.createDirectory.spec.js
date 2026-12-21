@@ -66,8 +66,15 @@ describe('CozyClient directory creation through StackLink', () => {
       expect(client.getQueryFromState(queryId).data).toEqual([response.data])
 
       // Realtime echoes the sender's creation back into the same cache.
+      // It gives the folder the references that the stack omits when empty.
       await dispatchCreate(client, doctype, response.data, { driveId })
-      expect(client.getQueryFromState(queryId).data).toEqual([response.data])
+      expect(client.getQueryFromState(queryId).data).toEqual([
+        {
+          ...response.data,
+          referenced_by: [],
+          relationships: { referenced_by: { data: [] } }
+        }
+      ])
       const otherQueryId = driveId ? 'children' : 'children/shared-drive'
       expect(client.getQueryFromState(otherQueryId).data).toEqual([])
       expect(client.getQueryFromState('children/other-drive').data).toEqual([])
@@ -240,7 +247,11 @@ describe('CozyClient directory creation through StackLink', () => {
 
     const response = await createDirectory(client, 'shared-drive')
     expect(client.getQueryFromState('children/shared-drive').data).toEqual([
-      response.data
+      {
+        ...response.data,
+        referenced_by: [],
+        relationships: { referenced_by: { data: [] } }
+      }
     ])
     expect(client.getQueryFromState('children').data).toEqual([])
     expect(client.getQueryFromState('children/other-drive').data).toEqual([])

@@ -68,6 +68,8 @@ describe('RealTimeQueries', () => {
             id: 'mock-created',
             name: 'mock-created',
             path: '/Parent/mock-created',
+            referenced_by: [],
+            relationships: { referenced_by: { data: [] } },
             type: 'file'
           },
           mutationType: 'CREATE_DOCUMENT'
@@ -81,6 +83,8 @@ describe('RealTimeQueries', () => {
             id: 'mock-created',
             name: 'mock-created',
             path: '/Parent/mock-created',
+            referenced_by: [],
+            relationships: { referenced_by: { data: [] } },
             type: 'file'
           }
         },
@@ -114,6 +118,8 @@ describe('RealTimeQueries', () => {
             id: 'mock-updated',
             name: 'mock-updated',
             path: '/Parent/mock-updated',
+            referenced_by: [],
+            relationships: { referenced_by: { data: [] } },
             type: 'file'
           },
           mutationType: 'UPDATE_DOCUMENT'
@@ -127,6 +133,8 @@ describe('RealTimeQueries', () => {
             id: 'mock-updated',
             name: 'mock-updated',
             path: '/Parent/mock-updated',
+            referenced_by: [],
+            relationships: { referenced_by: { data: [] } },
             type: 'file'
           }
         },

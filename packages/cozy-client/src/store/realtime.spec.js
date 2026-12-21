@@ -1,6 +1,7 @@
 import CozyStackClient from '../../../cozy-stack-client/src/CozyStackClient'
 import CozyClient from '../CozyClient'
 import { Q } from '../queries/dsl'
+import { getReferencedBy } from '../associations/helpers'
 import { dispatchCreate, dispatchDelete, dispatchUpdate } from './realtime'
 
 const FILES_DOCTYPE = 'io.cozy.files'
@@ -233,6 +234,53 @@ describe('realtime dispatch', () => {
       expect(getFile(client).relationships.parent).toEqual({
         data: { id: 'other-dir-id', type: FILES_DOCTYPE }
       })
+    })
+  })
+
+  describe('io.cozy.files references', () => {
+    it('empties the references of a file fetched through JSON:API once the realtime says it has none', async () => {
+      const { client, fetchJSON } = setup()
+      await fetchFileInAlbum(client, fetchJSON)
+
+      await dispatchUpdate(client, FILES_DOCTYPE, fileOutOfAlbumCouchDB)
+
+      const file = getFile(client)
+      expect(getReferencedBy(file, ALBUM_REF.type)).toEqual([])
+      expect(file.referenced_by).toEqual([])
+      expect(file.relationships.referenced_by).toEqual({
+        data: [],
+        links: { self: '/files/file-id/relationships/references' }
+      })
+      expect(file.relationships.parent).toEqual(
+        fileInAlbumJsonApi.data.relationships.parent
+      )
+    })
+
+    it('empties the references set by an earlier realtime event', async () => {
+      const { client } = setup()
+      await dispatchCreate(client, FILES_DOCTYPE, {
+        ...fileOutOfAlbumCouchDB,
+        _rev: '1-a',
+        path: '/Photos/photo.jpg'
+      })
+      await dispatchUpdate(client, FILES_DOCTYPE, {
+        ...fileOutOfAlbumCouchDB,
+        _rev: '2-b',
+        path: '/Photos/photo.jpg',
+        referenced_by: [ALBUM_REF]
+      })
+      expect(getReferencedBy(getFile(client), ALBUM_REF.type)).toEqual([
+        ALBUM_REF
+      ])
+
+      await dispatchUpdate(client, FILES_DOCTYPE, {
+        ...fileOutOfAlbumCouchDB,
+        path: '/Photos/photo.jpg'
+      })
+
+      const file = getFile(client)
+      expect(file.referenced_by).toEqual([])
+      expect(getReferencedBy(file, ALBUM_REF.type)).toEqual([])
     })
   })
 })

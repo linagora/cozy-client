@@ -24,6 +24,29 @@ const normalizeDoc = (couchDBDoc, doctype, driveId) => {
 }
 
 /**
+ * Gives an io.cozy.files document its references both at the root, where
+ * CouchDB stores them, and in `relationships`, where the JSON:API responses
+ * put them and where the association helpers read them first
+ *
+ * The stack omits `referenced_by` once a file has no reference left: an
+ * empty list replaces the references kept in the store.
+ *
+ * @param {Object<string, any>} doc - io.cozy.files document
+ * @returns {Object<string, any>} document with its references
+ */
+const normalizeFileReferences = doc => {
+  const referencedBy = doc.referenced_by || []
+  return {
+    ...doc,
+    referenced_by: referencedBy,
+    relationships: {
+      ...doc.relationships,
+      referenced_by: { data: referencedBy }
+    }
+  }
+}
+
+/**
  * Returns the generation of a CouchDB revision, `3` for `3-abc`
  *
  * @param {string} [rev] - CouchDB revision
@@ -179,10 +202,12 @@ const dispatchUpsert = async (
   mutationDefinitionCreator
 ) => {
   const normalizedDoc = normalizeDoc(couchDBDoc, doctype, options.driveId)
-  const enhancedDoc = await enhanceDoc(normalizedDoc, {
-    client,
-    enhanceDocFn: options?.enhanceDocFn
-  })
+  const enhancedDoc = await enhanceDoc(
+    doctype === DOCTYPE_FILES
+      ? normalizeFileReferences(normalizedDoc)
+      : normalizedDoc,
+    { client, enhanceDocFn: options?.enhanceDocFn }
+  )
   // Read after the enhancement, which can wait for the network
   const storedDoc = client.getDocumentFromState(doctype, enhancedDoc.id)
   if (!storedDoc) {
