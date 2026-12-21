@@ -487,12 +487,54 @@ describe('included documents of a getById query', () => {
     expect(getQuery('dir').included).toEqual([renamed, CHILD_2])
   })
 
+  it('hides a child moved out of the directory', () => {
+    receivePage([CHILD_1, CHILD_2])
+    const moved = { ...CHILD_1, _rev: '2-b', dir_id: 'other-dir' }
+    dispatch(receiveMutationResult('m', { data: moved }))
+    expect(getQuery('dir').included).toEqual([CHILD_2])
+  })
+
   it('hides a deleted child', () => {
     receivePage([CHILD_1, CHILD_2])
     dispatch(
       receiveMutationResult('m', { data: CHILD_1 }, {}, deleteDocument(CHILD_1))
     )
     expect(getQuery('dir').included).toEqual([CHILD_2])
+  })
+
+  it('adds a child created in the directory', () => {
+    receivePage([CHILD_1])
+    dispatch(receiveMutationResult('m', { data: CHILD_2 }))
+    expect(getQuery('dir').included).toEqual([CHILD_1, CHILD_2])
+  })
+
+  it('does not add a child of a shared drive to a personal directory', () => {
+    receivePage([CHILD_1])
+    const driveChild = { ...CHILD_2, driveId: 'drive-id' }
+    dispatch(receiveMutationResult('m', { data: driveChild }))
+    expect(getQuery('dir').included).toEqual([CHILD_1])
+  })
+
+  it('adds a child created in a shared drive directory', () => {
+    dispatch(
+      initQuery(
+        'drive-dir',
+        Q(FILES)
+          .getById('dir-id')
+          .sharingById('drive-id')
+      )
+    )
+    const driveDir = { ...DIR, driveId: 'drive-id' }
+    const driveChild1 = { ...CHILD_1, driveId: 'drive-id' }
+    dispatch(
+      receiveQueryResult('drive-dir', {
+        data: driveDir,
+        included: [driveChild1]
+      })
+    )
+    const driveChild2 = { ...CHILD_2, driveId: 'drive-id' }
+    dispatch(receiveMutationResult('m', { data: driveChild2 }))
+    expect(getQuery('drive-dir').included).toEqual([driveChild1, driveChild2])
   })
 })
 

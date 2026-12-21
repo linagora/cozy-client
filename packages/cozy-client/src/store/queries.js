@@ -664,7 +664,76 @@ const autoQueryUpdater = (action, documents) => query => {
     return query
   }
 
-  return updateData(query, data, documents)
+  return updateDirectoryChildren(
+    updateData(query, data, documents),
+    data,
+    documents
+  )
+}
+
+/**
+ * Updates the children of a directory kept in the `included` field of its
+ * getById query: a new or moved-in child is appended, a deleted or moved-out
+ * child is removed.
+ *
+ * @param  {import("../types").QueryState} query - Current query state
+ * @param  {Array<import("../types").IOCozyFile>} newData - New documents
+ * @param  {import("../types").DocumentsStateSlice} documents - A reference to the documents slice
+ * @returns {import("../types").QueryState} - Updated query state
+ */
+const updateDirectoryChildren = (query, newData, documents) => {
+  const { definition, included } = query
+  if (
+    !included ||
+    !definition.id ||
+    definition.doctype !== DOCTYPE_FILES ||
+    definition.includes
+  ) {
+    return query
+  }
+  const directory =
+    /** @type {import("../types").IOCozyFile} */ (documents[DOCTYPE_FILES]?.[
+      definition.id
+    ])
+  if (!directory || directory.type !== 'directory') {
+    return query
+  }
+
+  const autoUpdate = query.options && query.options.autoUpdate
+  const shouldRemove = !autoUpdate || autoUpdate.remove !== false
+  const shouldAdd = !autoUpdate || autoUpdate.add !== false
+
+  let knownIds = null
+  const toAdd = []
+  const toRemove = new Set()
+  for (const doc of newData) {
+    if (doc._type !== DOCTYPE_FILES) continue
+    const id = properId(doc)
+    if (id === definition.id) continue
+    knownIds = knownIds || new Set(included.map(ref => ref._id))
+    const isChild =
+      !doc._deleted &&
+      doc.dir_id === definition.id &&
+      isDocumentInQueryScope(definition, doc)
+    if (isChild && shouldAdd && !knownIds.has(id)) {
+      knownIds.add(id)
+      toAdd.push(toIncludedReference(doc))
+    } else if (!isChild && shouldRemove && knownIds.has(id)) {
+      toRemove.add(id)
+    }
+  }
+
+  if (toAdd.length === 0 && toRemove.size === 0) {
+    return query
+  }
+  const kept = toRemove.size
+    ? included.filter(ref => !toRemove.has(ref._id))
+    : included
+  return {
+    ...query,
+    included: toAdd.length ? kept.concat(toAdd) : kept,
+    lastUpdate: Date.now()
+  }
 }
 
 /**

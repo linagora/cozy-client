@@ -1,6 +1,7 @@
 import CozyStackClient from '../../cozy-stack-client/src/CozyStackClient'
 import CozyClient from './CozyClient'
 import { Q } from './queries/dsl'
+import { dispatchCreate, dispatchUpdate } from './store/realtime'
 
 const FILES_DOCTYPE = 'io.cozy.files'
 const NEXT_CURSOR = '["dir-id","file","child-2.txt"]'
@@ -108,6 +109,32 @@ describe('directory content through a getById query', () => {
       expect.objectContaining({ _id: 'child-1', driveId: 'drive-id' }),
       expect.objectContaining({ _id: 'child-2', driveId: 'drive-id' }),
       expect.objectContaining({ _id: 'child-3', driveId: 'drive-id' })
+    ])
+  })
+
+  it('follows the realtime changes of the children', async () => {
+    const { client, fetchJSON } = setup()
+    fetchJSON.mockResolvedValueOnce(LAST_PAGE)
+    await client.query(Q(FILES_DOCTYPE).getById('dir-id'), { as: 'dir' })
+
+    await dispatchUpdate(client, FILES_DOCTYPE, {
+      _id: 'child-3',
+      _rev: '2-b',
+      type: 'file',
+      name: 'renamed.txt',
+      dir_id: 'dir-id'
+    })
+    await dispatchCreate(client, FILES_DOCTYPE, {
+      _id: 'child-4',
+      _rev: '1-a',
+      type: 'file',
+      name: 'new.txt',
+      dir_id: 'dir-id'
+    })
+
+    expect(client.getQueryFromState('dir').included).toEqual([
+      expect.objectContaining({ _id: 'child-3', name: 'renamed.txt' }),
+      expect.objectContaining({ _id: 'child-4', name: 'new.txt' })
     ])
   })
 
