@@ -51,6 +51,9 @@ Serves to dedupe equal queries requested at the same time</p>
 </dd>
 <dt><a href="#SettingsCollection">SettingsCollection</a></dt>
 <dd><p>Implements <code>DocumentCollection</code> API to interact with the /settings endpoint of the stack</p>
+<p>The notification preferences (<code>io.cozy.settings.notifications</code>) can only be
+read and saved online. When <code>io.cozy.settings</code> is stored in cozy-pouch-link,
+pass <code>forceLink: &#39;stack&#39;</code> to every query and every <code>client.save</code> of this document.</p>
 </dd>
 <dt><a href="#SharingCollection">SharingCollection</a></dt>
 <dd><p>Implements the <code>DocumentCollection</code> API along with specific methods for
@@ -2141,10 +2144,15 @@ Tries to find a pending promise corresponding to the result of keyFunc
 ## SettingsCollection
 Implements `DocumentCollection` API to interact with the /settings endpoint of the stack
 
+The notification preferences (`io.cozy.settings.notifications`) can only be
+read and saved online. When `io.cozy.settings` is stored in cozy-pouch-link,
+pass `forceLink: 'stack'` to every query and every `client.save` of this document.
+
 **Kind**: global class  
 
 * [SettingsCollection](#SettingsCollection)
     * [.get(id)](#SettingsCollection+get) ⇒ <code>object</code>
+    * [.create(document)](#SettingsCollection+create)
     * [.update(document)](#SettingsCollection+update)
     * [.updateLastSynced()](#SettingsCollection+updateLastSynced)
 
@@ -2159,6 +2167,17 @@ async get - Calls a route on the /settings API
 | Param | Type | Description |
 | --- | --- | --- |
 | id | <code>string</code> | The setting id to call, eg `io.cozy.settings.instance` for `instance` route or `io.cozy.settings.context` for `context`route |
+
+<a name="SettingsCollection+create"></a>
+
+### settingsCollection.create(document)
+Creates a settings document
+
+**Kind**: instance method of [<code>SettingsCollection</code>](#SettingsCollection)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| document | <code>object</code> | Document to create |
 
 <a name="SettingsCollection+update"></a>
 
