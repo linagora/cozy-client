@@ -10,19 +10,16 @@
 *   [assistant](models.assistant.md)
 *   [banner](models.banner.md)
 *   [contact](models.contact.md)
-*   [dacc](models.dacc.md)
 *   [doctypes](models.doctypes.md)
 *   [document](models.document.md)
 *   [file](models.file.md)
 *   [folder](models.folder.md)
-*   [geo](models.geo.md)
 *   [instance](models.instance.md)
 *   [konnectorFolder](models.konnectorFolder.md)
 *   [note](models.note.md)
 *   [paper](models.paper.md)
 *   [permission](models.permission.md)
 *   [sharing](models.sharing.md)
-*   [timeseries](models.timeseries.md)
 *   [trigger](models.trigger.md)
 *   [user](models.user.md)
 *   [utils](models.utils.md)
@@ -35,7 +32,7 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/index.js:26](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L26)
+[packages/cozy-client/src/models/index.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L23)
 
 ***
 
@@ -45,4 +42,4 @@
 
 *Defined in*
 
-[packages/cozy-client/src/models/index.js:25](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L25)
+[packages/cozy-client/src/models/index.js:22](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/index.js#L22)

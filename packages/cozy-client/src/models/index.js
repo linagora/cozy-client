@@ -10,12 +10,9 @@ import * as permission from './permission'
 import * as utils from './utils'
 import * as contact from './contact'
 import * as document from './document'
-import * as timeseries from './timeseries'
 import * as sharing from './sharing'
-import * as dacc from './dacc'
 import * as paper from './paper'
 import * as user from './user'
-import * as geo from './geo'
 import * as doctypes from './doctypes'
 import * as ai from './ai'
 import * as assistant from './assistant'
@@ -41,12 +38,9 @@ export {
   utils,
   contact,
   document,
-  timeseries,
   sharing,
-  dacc,
   paper,
   user,
-  geo,
   doctypes,
   ai,
   assistant
