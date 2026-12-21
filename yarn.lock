@@ -5296,20 +5296,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"array.prototype.foreach@npm:^1.0.0":
-  version: 1.0.2
-  resolution: "array.prototype.foreach@npm:1.0.2"
-  dependencies:
-    call-bind: "npm:^1.0.2"
-    define-properties: "npm:^1.1.3"
-    es-abstract: "npm:^1.19.0"
-    es-array-method-boxes-properly: "npm:^1.0.0"
-    get-intrinsic: "npm:^1.1.1"
-    is-string: "npm:^1.0.7"
-  checksum: 10c0/00ba5841b61786159d4e75019e9b79a628e7ba6b447c6d2e4c9f69a67bea1703e1a75825d1b81eec9b570739cdb9523b327c98a3d925afdf33127b13c0f1061f
-  languageName: node
-  linkType: hard
-
 "arrify@npm:^1.0.1":
   version: 1.0.1
   resolution: "arrify@npm:1.0.1"
@@ -6095,7 +6081,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"call-bound@npm:^1.0.2":
+"call-bind@npm:^1.0.8":
+  version: 1.0.9
+  resolution: "call-bind@npm:1.0.9"
+  dependencies:
+    call-bind-apply-helpers: "npm:^1.0.2"
+    es-define-property: "npm:^1.0.1"
+    get-intrinsic: "npm:^1.3.0"
+    set-function-length: "npm:^1.2.2"
+  checksum: 10c0/a6621f6da1444481919ce3b4983dff725691e0754d3507ae483ce56e54985f2da7d6f1df512c56dbf28660745cf1ca52553f1fc9aef5557f3ce353ef14fab714
+  languageName: node
+  linkType: hard
+
+"call-bound@npm:^1.0.2, call-bound@npm:^1.0.4":
   version: 1.0.4
   resolution: "call-bound@npm:1.0.4"
   dependencies:
@@ -6958,7 +6956,7 @@ __metadata:
     microee: "npm:^0.0.6"
     mockdate: "npm:2.0.5"
     node-fetch: "npm:^2.6.7"
-    node-polyglot: "npm:2.4.2"
+    node-polyglot: "npm:2.6.0"
     open: "npm:7.4.2"
     prop-types: "npm:^15.6.2"
     react: "npm:16.14.0"
@@ -8045,13 +8043,6 @@ __metadata:
     string.prototype.trimstart: "npm:^1.0.4"
     unbox-primitive: "npm:^1.0.1"
   checksum: 10c0/24ed66dfa682f1bbcfa70cd95581c29a6ba88baf579619bff5690ac383b8612f3f5fcebf30dec8df634d507b633ef1ed9f09b010b07e17e3975d4ce674e3059c
-  languageName: node
-  linkType: hard
-
-"es-array-method-boxes-properly@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "es-array-method-boxes-properly@npm:1.0.0"
-  checksum: 10c0/4b7617d3fbd460d6f051f684ceca6cf7e88e6724671d9480388d3ecdd72119ddaa46ca31f2c69c5426a82e4b3091c1e81867c71dcdc453565cd90005ff2c382d
   languageName: node
   linkType: hard
 
@@ -14124,16 +14115,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-polyglot@npm:2.4.2":
-  version: 2.4.2
-  resolution: "node-polyglot@npm:2.4.2"
+"node-polyglot@npm:2.6.0":
+  version: 2.6.0
+  resolution: "node-polyglot@npm:2.6.0"
   dependencies:
-    array.prototype.foreach: "npm:^1.0.0"
-    has: "npm:^1.0.3"
-    object.entries: "npm:^1.1.4"
-    string.prototype.trim: "npm:^1.2.4"
+    hasown: "npm:^2.0.2"
+    object.entries: "npm:^1.1.8"
     warning: "npm:^4.0.3"
-  checksum: 10c0/2954454d31f32db447061434cb8350be8fadc30ea0f3a1d8557f656db64fcdf68cdc204e7371de37178ac7ab26d74bacb46fa699275e4b98b445baa8916ebe2c
+  checksum: 10c0/da61df331c6895b5cdd89856eb4fb9283866cfba42da0ef2b599557fa1d5962d19cccf251ce6e2f77a5153dd75dbd0b12f2c2366b224b8ae82f451e4bfb482a9
   languageName: node
   linkType: hard
 
@@ -14746,6 +14735,18 @@ __metadata:
     define-properties: "npm:^1.1.3"
     es-abstract: "npm:^1.19.1"
   checksum: 10c0/308c07970818b0fb2b0ed92120b8fad76fb69a63c853592eac48c8437bb2385bc43f00b80d263aa2920b352c66c944018df7221099fc8e2d3bfb778566ca4ebb
+  languageName: node
+  linkType: hard
+
+"object.entries@npm:^1.1.8":
+  version: 1.1.9
+  resolution: "object.entries@npm:1.1.9"
+  dependencies:
+    call-bind: "npm:^1.0.8"
+    call-bound: "npm:^1.0.4"
+    define-properties: "npm:^1.2.1"
+    es-object-atoms: "npm:^1.1.1"
+  checksum: 10c0/d4b8c1e586650407da03370845f029aa14076caca4e4d4afadbc69cfb5b78035fd3ee7be417141abdb0258fa142e59b11923b4c44d8b1255b28f5ffcc50da7db
   languageName: node
   linkType: hard
 
@@ -17282,7 +17283,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"set-function-length@npm:^1.2.1":
+"set-function-length@npm:^1.2.1, set-function-length@npm:^1.2.2":
   version: 1.2.2
   resolution: "set-function-length@npm:1.2.2"
   dependencies:
@@ -17922,17 +17923,6 @@ __metadata:
     regexp.prototype.flags: "npm:^1.4.1"
     side-channel: "npm:^1.0.4"
   checksum: 10c0/85bfc0c18b73b90b4a10771bd1afa4c6e42fc78885196dee680b45d023afc81cec6a9944f2f0e25d81f8e5643d5412df5a4649ea624ab375598c6dba0864c9a2
-  languageName: node
-  linkType: hard
-
-"string.prototype.trim@npm:^1.2.4":
-  version: 1.2.5
-  resolution: "string.prototype.trim@npm:1.2.5"
-  dependencies:
-    call-bind: "npm:^1.0.2"
-    define-properties: "npm:^1.1.3"
-    es-abstract: "npm:^1.19.1"
-  checksum: 10c0/184395a7d1e296149ab8ef067314b93894822f614dbe07877d105ea3f3c24cd835b1de088007189d911fc6e38eb9ec68190980748220ff17def60bbc2080759d
   languageName: node
   linkType: hard
 
