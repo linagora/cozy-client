@@ -45,6 +45,54 @@ export const encode = data => {
     .join('&')
 }
 
+// Like qs, escapes every character but the unreserved ones of RFC 3986,
+// which encodeURIComponent leaves for these ones
+const RFC3986_ESCAPES = {
+  '!': '%21',
+  "'": '%27',
+  '(': '%28',
+  ')': '%29',
+  '*': '%2A'
+}
+
+const encodeComponent = value =>
+  encodeURIComponent(value).replace(/[!'()*]/g, char => RFC3986_ESCAPES[char])
+
+const flattenParam = (key, value) => {
+  if (value === undefined || typeof value === 'function') {
+    return []
+  }
+  if (value === null) {
+    return [[key, '']]
+  }
+  if (value instanceof Date) {
+    return [[key, value.toISOString()]]
+  }
+  if (typeof value === 'object') {
+    return Object.keys(value).reduce(
+      (params, subKey) =>
+        params.concat(flattenParam(`${key}[${subKey}]`, value[subKey])),
+      []
+    )
+  }
+  return [[key, String(value)]]
+}
+
+/**
+ * Encode an object as querystring as qs.stringify does with its default
+ * options: undefined values are left out, null values are empty, nested
+ * arrays and objects use brackets (`a[0]=b`, `a[b]=c`), and keys and values
+ * are escaped as RFC 3986 requires.
+ *
+ * @function
+ * @private
+ */
+export const stringify = data =>
+  Object.keys(data)
+    .reduce((params, key) => params.concat(flattenParam(key, data[key])), [])
+    .map(([key, value]) => `${encodeComponent(key)}=${encodeComponent(value)}`)
+    .join('&')
+
 /**
  * Returns a URL from base url and a query parameter object.
  * Any undefined parameter is removed.

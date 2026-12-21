@@ -5,7 +5,6 @@ import omit from 'lodash/omit'
 import head from 'lodash/head'
 import merge from 'lodash/merge'
 import startsWith from 'lodash/startsWith'
-import qs from 'qs'
 import {
   MangoQueryOptions,
   MangoSelector,
@@ -719,7 +718,7 @@ The returned documents are paginated by the stack.
   async fetchChangesRaw(couchOptions) {
     const hasDocIds = couchOptions.doc_ids && couchOptions.doc_ids.length > 0
     const urlParams = `?${[
-      qs.stringify({
+      querystring.stringify({
         ...omit(couchOptions, ['doc_ids', 'includeDocs']),
         include_docs: couchOptions.includeDocs
       }),
