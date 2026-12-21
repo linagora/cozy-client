@@ -365,6 +365,10 @@ Deconstructed link
 
 Dispatches a create action for a document to update CozyClient store from realtime callbacks.
 
+The event is ignored when the store already has a later revision of the
+document. The JSON:API fields of the stored document (`attributes`,
+`meta.rev`, relationships) are updated along with the CouchDB fields.
+
 *Parameters*
 
 | Name | Type | Description |
@@ -380,7 +384,7 @@ Dispatches a create action for a document to update CozyClient store from realti
 
 *Defined in*
 
-[packages/cozy-client/src/store/realtime.js:80](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L80)
+[packages/cozy-client/src/store/realtime.js:243](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L243)
 
 ***
 
@@ -405,7 +409,7 @@ Dispatches a delete action for a document to update CozyClient store from realti
 
 *Defined in*
 
-[packages/cozy-client/src/store/realtime.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L124)
+[packages/cozy-client/src/store/realtime.js:293](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L293)
 
 ***
 
@@ -414,6 +418,10 @@ Dispatches a delete action for a document to update CozyClient store from realti
 ▸ **dispatchUpdate**(`client`, `doctype`, `couchDBDoc`, `options?`): `Promise`<`void`>
 
 Dispatches a update action for a document to update CozyClient store from realtime callbacks.
+
+The event is ignored when the store already has a later revision of the
+document. The JSON:API fields of the stored document (`attributes`,
+`meta.rev`, relationships) are updated along with the CouchDB fields.
 
 *Parameters*
 
@@ -430,7 +438,7 @@ Dispatches a update action for a document to update CozyClient store from realti
 
 *Defined in*
 
-[packages/cozy-client/src/store/realtime.js:102](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L102)
+[packages/cozy-client/src/store/realtime.js:270](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/store/realtime.js#L270)
 
 ***
 
