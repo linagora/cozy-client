@@ -1655,7 +1655,8 @@ describe('CozyClient', () => {
       const lastDispatchCall = dispatchCalls[dispatchCalls.length - 1]
       expect(lastDispatchCall[0]).toEqual(
         receiveQueryResult('allTodos', fakeResponse, {
-          backgroundFetching: true
+          backgroundFetching: true,
+          fetchingMore: true
         })
       )
     })
@@ -1670,7 +1671,7 @@ describe('CozyClient', () => {
       const dispatchCalls = client.store.dispatch.mock.calls
       const lastDispatchCall = dispatchCalls[dispatchCalls.length - 1]
       expect(lastDispatchCall[0]).toEqual(
-        receiveQueryResult('allTodos', fakeResponse)
+        receiveQueryResult('allTodos', fakeResponse, { fetchingMore: true })
       )
     })
 
@@ -1684,7 +1685,7 @@ describe('CozyClient', () => {
       const dispatchCalls = client.store.dispatch.mock.calls
       const lastDispatchCall = dispatchCalls[dispatchCalls.length - 1]
       expect(lastDispatchCall[0]).toEqual(
-        receiveQueryResult('allTodos', fakeResponse)
+        receiveQueryResult('allTodos', fakeResponse, { fetchingMore: true })
       )
     })
 

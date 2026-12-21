@@ -133,6 +133,40 @@ const updateQueryDataFromResponse = (
 }
 
 /**
+ * @param {import("../types").CozyClientDocument} doc - Included document
+ * @returns {import("../types").IncludedDocumentReference} Reference to the document in the documents slice
+ */
+const toIncludedReference = doc => ({ _id: properId(doc), _type: doc._type })
+
+/**
+ * Return the references of the included documents of a single document query
+ *
+ * The included documents of a first page replace the previous ones, those of
+ * the next pages are appended to them.
+ *
+ * @param {Array<import("../types").IncludedDocumentReference>} previousRefs - References already in the query state
+ * @param {Array<import("../types").CozyClientDocument>} included - Included documents of the response
+ * @param {boolean} fetchingMore - Whether the response is a next page
+ * @returns {Array<import("../types").IncludedDocumentReference>} The references to keep in the query state
+ */
+const updateIncludedFromResponse = (previousRefs, included, fetchingMore) => {
+  const responseDocs = included.filter(doc => doc && doc._type)
+  if (!fetchingMore || !previousRefs) {
+    return responseDocs.map(toIncludedReference)
+  }
+  const knownIds = new Set(previousRefs.map(ref => ref._id))
+  const refs = [...previousRefs]
+  for (const doc of responseDocs) {
+    const id = properId(doc)
+    if (!knownIds.has(id)) {
+      knownIds.add(id)
+      refs.push(toIncludedReference(doc))
+    }
+  }
+  return refs
+}
+
+/**
  * Reducer for a query slice
  *
  * @param  {import('../performances/types').PerformanceAPI} performanceApi - The performance API that can be used to measure performances
@@ -219,9 +253,17 @@ const query = (
         return {
           ...state,
           ...common,
-          hasMore: false,
+          hasMore: response.next === true,
+          bookmark: response.bookmark || null,
           count: 1,
-          data: [properId(response.data)]
+          data: [properId(response.data)],
+          ...(Array.isArray(response.included) && {
+            included: updateIncludedFromResponse(
+              /** @type {Array<import("../types").IncludedDocumentReference>} */ (state.included),
+              response.included,
+              action.fetchingMore === true
+            )
+          })
         }
       }
       const count =
@@ -748,7 +790,7 @@ export const loadQuery = (queryId, options) => {
  *
  * @param  {string} queryId - id of the query
  * @param {object} response - The action response
- * @param  {import("../types").QueryOptions} [options] - Options for the created query
+ * @param  {import("../types").QueryOptions & { fetchingMore?: boolean }} [options] - Options for the created query; `fetchingMore` tells the response is a next page
  * @returns {object} Redux action to dispatch
  */
 export const receiveQueryResult = (queryId, response, options = {}) => ({
@@ -790,17 +832,39 @@ export const mapIdsToDocuments = (documents, doctype, ids) =>
     .map(id => getDocumentFromSlice(documents, doctype, id))
     .filter(doc => !!doc)
 
+/**
+ * @param {import("../types").DocumentsStateSlice} documents - The documents slice
+ * @param {Array<import("../types").IncludedDocumentReference>} refs - References to included documents
+ * @returns {Array<import("../types").CozyClientDocument>} The documents still in the store
+ */
+const mapIncludedReferencesToDocuments = (documents, refs) => {
+  const docs = []
+  for (const ref of refs) {
+    const doc = documents[ref._type]?.[ref._id]
+    if (doc) docs.push(doc)
+  }
+  return docs
+}
+
 export const getQueryFromSlice = (state, queryId, documents) => {
   if (!state || !state[queryId]) {
     return { ...queryInitialState, id: queryId, data: null }
   }
   const query = state[queryId]
-  return documents
-    ? {
-        ...query,
-        data: mapIdsToDocuments(documents, query.definition.doctype, query.data)
-      }
-    : query
+  if (!documents) {
+    return query
+  }
+  const result = {
+    ...query,
+    data: mapIdsToDocuments(documents, query.definition.doctype, query.data)
+  }
+  if (query.included) {
+    result.included = mapIncludedReferencesToDocuments(
+      documents,
+      query.included
+    )
+  }
+  return result
 }
 
 export class QueryIDGenerator {

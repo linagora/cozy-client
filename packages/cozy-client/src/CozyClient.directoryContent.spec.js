@@ -31,6 +31,7 @@ const makeDirectoryResponse = (childIds, { next } = {}) => ({
 })
 
 const FIRST_PAGE = makeDirectoryResponse(['child-1', 'child-2'], { next: true })
+const LAST_PAGE = makeDirectoryResponse(['child-3'])
 
 const setup = () => {
   const stackClient = new CozyStackClient({ uri: 'https://alice.example' })
@@ -39,7 +40,77 @@ const setup = () => {
   return { client, fetchJSON }
 }
 
+const getIncludedIds = (client, queryId) =>
+  client.getQueryFromState(queryId).included.map(doc => doc._id)
+
 describe('directory content through a getById query', () => {
+  it('keeps the children of a directory in the query state', async () => {
+    const { client, fetchJSON } = setup()
+    fetchJSON.mockResolvedValueOnce(FIRST_PAGE)
+
+    await client.query(Q(FILES_DOCTYPE).getById('dir-id'), { as: 'dir' })
+
+    const queryState = client.getQueryFromState('dir')
+    expect(queryState.included).toEqual([
+      expect.objectContaining({ _id: 'child-1', _type: FILES_DOCTYPE }),
+      expect.objectContaining({ _id: 'child-2', _type: FILES_DOCTYPE })
+    ])
+    expect(queryState).toMatchObject({ hasMore: true, bookmark: NEXT_CURSOR })
+  })
+
+  it('fetches the next page of children with the bookmark', async () => {
+    const { client, fetchJSON } = setup()
+    fetchJSON.mockResolvedValueOnce(FIRST_PAGE)
+    fetchJSON.mockResolvedValueOnce(LAST_PAGE)
+    const definition = Q(FILES_DOCTYPE).getById('dir-id')
+    await client.query(definition, { as: 'dir' })
+
+    const { bookmark } = client.getQueryFromState('dir')
+    await client.query(definition.offsetBookmark(bookmark), { as: 'dir' })
+
+    expect(fetchJSON).toHaveBeenLastCalledWith(
+      'GET',
+      `/files/dir-id?page[cursor]=${encodeURIComponent(NEXT_CURSOR)}`
+    )
+    expect(getIncludedIds(client, 'dir')).toEqual([
+      'child-1',
+      'child-2',
+      'child-3'
+    ])
+    expect(client.getQueryFromState('dir').hasMore).toBe(false)
+  })
+
+  it('paginates the children of a shared drive directory', async () => {
+    const { client, fetchJSON } = setup()
+    fetchJSON.mockResolvedValueOnce(FIRST_PAGE)
+    fetchJSON.mockResolvedValueOnce(LAST_PAGE)
+    const definition = Q(FILES_DOCTYPE)
+      .getById('dir-id')
+      .sharingById('drive-id')
+    await client.query(definition, { as: 'drive-dir' })
+
+    const { bookmark } = client.getQueryFromState('drive-dir')
+    await client.query(definition.offsetBookmark(bookmark), {
+      as: 'drive-dir'
+    })
+
+    expect(fetchJSON).toHaveBeenCalledWith(
+      'GET',
+      '/sharings/drives/drive-id/dir-id'
+    )
+    expect(fetchJSON).toHaveBeenLastCalledWith(
+      'GET',
+      `/sharings/drives/drive-id/dir-id?page[cursor]=${encodeURIComponent(
+        NEXT_CURSOR
+      )}`
+    )
+    expect(client.getQueryFromState('drive-dir').included).toEqual([
+      expect.objectContaining({ _id: 'child-1', driveId: 'drive-id' }),
+      expect.objectContaining({ _id: 'child-2', driveId: 'drive-id' }),
+      expect.objectContaining({ _id: 'child-3', driveId: 'drive-id' })
+    ])
+  })
+
   it('still resolves queryAll on a directory with its document', async () => {
     const { client, fetchJSON } = setup()
     fetchJSON.mockResolvedValueOnce(FIRST_PAGE)

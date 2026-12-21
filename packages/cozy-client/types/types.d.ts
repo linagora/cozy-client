@@ -508,6 +508,20 @@ export type QueryStateWithoutData = {
      */
     relationshipNames: Array<string>;
     options?: QueryOptions;
+    /**
+     * - Only for a single document query whose response has included documents, like the children of a directory: these documents, read from the store and not hydrated. A `fetchMore` appends the next page.
+     */
+    included?: Array<CozyClientDocument>;
+};
+export type IncludedDocumentReference = {
+    /**
+     * - Id of the included document
+     */
+    _id: string;
+    /**
+     * - Doctype of the included document
+     */
+    _type: Doctype;
 };
 export type QueryStateData = {
     /**

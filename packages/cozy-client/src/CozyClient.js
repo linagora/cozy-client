@@ -1065,7 +1065,10 @@ client.query(Q('io.cozy.bills'))`)
       this.dispatch(
         receiveQueryResult(queryId, response, {
           update,
-          backgroundFetching
+          backgroundFetching,
+          ...((definition.bookmark || definition.cursor || definition.skip) && {
+            fetchingMore: true
+          })
         })
       )
       this.performanceApi.measure({

@@ -1,5 +1,6 @@
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook, act } from '@testing-library/react-hooks'
 
+import CozyStackClient from '../../../cozy-stack-client/src/CozyStackClient'
 import CozyClient from '../CozyClient'
 import CozyLink from '../links/CozyLink'
 import useQuery, { useQueries } from './useQuery'
@@ -266,6 +267,74 @@ describe('use query', () => {
     setTimeout(() => {
       expect(onError).toBeCalled()
     }, 100)
+  })
+})
+
+describe('use query on a directory', () => {
+  const makeJsonApiFile = (id, attributes = {}) => ({
+    type: 'io.cozy.files',
+    id,
+    attributes: { type: 'file', name: id, dir_id: 'dir-id', ...attributes },
+    meta: { rev: '1-a' },
+    relationships: {}
+  })
+  const makeDirectoryResponse = (childIds, links = {}) => ({
+    data: makeJsonApiFile('dir-id', { type: 'directory', dir_id: 'root' }),
+    included: childIds.map(id => makeJsonApiFile(id)),
+    links
+  })
+
+  const setupDirectoryQuery = () => {
+    const stackClient = new CozyStackClient({ uri: 'https://alice.example' })
+    const client = new CozyClient({ stackClient })
+    const fetchJSON = jest
+      .spyOn(stackClient, 'fetchJSON')
+      .mockResolvedValueOnce(
+        makeDirectoryResponse(['child-1', 'child-2'], {
+          next: '/files/dir-id?page%5Bcursor%5D=next-cursor&page%5Blimit%5D=2'
+        })
+      )
+      .mockResolvedValueOnce(makeDirectoryResponse(['child-3']))
+    const hook = renderHook(
+      () =>
+        useQuery(Q('io.cozy.files').getById('dir-id'), {
+          as: 'io.cozy.files/dir-id',
+          singleDocData: true
+        }),
+      { wrapper: makeWrapper(client) }
+    )
+    return { fetchJSON, hook }
+  }
+
+  const getIncludedIds = result => result.current.included.map(doc => doc._id)
+
+  it('returns the children of the directory as included documents', async () => {
+    const { hook } = setupDirectoryQuery()
+    await hook.waitFor(() => hook.result.current.fetchStatus === 'loaded')
+
+    expect(hook.result.current.data).toEqual(
+      expect.objectContaining({ _id: 'dir-id' })
+    )
+    expect(getIncludedIds(hook.result)).toEqual(['child-1', 'child-2'])
+    expect(hook.result.current.hasMore).toBe(true)
+  })
+
+  it('fetches more children with fetchMore', async () => {
+    const { fetchJSON, hook } = setupDirectoryQuery()
+    await hook.waitFor(() => hook.result.current.fetchStatus === 'loaded')
+
+    await act(() => hook.result.current.fetchMore())
+
+    expect(fetchJSON).toHaveBeenLastCalledWith(
+      'GET',
+      '/files/dir-id?page[cursor]=next-cursor'
+    )
+    expect(getIncludedIds(hook.result)).toEqual([
+      'child-1',
+      'child-2',
+      'child-3'
+    ])
+    expect(hook.result.current.hasMore).toBe(false)
   })
 })
 
