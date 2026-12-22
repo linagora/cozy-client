@@ -14,6 +14,13 @@ export const getPrimaryOrFirst = property => obj =>
     ? ''
     : obj[property].find(property => property.primary) || obj[property][0]
 
+const firstInitial = value => {
+  if (typeof value !== 'string' || !value) return ''
+  const codePoint = value.codePointAt(0)
+  if (codePoint >= 0xd800 && codePoint <= 0xdfff) return ''
+  return String.fromCodePoint(codePoint)
+}
+
 /**
  * Returns the initials of the contact.
  *
@@ -23,19 +30,19 @@ export const getPrimaryOrFirst = property => obj =>
 export const getInitials = contact => {
   if (contact?.name?.givenName || contact?.name?.familyName) {
     return ['givenName', 'familyName']
-      .map(part => get(contact, ['name', part, 0], ''))
+      .map(part => firstInitial(contact.name[part]))
       .join('')
       .toUpperCase()
   }
 
   const email = getPrimaryEmail(contact)
   if (email) {
-    return email[0].toUpperCase()
+    return firstInitial(email).toUpperCase()
   }
 
   const cozy = getPrimaryCozyDomain(contact)
   if (cozy) {
-    return cozy[0].toUpperCase()
+    return firstInitial(cozy).toUpperCase()
   }
 
   return ''
