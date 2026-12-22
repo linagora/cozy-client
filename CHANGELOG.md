@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [65.0.0](https://github.com/linagora/cozy-client/compare/v64.0.0...v65.0.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* **cozy-client:** preserve Unicode code points in contact initials ([be33dc3](https://github.com/linagora/cozy-client/commit/be33dc37a82f4474c263516f2372ed7557168116))
+
+
+### Features
+
+* **models:** Name countries with Intl.DisplayNames ([c8a3113](https://github.com/linagora/cozy-client/commit/c8a31131e0c4dc82614008d0fba6838f9a1d7b95))
+
+
+### BREAKING CHANGES
+
+* **models:** 152 of the 1,729 country names change wording, such
+as "Brunei Darussalam" which becomes "Brunei" or "République
+démocratique du Congo" which becomes "Congo-Kinshasa", and the browser
+may word a few of them differently from one version to the next. They
+are the names `getAllCountries`, `getAllCountryNames`,
+`getCountryNameByCodeISO` and `formatInformationMetadataValue` return.
+`models/country/locales` is removed: call `getCountryNameByCodeISO`
+from `models/country/countries` to name a country.
+
+Claude-Session: https://claude.ai/code/session_01EB3uvH6juGPFiAZbWGfneX
+
+
+
+
+
 # [64.0.0](https://github.com/linagora/cozy-client/compare/v63.0.2...v64.0.0) (2026-12-22)
 
 
