@@ -271,6 +271,13 @@ import { QueryDefinition } from './queries/dsl'
  * @property {object} [execution_stats]
  * @property {Array<string>} relationshipNames - The relationships names, used to check hydrated documents
  * @property {QueryOptions} [options]
+ * @property {Array<CozyClientDocument>} [included] - Only for a single document query whose response has included documents, like the children of a directory: these documents, read from the store and not hydrated. A `fetchMore` appends the next page.
+ */
+
+/**
+ * @typedef {object} IncludedDocumentReference
+ * @property {string} _id - Id of the included document
+ * @property {Doctype} _type - Doctype of the included document
  */
 
 /**

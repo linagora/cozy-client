@@ -13,7 +13,10 @@ import queries, {
   executeQueryFromState,
   mapIdsToDocuments
 } from './queries'
-import { Q } from '../queries/dsl'
+import combinedReducer from './index'
+import { receiveMutationResult } from './mutations'
+import { getQueryFromState } from './stateHelpers'
+import { Q, deleteDocument } from '../queries/dsl'
 import { TODO_1, TODO_2, TODO_3 } from '../__tests__/fixtures'
 
 describe('queries reducer', () => {
@@ -392,6 +395,146 @@ describe('queries reducer', () => {
       )
       expect(state.b.lastUpdate).not.toBe(null)
     })
+  })
+})
+
+describe('included documents of a getById query', () => {
+  const FILES = 'io.cozy.files'
+  const makeFile = (id, attrs = {}) => ({
+    _id: id,
+    id,
+    _type: FILES,
+    _rev: '1-a',
+    type: 'file',
+    name: `${id}.txt`,
+    dir_id: 'dir-id',
+    ...attrs
+  })
+  const DIR = makeFile('dir-id', { type: 'directory', dir_id: 'root-id' })
+  const CHILD_1 = makeFile('child-1')
+  const CHILD_2 = makeFile('child-2')
+  const CHILD_3 = makeFile('child-3')
+
+  const reducer = combinedReducer(defaultPerformanceApi)
+  let state
+  const dispatch = action => {
+    state = reducer(state, action)
+  }
+  const getQuery = queryId => getQueryFromState({ cozy: state }, queryId)
+  const receivePage = (included, { next = false, ...options } = {}) =>
+    dispatch(
+      receiveQueryResult(
+        'dir',
+        {
+          data: DIR,
+          included,
+          next,
+          bookmark: next ? 'cursor-next' : null
+        },
+        options
+      )
+    )
+
+  beforeEach(() => {
+    state = undefined
+    dispatch(initQuery('dir', Q(FILES).getById('dir-id')))
+  })
+
+  it('exposes the included documents from the store', () => {
+    receivePage([CHILD_1, CHILD_2])
+    expect(getQuery('dir').included).toEqual([CHILD_1, CHILD_2])
+  })
+
+  it('takes hasMore and bookmark from a paginated response', () => {
+    receivePage([CHILD_1], { next: true })
+    expect(getQuery('dir')).toMatchObject({
+      hasMore: true,
+      bookmark: 'cursor-next'
+    })
+    receivePage([CHILD_2], { fetchingMore: true })
+    expect(getQuery('dir')).toMatchObject({ hasMore: false, bookmark: null })
+  })
+
+  it('appends the included documents of the next pages', () => {
+    receivePage([CHILD_1, CHILD_2], { next: true })
+    receivePage([CHILD_2, CHILD_3], { fetchingMore: true })
+    expect(getQuery('dir').included).toEqual([CHILD_1, CHILD_2, CHILD_3])
+  })
+
+  it('replaces the included documents on a refetch of the first page', () => {
+    receivePage([CHILD_1], { next: true })
+    receivePage([CHILD_2], { fetchingMore: true })
+    receivePage([CHILD_3], { backgroundFetching: true })
+    expect(getQuery('dir').included).toEqual([CHILD_3])
+  })
+
+  it('keeps the included documents when a response has none', () => {
+    receivePage([CHILD_1])
+    dispatch(receiveQueryResult('dir', { data: DIR }))
+    expect(getQuery('dir').included).toEqual([CHILD_1])
+  })
+
+  it('does not add an included field to the other queries', () => {
+    dispatch(initQuery('todos', Q('io.cozy.todos')))
+    dispatch(receiveQueryResult('todos', { data: [TODO_1] }))
+    expect(getQuery('todos').included).toBeUndefined()
+  })
+
+  it('shows the update of an included document', () => {
+    receivePage([CHILD_1, CHILD_2])
+    const renamed = { ...CHILD_1, _rev: '2-b', name: 'renamed.txt' }
+    dispatch(receiveMutationResult('m', { data: renamed }))
+    expect(getQuery('dir').included).toEqual([renamed, CHILD_2])
+  })
+
+  it('hides a child moved out of the directory', () => {
+    receivePage([CHILD_1, CHILD_2])
+    const moved = { ...CHILD_1, _rev: '2-b', dir_id: 'other-dir' }
+    dispatch(receiveMutationResult('m', { data: moved }))
+    expect(getQuery('dir').included).toEqual([CHILD_2])
+  })
+
+  it('hides a deleted child', () => {
+    receivePage([CHILD_1, CHILD_2])
+    dispatch(
+      receiveMutationResult('m', { data: CHILD_1 }, {}, deleteDocument(CHILD_1))
+    )
+    expect(getQuery('dir').included).toEqual([CHILD_2])
+  })
+
+  it('adds a child created in the directory', () => {
+    receivePage([CHILD_1])
+    dispatch(receiveMutationResult('m', { data: CHILD_2 }))
+    expect(getQuery('dir').included).toEqual([CHILD_1, CHILD_2])
+  })
+
+  it('does not add a child of a shared drive to a personal directory', () => {
+    receivePage([CHILD_1])
+    const driveChild = { ...CHILD_2, driveId: 'drive-id' }
+    dispatch(receiveMutationResult('m', { data: driveChild }))
+    expect(getQuery('dir').included).toEqual([CHILD_1])
+  })
+
+  it('adds a child created in a shared drive directory', () => {
+    dispatch(
+      initQuery(
+        'drive-dir',
+        Q(FILES)
+          .getById('dir-id')
+          .sharingById('drive-id')
+      )
+    )
+    const driveDir = { ...DIR, driveId: 'drive-id' }
+    const driveChild1 = { ...CHILD_1, driveId: 'drive-id' }
+    dispatch(
+      receiveQueryResult('drive-dir', {
+        data: driveDir,
+        included: [driveChild1]
+      })
+    )
+    const driveChild2 = { ...CHILD_2, driveId: 'drive-id' }
+    dispatch(receiveMutationResult('m', { data: driveChild2 }))
+    expect(getQuery('drive-dir').included).toEqual([driveChild1, driveChild2])
   })
 })
 

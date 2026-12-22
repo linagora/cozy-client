@@ -15,6 +15,12 @@ The benchmarks exercise the real `packages/cozy-client/src/store/queries.js` red
 - **`store-queries:receiveQueryResult-mixed-drives`** — the same reducer workload
   with files and queries split between personal storage and two shared drives.
   Guards the scope checks for mixed offline sync batches.
+- **`store-queries:receiveQueryResult-directory-children`** — the getById-heavy
+  workload plus a directory `getById` query keeping its 200 children in `included`.
+  Guards the update of the children of a directory when documents land.
+- **`store-queries:getQueryFromSlice-directory-10k-children`** — `getQueryFromSlice()`
+  resolving the 10k `included` children of a directory query from the documents
+  slice, as every `useQuery` render does. Informational.
 - **`store-queries:selector-eval-folder-listing`** — `updateData()` evaluating a
   `{ dir_id, type, name: { $gt: null } }` folder-listing selector over 10k documents.
   Exercises `sift` and the custom `$gtnull` operator. Informational.

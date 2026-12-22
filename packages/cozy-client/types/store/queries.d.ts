@@ -16,7 +16,9 @@ export function updateData(query: import("../types").QueryState, newData: Array<
 export default queries;
 export function initQuery(queryId: string, queryDefinition: QueryDefinition, options?: import("../types").QueryOptions): object;
 export function loadQuery(queryId: string, options?: import("../types").QueryOptions): object;
-export function receiveQueryResult(queryId: string, response: object, options?: import("../types").QueryOptions): object;
+export function receiveQueryResult(queryId: string, response: object, options?: import("../types").QueryOptions & {
+    fetchingMore?: boolean;
+}): object;
 export function receiveQueryError(queryId: string, error: object, options?: import("../types").QueryOptions): object;
 export function resetQuery(queryId: string): object;
 export function mapIdsToDocuments(documents: any, doctype: any, ids: any): any;

@@ -68,6 +68,10 @@ export const equalityCheckForQuery = (queryResA, queryResB) => {
     }
   }
 
+  if (!includedAreEqual(queryResA.included, queryResB.included)) {
+    return false
+  }
+
   if (queryResA.relationshipNames) {
     // In case of relationships, we cannot check referential equality, because we
     // "hydrate" the data by creating a new instance of the related relationship class.
@@ -98,6 +102,23 @@ export const equalityCheckForQuery = (queryResA, queryResB) => {
     }
   }
   // The query results are indeed equal
+  return true
+}
+
+/**
+ * The included documents come from the store, so an unchanged document keeps
+ * its reference.
+ *
+ * @param {Array<import("../types").CozyClientDocument>} [includedA] - Included documents of a query result
+ * @param {Array<import("../types").CozyClientDocument>} [includedB] - Included documents of a query result
+ * @returns {boolean} whether the included documents are the same
+ */
+const includedAreEqual = (includedA, includedB) => {
+  if (includedA === includedB) return true
+  if (!arraysHaveSameLength(includedA, includedB)) return false
+  for (let i = 0; i < includedA.length; i++) {
+    if (includedA[i] !== includedB[i]) return false
+  }
   return true
 }
 

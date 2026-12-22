@@ -236,3 +236,45 @@ describe('equalityCheckForQuery with relationships', () => {
     expect(equalityCheckForQuery(queryResA, queryResC)).toBe(false)
   })
 })
+
+describe('equalityCheckForQuery with included documents', () => {
+  const dir = { _id: 'dir', _rev: '1-a' }
+  const child1 = { _id: 'child1', _rev: '1-a' }
+  const child2 = { _id: 'child2', _rev: '1-a' }
+  const makeResult = included => ({
+    ...defaultQueryResult,
+    storeData: [dir],
+    included
+  })
+
+  it('returns true when the included documents are the same', () => {
+    expect(
+      equalityCheckForQuery(
+        makeResult([child1, child2]),
+        makeResult([child1, child2])
+      )
+    ).toBe(true)
+  })
+
+  it('returns false when an included document is added', () => {
+    expect(
+      equalityCheckForQuery(makeResult([child1]), makeResult([child1, child2]))
+    ).toBe(false)
+  })
+
+  it('returns false when an included document is updated', () => {
+    const updatedChild1 = { ...child1, _rev: '2-b' }
+    expect(
+      equalityCheckForQuery(
+        makeResult([child1, child2]),
+        makeResult([updatedChild1, child2])
+      )
+    ).toBe(false)
+  })
+
+  it('returns false when only one result has included documents', () => {
+    expect(
+      equalityCheckForQuery(makeResult(undefined), makeResult([child1]))
+    ).toBe(false)
+  })
+})
