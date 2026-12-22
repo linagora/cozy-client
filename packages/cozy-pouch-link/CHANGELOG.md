@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [64.0.0](https://github.com/linagora/cozy-client/compare/v63.0.2...v64.0.0) (2026-12-22)
+
+**Note:** Version bump only for package cozy-pouch-link
+
+
+
+
+
 ## [63.0.2](https://github.com/linagora/cozy-client/compare/v63.0.1...v63.0.2) (2026-12-21)
 
 **Note:** Version bump only for package cozy-pouch-link

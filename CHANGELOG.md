@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [64.0.0](https://github.com/linagora/cozy-client/compare/v63.0.2...v64.0.0) (2026-12-22)
+
+
+### Features
+
+* **models:** Remove the dacc, geo and timeseries models ([e12a99a](https://github.com/linagora/cozy-client/commit/e12a99a8eedc29ecaf59ee0c472dfb8a0e66dda2))
+
+
+### BREAKING CHANGES
+
+* **models:** `models.dacc`, `models.geo` and `models.timeseries`
+are removed, with `models/dacc`, `models/geo`, `models/timeseries` and
+the `DACCMeasure`, `DACCAggregatesParams`, `DACCAggregatesResponse`,
+`DACCAggregate` and `Coordinates` types. An app that still needs them
+can copy their source from cozy-client 63.
+
+Claude-Session: https://claude.ai/code/session_01EB3uvH6juGPFiAZbWGfneX
+
+
+
+
+
 ## [63.0.2](https://github.com/linagora/cozy-client/compare/v63.0.1...v63.0.2) (2026-12-21)
 
 
