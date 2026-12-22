@@ -44,7 +44,7 @@ Removed unwanted characters on contact's formatted address
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:257](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L257)
+[packages/cozy-client/src/models/contact.js:264](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L264)
 
 ***
 
@@ -68,7 +68,7 @@ Returns 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:214](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L214)
+[packages/cozy-client/src/models/contact.js:221](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L221)
 
 ***
 
@@ -92,7 +92,7 @@ Returns a display name for the contact
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:176](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L176)
+[packages/cozy-client/src/models/contact.js:183](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L183)
 
 ***
 
@@ -117,7 +117,7 @@ Returns the contact's formatted address
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:292](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L292)
+[packages/cozy-client/src/models/contact.js:299](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L299)
 
 ***
 
@@ -141,7 +141,7 @@ Returns the contact's fullname
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:137](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L137)
+[packages/cozy-client/src/models/contact.js:144](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L144)
 
 ***
 
@@ -167,7 +167,7 @@ Returns 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:235](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L235)
+[packages/cozy-client/src/models/contact.js:242](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L242)
 
 ***
 
@@ -191,7 +191,7 @@ Returns the initials of the contact.
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:23](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L23)
+[packages/cozy-client/src/models/contact.js:30](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L30)
 
 ***
 
@@ -215,7 +215,7 @@ Returns the contact's main address
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L96)
+[packages/cozy-client/src/models/contact.js:103](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L103)
 
 ***
 
@@ -239,7 +239,7 @@ Returns the contact's main cozy
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:61](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L61)
+[packages/cozy-client/src/models/contact.js:68](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L68)
 
 ***
 
@@ -263,7 +263,7 @@ Returns the contact's main cozy url without protocol
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:72](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L72)
+[packages/cozy-client/src/models/contact.js:79](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L79)
 
 ***
 
@@ -287,7 +287,7 @@ Returns the contact's main email
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:50](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L50)
+[packages/cozy-client/src/models/contact.js:57](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L57)
 
 ***
 
@@ -343,7 +343,7 @@ Returns the contact's main phone number
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:87](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L87)
+[packages/cozy-client/src/models/contact.js:94](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L94)
 
 ***
 
@@ -365,7 +365,7 @@ Whether the document is a contact
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:249](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L249)
+[packages/cozy-client/src/models/contact.js:256](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L256)
 
 ***
 
@@ -389,7 +389,7 @@ Makes 'byFamilyNameGivenNameEmailCozyUrl' index of a contact
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:190](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L190)
+[packages/cozy-client/src/models/contact.js:197](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L197)
 
 ***
 
@@ -415,7 +415,7 @@ Makes displayName from contact data
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:152](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L152)
+[packages/cozy-client/src/models/contact.js:159](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L159)
 
 ***
 
@@ -441,7 +441,7 @@ Makes fullname from contact name
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:117](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L117)
+[packages/cozy-client/src/models/contact.js:124](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L124)
 
 ***
 
@@ -465,4 +465,4 @@ an io.cozy.contact document
 
 *Defined in*
 
-[packages/cozy-client/src/models/contact.js:315](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L315)
+[packages/cozy-client/src/models/contact.js:322](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/contact.js#L322)
