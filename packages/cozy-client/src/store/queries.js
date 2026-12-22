@@ -256,6 +256,8 @@ const query = (
           bookmark: response.bookmark || null,
           hasMore: response.next !== undefined ? response.next : state.hasMore,
           count,
+          // The response replaces the data with one page
+          fetchedPagesCount: 1,
           data: response.data.map(properId)
         }
       }
