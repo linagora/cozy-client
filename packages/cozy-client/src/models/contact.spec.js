@@ -47,6 +47,25 @@ describe('getPrimaryOrFirst', () => {
 })
 
 describe('getInitials', () => {
+  it('keeps supplementary characters intact in both initials', () => {
+    const name = { givenName: '🦊 Fox', familyName: '𝒜da' }
+    expect(getInitials({ name })).toEqual('🦊𝒜')
+  })
+
+  it('ignores array-valued name parts from imported contacts', () => {
+    const name = { givenName: ['Morgan', ''], familyName: 'smith' }
+    expect(getInitials({ name })).toEqual('S')
+  })
+
+  it('keeps a complete initial when falling back to email', () => {
+    expect(getInitials({ email: '🦊@example.org' })).toEqual('🦊')
+  })
+
+  it('ignores a lone surrogate at the start of a name', () => {
+    const name = { givenName: '\ud800', familyName: 'smith' }
+    expect(getInitials({ name })).toEqual('S')
+  })
+
   it("should return the contact's initials from the name", () => {
     const contact = {
       name: {
