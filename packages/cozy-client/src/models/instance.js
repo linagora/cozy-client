@@ -165,3 +165,32 @@ export const makeDiskInfos = (usage, quota) => {
     percentUsage: Math.round(percentUsage).toString()
   }
 }
+
+/**
+ * Make human readable information about the storage of the user: the member's
+ * limit and usage across the apps when there is a personal usage, else the
+ * disk usage of the Cozy
+ *
+ * @param {object} usages - Usages returned by `useInstanceInfo`
+ * @param {import("../types").DiskUsage} usages.diskUsage - The Cozy's disk usage
+ * @param {import("../types").PersonalUsage} [usages.personalUsage] - The member's limit and usage across the apps
+ * @returns {import("../types").StorageInfos}
+ */
+export const makeStorageInfos = ({ diskUsage, personalUsage }) => {
+  const { used, quota } = personalUsage?.data ?? diskUsage.data ?? {}
+  const { humanDiskUsage, humanDiskQuota, percentUsage } = makeDiskInfos(
+    used,
+    quota
+  )
+
+  const isMemberWithoutLimit = Boolean(personalUsage?.data) && !quota
+  if (isMemberWithoutLimit) return { humanDiskUsage }
+
+  const spaceLeft = Number(humanDiskQuota) - Number(humanDiskUsage)
+  return {
+    humanDiskUsage,
+    humanDiskQuota,
+    humanSpaceAvailable: formatDecimals(Math.max(spaceLeft, 0)),
+    percentUsage
+  }
+}

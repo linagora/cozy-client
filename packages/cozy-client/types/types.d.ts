@@ -1813,6 +1813,31 @@ export type InstanceInfo = {
      * - The member's limit and usage across the apps, to show instead of the disk usage when it has data
      */
     personalUsage: PersonalUsage;
+    /**
+     * - The storage to show to the user, from the personal usage when it has data, else from the disk usage. Meaningful once `isLoaded`
+     */
+    storage: StorageInfos;
+};
+/**
+ * Represents the storage of the user in a human readable form. Only `humanDiskUsage` is set for a member without a limit
+ */
+export type StorageInfos = {
+    /**
+     * - Space used in GB rounded
+     */
+    humanDiskUsage: string;
+    /**
+     * - Maximum space available in GB rounded
+     */
+    humanDiskQuota?: string;
+    /**
+     * - Space left in GB rounded, 0 when the usage is over the maximum
+     */
+    humanSpaceAvailable?: string;
+    /**
+     * - Usage percent rounded, over 100 when the usage is over the maximum
+     */
+    percentUsage?: string;
 };
 export type CountryISO = {
     /**

@@ -1003,6 +1003,17 @@ import { QueryDefinition } from './queries/dsl'
  * @property {Context} context - The Cozy's context parameters
  * @property {DiskUsage} diskUsage - The Cozy's disk usage
  * @property {PersonalUsage} personalUsage - The member's limit and usage across the apps, to show instead of the disk usage when it has data
+ * @property {StorageInfos} storage - The storage to show to the user, from the personal usage when it has data, else from the disk usage. Meaningful once `isLoaded`
+ */
+
+/**
+ * Represents the storage of the user in a human readable form. Only `humanDiskUsage` is set for a member without a limit
+ *
+ * @typedef {object} StorageInfos
+ * @property {string} humanDiskUsage - Space used in GB rounded
+ * @property {string} [humanDiskQuota] - Maximum space available in GB rounded
+ * @property {string} [humanSpaceAvailable] - Space left in GB rounded, 0 when the usage is over the maximum
+ * @property {string} [percentUsage] - Usage percent rounded, over 100 when the usage is over the maximum
  */
 
 /**

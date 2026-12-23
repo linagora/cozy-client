@@ -1098,7 +1098,7 @@ Retrieve intance info like context, uuid, disk usage etc
 
 *Defined in*
 
-[packages/cozy-client/src/hooks/useInstanceInfo.js:14](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useInstanceInfo.js#L14)
+[packages/cozy-client/src/hooks/useInstanceInfo.js:15](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/hooks/useInstanceInfo.js#L15)
 
 ***
 

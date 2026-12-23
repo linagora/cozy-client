@@ -223,6 +223,32 @@ Make human readable information from disk information (usage, quota)
 
 ***
 
+### makeStorageInfos
+
+▸ **makeStorageInfos**(`usages`): `StorageInfos`
+
+Make human readable information about the storage of the user: the member's
+limit and usage across the apps when there is a personal usage, else the
+disk usage of the Cozy
+
+*Parameters*
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `usages` | `Object` | Usages returned by `useInstanceInfo` |
+| `usages.diskUsage` | `DiskUsage` | The Cozy's disk usage |
+| `usages.personalUsage` | `PersonalUsage` | - |
+
+*Returns*
+
+`StorageInfos`
+
+*Defined in*
+
+[packages/cozy-client/src/models/instance.js:179](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/instance.js#L179)
+
+***
+
 ### shouldDisplayOffers
 
 ▸ **shouldDisplayOffers**(`data`): `boolean`

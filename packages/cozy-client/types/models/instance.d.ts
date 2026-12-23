@@ -7,6 +7,10 @@ export function hasAnOffer(data: SettingsInfo): boolean;
 export function buildPremiumLink(instanceInfo: InstanceInfo): string;
 export function hasPasswordDefinedAttribute(client: import("../CozyClient").default): Promise<boolean>;
 export function makeDiskInfos(usage: number | string, quota?: number | string): DiskInfos;
+export function makeStorageInfos({ diskUsage, personalUsage }: {
+    diskUsage: import("../types").DiskUsage;
+    personalUsage: import("../types").PersonalUsage;
+}): import("../types").StorageInfos;
 export type InstanceInfo = any;
 export type ContextInfo = any;
 export type DiskUsageInfo = any;

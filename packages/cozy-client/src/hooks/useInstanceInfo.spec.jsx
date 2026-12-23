@@ -75,6 +75,7 @@ describe('useInstanceInfo', () => {
     expect(result.current.diskUsage.data).toMatchObject({
       quota: '50000000000'
     })
+    expect(result.current.storage.humanDiskQuota).toBe('0.40')
   })
 
   it.each([
@@ -102,6 +103,7 @@ describe('useInstanceInfo', () => {
     expect(result.current.diskUsage.data).toMatchObject({
       quota: '50000000000'
     })
+    expect(result.current.storage.humanDiskQuota).toBe('50')
     expect(onError).not.toHaveBeenCalled()
   })
 
