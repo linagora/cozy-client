@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [65.2.1](https://github.com/linagora/cozy-client/compare/v65.2.0...v65.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cozy-client:** Handle the rejection of a failed query in useQuery ([e7c5f1f](https://github.com/linagora/cozy-client/commit/e7c5f1ffe555f6f5d0de16646401509b13d5cd3e))
+
+
+
+
+
 # [65.2.0](https://github.com/linagora/cozy-client/compare/v65.1.0...v65.2.0) (2026-12-23)
 
 
