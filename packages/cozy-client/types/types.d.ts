@@ -1717,6 +1717,12 @@ export type ContextData = {
      * - Whether or not the Cozy can show links to the Manager in order to enable/disable premium features
      */
     enable_premium_links?: boolean;
+    /**
+     * - Whether or not the Cozy follows the storage limits of its organization
+     */
+    quota_states?: {
+        enabled?: boolean;
+    };
 };
 /**
  * Represents the Cozy's context parameters
@@ -1762,6 +1768,28 @@ export type DiskUsage = {
     data: DiskUsageData;
 };
 /**
+ * Represents what an organization's member uses across the apps
+ */
+export type PersonalUsageData = {
+    /**
+     * - Value in bytes representing the member's limit. Omitted means no limit
+     */
+    quota?: string;
+    /**
+     * - Value in bytes representing the space used across the apps
+     */
+    used: string;
+};
+/**
+ * Represents what an organization's member uses across the apps
+ */
+export type PersonalUsage = {
+    /**
+     * - data from PersonalUsage Query. Empty when the Cozy is not in an organization with a storage limit
+     */
+    data?: PersonalUsageData;
+};
+/**
  * Represents the Cozy's instance info (instance level parameters, context level parameters and disk usage)
  */
 export type InstanceInfo = {
@@ -1781,6 +1809,10 @@ export type InstanceInfo = {
      * - The Cozy's disk usage
      */
     diskUsage: DiskUsage;
+    /**
+     * - The member's limit and usage across the apps, to show instead of the disk usage when it has data
+     */
+    personalUsage: PersonalUsage;
 };
 export type CountryISO = {
     /**

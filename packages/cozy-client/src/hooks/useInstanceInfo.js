@@ -1,3 +1,6 @@
+import get from 'lodash/get'
+
+import useClient from './useClient'
 import useQuery from './useQuery'
 import CozyClient from '../CozyClient'
 import { Q } from '../queries/dsl'
@@ -24,16 +27,64 @@ export const useInstanceInfo = () => {
     diskUsageQuery.options
   )
 
+  const personalUsage = usePersonalUsage(
+    Boolean(contextResult.data?.quota_states?.enabled)
+  )
+
   return {
     isLoaded:
       hasQueryBeenLoaded(instanceResult) !== null &&
       hasQueryBeenLoaded(contextResult) !== null &&
-      hasQueryBeenLoaded(diskUsageResult) !== null,
+      hasQueryBeenLoaded(diskUsageResult) !== null &&
+      personalUsage.isLoaded,
     instance: { data: instanceResult.data },
     context: { data: contextResult.data },
-    diskUsage: { data: diskUsageResult.data }
+    diskUsage: { data: diskUsageResult.data },
+    personalUsage: { data: personalUsage.data }
   }
 }
+
+/**
+ * The stack answers 404 while the organization has no storage limit: it is not
+ * an error to report, and the data of an earlier limit no longer applies.
+ *
+ * @param {boolean} enabled - Whether the context follows the quota states
+ * @returns {{ isLoaded: boolean, data?: import("../types").PersonalUsageData }}
+ */
+const usePersonalUsage = enabled => {
+  const client = useClient()
+  const { definition, options } = buildSettingsByIdQuery(
+    'io.cozy.settings.personal-usage'
+  )
+  const { data, lastUpdate, lastErrorUpdate, lastError } = useQuery(
+    definition,
+    {
+      ...options,
+      enabled,
+      onError: error => {
+        if (isNotFound(error)) return
+        if (!client.options.onError) throw error
+        client.options.onError(error)
+      }
+    }
+  )
+
+  if (!enabled) return { isLoaded: true }
+
+  const hasNoLimit =
+    isNotFound(lastError) && lastErrorUpdate >= (lastUpdate ?? 0)
+  return {
+    isLoaded: Boolean(lastUpdate || lastErrorUpdate),
+    // The store merges a response over the previous one, which keeps a quota
+    // that is now omitted. Only `attributes` is replaced as a whole.
+    data:
+      data && !hasNoLimit
+        ? { ...data, quota: data.attributes?.quota }
+        : undefined
+  }
+}
+
+const isNotFound = error => get(error, 'status') === 404
 
 const DEFAULT_CACHE_TIMEOUT_QUERIES = 9 * 60 * 1000
 
