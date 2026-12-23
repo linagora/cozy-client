@@ -154,6 +154,61 @@ describe('instance', () => {
     })
   })
 
+  describe('makeStorageInfos', () => {
+    const diskUsage = { data: { used: '10000000000', quota: '50000000000' } }
+
+    it("uses the member's limit when there is a personal usage", () => {
+      expect(
+        instance.makeStorageInfos({
+          diskUsage,
+          personalUsage: { data: { used: '360000000', quota: '400000000' } }
+        })
+      ).toStrictEqual({
+        humanDiskQuota: '0.40',
+        humanDiskUsage: '0.36',
+        humanSpaceAvailable: '0.04',
+        percentUsage: '90'
+      })
+    })
+
+    it('uses the disk usage without a personal usage', () => {
+      const expected = {
+        humanDiskQuota: '50',
+        humanDiskUsage: '10',
+        humanSpaceAvailable: '40',
+        percentUsage: '20'
+      }
+      expect(instance.makeStorageInfos({ diskUsage })).toStrictEqual(expected)
+      expect(
+        instance.makeStorageInfos({ diskUsage, personalUsage: {} })
+      ).toStrictEqual(expected)
+    })
+
+    it('has only the usage for a member without a limit', () => {
+      expect(
+        instance.makeStorageInfos({
+          diskUsage,
+          personalUsage: { data: { used: '360000000' } }
+        })
+      ).toStrictEqual({ humanDiskUsage: '0.36' })
+    })
+
+    it('has no space available when the usage is over the limit', () => {
+      expect(
+        instance.makeStorageInfos({
+          diskUsage,
+          personalUsage: { data: { used: '600000000', quota: '400000000' } }
+        })
+      ).toMatchObject({ humanSpaceAvailable: '0', percentUsage: '150' })
+    })
+
+    it('does not throw while the usages are loading', () => {
+      expect(() =>
+        instance.makeStorageInfos({ diskUsage: {}, personalUsage: {} })
+      ).not.toThrow()
+    })
+  })
+
   describe('hasPasswordDefinedAttribute', () => {
     const setup = async (data = {}) => {
       const client = {

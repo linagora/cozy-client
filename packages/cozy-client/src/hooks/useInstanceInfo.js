@@ -3,6 +3,7 @@ import get from 'lodash/get'
 import useClient from './useClient'
 import useQuery from './useQuery'
 import CozyClient from '../CozyClient'
+import { makeStorageInfos } from '../models/instance'
 import { Q } from '../queries/dsl'
 import { hasQueryBeenLoaded } from '../utils'
 
@@ -31,6 +32,11 @@ export const useInstanceInfo = () => {
     Boolean(contextResult.data?.quota_states?.enabled)
   )
 
+  const usages = {
+    diskUsage: { data: diskUsageResult.data },
+    personalUsage: { data: personalUsage.data }
+  }
+
   return {
     isLoaded:
       hasQueryBeenLoaded(instanceResult) !== null &&
@@ -39,8 +45,8 @@ export const useInstanceInfo = () => {
       personalUsage.isLoaded,
     instance: { data: instanceResult.data },
     context: { data: contextResult.data },
-    diskUsage: { data: diskUsageResult.data },
-    personalUsage: { data: personalUsage.data }
+    ...usages,
+    storage: makeStorageInfos(usages)
   }
 }
 
