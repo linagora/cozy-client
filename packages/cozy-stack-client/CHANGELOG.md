@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [65.2.2](https://github.com/linagora/cozy-client/compare/v65.2.1...v65.2.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cozy-stack-client:** Reject isChildOf when a directory fetch fails ([2c272a6](https://github.com/linagora/cozy-client/commit/2c272a64a2a584d82bd8e35f4f90d19d75050c2a))
+
+
+
+
+
 # [65.0.0](https://github.com/linagora/cozy-client/compare/v64.0.0...v65.0.0) (2026-12-22)
 
 **Note:** Version bump only for package cozy-stack-client

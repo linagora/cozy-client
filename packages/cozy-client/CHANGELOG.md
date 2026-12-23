@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [65.2.2](https://github.com/linagora/cozy-client/compare/v65.2.1...v65.2.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cozy-client:** Handle the rejection of the promise cancelable wraps ([32f1e46](https://github.com/linagora/cozy-client/commit/32f1e4694ac81560b211ac6a01ac0b8d3a93f987))
+* **cozy-client:** Reject createClientInteractive if the OAuth flow fails ([79b943d](https://github.com/linagora/cozy-client/commit/79b943dbbf8be75a6918694931dce75370755b12))
+* **cozy-client:** Reject the in-app browser login when it fails to open ([dbabab0](https://github.com/linagora/cozy-client/commit/dbabab05c9719687926e54c707f54c5d81f6d4af))
+
+
+
+
+
 ## [65.2.1](https://github.com/linagora/cozy-client/compare/v65.2.0...v65.2.1) (2026-12-23)
 
 

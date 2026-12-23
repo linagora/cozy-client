@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [65.2.2](https://github.com/linagora/cozy-client/compare/v65.2.1...v65.2.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cozy-pouch-link:** Handle a failure to destroy an old database ([4940685](https://github.com/linagora/cozy-client/commit/4940685a39b4c1111483809b4fbd994b2a682fc9))
+
+
+
+
+
 ## [65.2.1](https://github.com/linagora/cozy-client/compare/v65.2.0...v65.2.1) (2026-12-23)
 
 **Note:** Version bump only for package cozy-pouch-link
