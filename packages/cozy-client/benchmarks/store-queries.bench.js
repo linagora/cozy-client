@@ -123,8 +123,8 @@ const getSpecs = () => {
       description:
         'queries() reducer applying a RECEIVE_QUERY_RESULT of 10k io.cozy.files ' +
         'against 1000 getById queries + 200 selector queries',
-      warmup: 1,
-      runs: 5,
+      warmup: 20,
+      runs: 30,
       regressionThresholdPct: 25,
       run: () => {
         queries(defaultPerformanceApi, heavyState, receiveAction, documents, true)
@@ -135,8 +135,8 @@ const getSpecs = () => {
       description:
         'queries() reducer applying 10k files from personal storage and two drives ' +
         'against 1000 getById queries + 200 selector queries across those scopes',
-      warmup: 1,
-      runs: 5,
+      warmup: 20,
+      runs: 30,
       regressionThresholdPct: 25,
       run: () => {
         queries(
