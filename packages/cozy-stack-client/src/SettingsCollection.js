@@ -5,6 +5,8 @@ import { normalizeDoctypeJsonApi } from './normalize'
 
 export const SETTINGS_DOCTYPE = 'io.cozy.settings'
 
+const NOTIFICATIONS_SETTINGS_ID = 'io.cozy.settings.notifications'
+
 /**
  * Normalizing a document for SettingsCollection context
  *
@@ -14,7 +16,24 @@ export const SETTINGS_DOCTYPE = 'io.cozy.settings'
 export const normalizeSettings = normalizeDoctypeJsonApi(SETTINGS_DOCTYPE)
 
 /**
+ * Normalize the notification preferences. Their `_rev` is explicitly undefined
+ * as long as they were never saved, to replace a local revision when the store
+ * merges documents.
+ *
+ * @param {object} data - The resource of the JSON:API response
+ * @returns {object} The normalized preferences
+ * @private
+ */
+const normalizeNotificationsSettings = data => {
+  return { ...normalizeSettings(data), _rev: data.meta?.rev }
+}
+
+/**
  * Implements `DocumentCollection` API to interact with the /settings endpoint of the stack
+ *
+ * The notification preferences (`io.cozy.settings.notifications`) can only be
+ * read and saved online. When `io.cozy.settings` is stored in cozy-pouch-link,
+ * pass `forceLink: 'stack'` to every query and every `client.save` of this document.
  */
 class SettingsCollection extends DocumentCollection {
   constructor(stackClient) {
@@ -55,6 +74,13 @@ class SettingsCollection extends DocumentCollection {
     }
 
     const resp = await this.stackClient.fetchJSON('GET', `/settings/${path}`)
+
+    if (path === 'notifications') {
+      return {
+        data: normalizeNotificationsSettings(resp.data)
+      }
+    }
+
     return {
       data: normalizeSettings({
         id: `/settings/${path}`,
@@ -64,11 +90,28 @@ class SettingsCollection extends DocumentCollection {
   }
 
   /**
+   * Creates a settings document
+   *
+   * @param {object} document - Document to create
+   */
+  async create(document) {
+    if (document._id === NOTIFICATIONS_SETTINGS_ID) {
+      return this.saveNotifications(document)
+    }
+
+    return super.create(document)
+  }
+
+  /**
    * Updates a settings document
    *
    * @param {object} document - Document to update. Do not forget the _id attribute
    */
   async update(document) {
+    if (document._id === NOTIFICATIONS_SETTINGS_ID) {
+      return this.saveNotifications(document)
+    }
+
     let resp
 
     if (document._id === 'io.cozy.settings.instance') {
@@ -85,6 +128,35 @@ class SettingsCollection extends DocumentCollection {
 
     return {
       data: normalizeSettings(resp.data)
+    }
+  }
+
+  /**
+   * Saves the notification preferences. The stack rejects any attribute other
+   * than `mail`.
+   *
+   * @param {object} document - The preferences to save
+   * @param {string} [document._rev] - The last known revision, missing for the first save
+   * @param {object} document.mail - The frequency of the emails and the events that send one
+   * @returns {Promise<{ data: object }>} The saved preferences, with their new `_rev`
+   * @private
+   */
+  async saveNotifications({ _rev, mail }) {
+    const resp = await this.stackClient.fetchJSON(
+      'PUT',
+      '/settings/notifications',
+      {
+        data: {
+          type: SETTINGS_DOCTYPE,
+          id: NOTIFICATIONS_SETTINGS_ID,
+          meta: { rev: _rev },
+          attributes: { mail }
+        }
+      }
+    )
+
+    return {
+      data: normalizeNotificationsSettings(resp.data)
     }
   }
 

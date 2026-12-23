@@ -109,6 +109,132 @@ describe('SettingsCollection', () => {
     })
   })
 
+  describe('notification preferences', () => {
+    const mail = {
+      frequency: 'daily',
+      events: {
+        'drive.item.opened': true,
+        'drive.item.downloaded': false,
+        'drive.file.updated': true,
+        'drive.file.created': false,
+        'drive.folder.created': false
+      }
+    }
+
+    const makeResponse = meta => ({
+      data: {
+        type: 'io.cozy.settings',
+        id: 'io.cozy.settings.notifications',
+        meta,
+        attributes: { mail },
+        links: { self: '/settings/notifications' }
+      }
+    })
+
+    const makeStoredDocument = attributes => ({
+      ...normalizeSettings(makeResponse({}).data),
+      cozyMetadata: { createdByApp: 'drive' },
+      ...attributes
+    })
+
+    it('should read the revision from the meta', async () => {
+      jest
+        .spyOn(stackClient, 'fetchJSON')
+        .mockResolvedValue(makeResponse({ rev: '1-abc' }))
+
+      const { data } = await collection.get('io.cozy.settings.notifications')
+
+      expect(stackClient.fetchJSON).toHaveBeenCalledWith(
+        'GET',
+        '/settings/notifications'
+      )
+      expect(data).toMatchObject({
+        _id: 'io.cozy.settings.notifications',
+        _type: 'io.cozy.settings',
+        _rev: '1-abc',
+        mail
+      })
+    })
+
+    it('should clear a local revision when nothing was ever saved', async () => {
+      jest.spyOn(stackClient, 'fetchJSON').mockResolvedValue(makeResponse({}))
+
+      const { data } = await collection.get('io.cozy.settings.notifications')
+
+      const mergedInStore = { _rev: '1-local', ...data }
+      expect(mergedInStore._rev).toBeUndefined()
+    })
+
+    it('should do the first save on the dedicated route, without a revision', async () => {
+      jest
+        .spyOn(stackClient, 'fetchJSON')
+        .mockResolvedValue(makeResponse({ rev: '1-abc' }))
+
+      const { data } = await collection.create(makeStoredDocument())
+
+      expect(stackClient.fetchJSON).toHaveBeenCalledTimes(1)
+      expect(stackClient.fetchJSON).toHaveBeenCalledWith(
+        'PUT',
+        '/settings/notifications',
+        {
+          data: {
+            type: 'io.cozy.settings',
+            id: 'io.cozy.settings.notifications',
+            meta: {},
+            attributes: { mail }
+          }
+        }
+      )
+      expect(data._rev).toBe('1-abc')
+    })
+
+    it('should do the next saves on the dedicated route, with the last revision', async () => {
+      jest
+        .spyOn(stackClient, 'fetchJSON')
+        .mockResolvedValue(makeResponse({ rev: '2-def' }))
+      const newMail = { ...mail, frequency: 'weekly' }
+
+      const { data } = await collection.update(
+        makeStoredDocument({
+          _rev: '1-abc',
+          meta: { rev: '1-abc' },
+          mail: newMail
+        })
+      )
+
+      expect(stackClient.fetchJSON).toHaveBeenCalledTimes(1)
+      expect(stackClient.fetchJSON).toHaveBeenCalledWith(
+        'PUT',
+        '/settings/notifications',
+        {
+          data: {
+            type: 'io.cozy.settings',
+            id: 'io.cozy.settings.notifications',
+            meta: { rev: '1-abc' },
+            attributes: { mail: newMail }
+          }
+        }
+      )
+      expect(data._rev).toBe('2-def')
+    })
+
+    it('should keep the data API for the creation of the other settings', async () => {
+      jest.spyOn(stackClient, 'fetchJSON').mockResolvedValue({ data: {} })
+
+      await collection.create({
+        _id: 'io.cozy.settings.bitwarden',
+        _type: 'io.cozy.settings',
+        extension_installed: true
+      })
+
+      expect(stackClient.fetchJSON).toHaveBeenCalledWith(
+        'PUT',
+        '/data/io.cozy.settings/io.cozy.settings.bitwarden',
+        { extension_installed: true }
+      )
+    })
+  })
+
   describe('normalize a document', () => {
     it('should flatten attributes', () => {
       const resp = {
