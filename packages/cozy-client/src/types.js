@@ -951,6 +951,7 @@ import { QueryDefinition } from './queries/dsl'
  * @property {string} [help_link] - Link that the user can use to get help (i.e. 'https://forum.cozy.io/')
  * @property {string} [manager_url] - Url of the instance's Manager that can be use to enable/disable premium features
  * @property {boolean} [enable_premium_links] - Whether or not the Cozy can show links to the Manager in order to enable/disable premium features
+ * @property {{enabled?: boolean}} [quota_states] - Whether or not the Cozy follows the storage limits of its organization
  */
 
 /**
@@ -979,6 +980,21 @@ import { QueryDefinition } from './queries/dsl'
  */
 
 /**
+ * Represents what an organization's member uses across the apps
+ *
+ * @typedef {object} PersonalUsageData
+ * @property {string} [quota] - Value in bytes representing the member's limit. Omitted means no limit
+ * @property {string} used - Value in bytes representing the space used across the apps
+ */
+
+/**
+ * Represents what an organization's member uses across the apps
+ *
+ * @typedef {object} PersonalUsage
+ * @property {PersonalUsageData} [data] - data from PersonalUsage Query. Empty when the Cozy is not in an organization with a storage limit
+ */
+
+/**
  * Represents the Cozy's instance info (instance level parameters, context level parameters and disk usage)
  *
  * @typedef {object} InstanceInfo
@@ -986,6 +1002,7 @@ import { QueryDefinition } from './queries/dsl'
  * @property {Instance} instance - The Cozy's instance parameters
  * @property {Context} context - The Cozy's context parameters
  * @property {DiskUsage} diskUsage - The Cozy's disk usage
+ * @property {PersonalUsage} personalUsage - The member's limit and usage across the apps, to show instead of the disk usage when it has data
  */
 
 /**
