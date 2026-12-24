@@ -63,6 +63,36 @@ const triggerStates = {
 
 const DEFAULT_CRON = '0 0 0 * * 0' // Once a week, sunday at midnight
 
+const decodeLegacyData = data => {
+  try {
+    const parsed = JSON.parse(atob(data))
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed
+    }
+  } catch {
+    // Malformed legacy data carries no account or konnector information
+  }
+  return {}
+}
+
+/**
+ * getAccountId - Returns the account id for a trigger
+ *
+ * @param {import('../types').IOCozyTrigger} trigger io.cozy.triggers
+ *
+ * @returns {string | undefined} Id for an io.cozy.accounts
+ */
+function getAccountId(trigger) {
+  const legacyData = trigger?.message?.Data
+
+  if (legacyData) {
+    const message = decodeLegacyData(legacyData)
+    return message.account
+  } else {
+    return trigger?.message?.account
+  }
+}
+
 const triggers = {
   /**
    * Returns whether the given trigger is associated to a konnector or not
@@ -89,28 +119,12 @@ const triggers = {
       return trigger.message.konnector
     } else if (trigger.message && trigger.message.Data) {
       // Legacy triggers
-      const message = JSON.parse(atob(trigger.message.Data))
+      const message = decodeLegacyData(trigger.message.Data)
       return message.konnector
     }
   },
 
-  /**
-   * getAccountId - Returns the account id for a trigger
-   *
-   * @param {import('../types').IOCozyTrigger} trigger io.cozy.triggers
-   *
-   * @returns {String} Id for an io.cozy.accounts
-   */
-  getAccountId: trigger => {
-    const legacyData = trigger?.message?.Data
-
-    if (legacyData) {
-      const message = JSON.parse(atob(legacyData))
-      return message.account
-    } else {
-      return trigger?.message?.account
-    }
-  },
+  getAccountId,
 
   /**
    * Checks if the triggers current error has been muted in the corresponding io.cozy.accounts
