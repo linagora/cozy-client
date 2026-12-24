@@ -46,4 +46,4 @@ Trigger states come from /jobs/triggers
 
 *Defined in*
 
-[packages/cozy-client/src/models/trigger.js:78](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/trigger.js#L78)
+[packages/cozy-client/src/models/trigger.js:96](https://github.com/linagora/cozy-client/blob/master/packages/cozy-client/src/models/trigger.js#L96)

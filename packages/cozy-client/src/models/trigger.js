@@ -69,7 +69,7 @@ const decodeLegacyData = data => {
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
       return parsed
     }
-  } catch (e) {
+  } catch {
     // Malformed legacy data carries no account or konnector information
   }
   return {}
