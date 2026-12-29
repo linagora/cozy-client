@@ -429,6 +429,46 @@ describe('selectors', () => {
   })
 })
 
+describe('$all selectors', () => {
+  const doctype = 'io.cozy.files'
+  const docs = [
+    { _id: 'missing' },
+    { _id: 'null', tags: null },
+    { _id: 'scalar', tags: 'a' },
+    { _id: 'record', tags: { label: 'a' } },
+    { _id: 'empty', tags: [] },
+    { _id: 'one', tags: ['a'] },
+    { _id: 'both', tags: ['b', 'a'] },
+    { _id: 'object', tags: [{ label: 'a' }] }
+  ].map(doc => ({ ...doc, id: doc._id, _type: doctype }))
+  const state = {
+    cozy: {
+      documents: {
+        [doctype]: Object.fromEntries(docs.map(doc => [doc._id, doc]))
+      },
+      queries: {}
+    }
+  }
+
+  it.each([
+    [{ tags: { $exists: false, $all: [] } }, []],
+    [{ tags: { $all: [] } }, ['empty', 'one', 'both', 'object']],
+    [{ tags: { $all: ['a'] } }, ['one', 'both']],
+    [{ tags: { $all: ['a', 'b'] } }, ['both']],
+    [{ tags: { $all: [{ label: 'a' }] } }, ['object']],
+    [{ tags: { $all: [{}] } }, []],
+    [
+      { $or: [{ tags: { $all: ['a'] } }, { _id: 'null' }] },
+      ['null', 'one', 'both']
+    ]
+  ])('matches %j consistently in store reads and updates', (selector, ids) => {
+    const query = Q(doctype).where(selector)
+    const { data } = executeQueryFromState(state, query)
+    expect(data.map(doc => doc._id)).toEqual(ids)
+    expect(computeMatchPartition(query, docs).matchedIds).toEqual(ids)
+  })
+})
+
 describe('makeSorterFromDefinition', () => {
   it('should make a sort function from a definition', () => {
     const q = Q('io.cozy.files').sortBy([{ name: 'desc' }, { label: 'asc' }])
