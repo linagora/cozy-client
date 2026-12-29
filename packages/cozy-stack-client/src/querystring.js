@@ -25,7 +25,7 @@ const encodeValues = (values, fromArray = false) => {
     return '[' + values.map(v => encodeValues(v, true)).join(',') + ']'
   }
   return fromArray
-    ? encodeURIComponent(`"${values}"`)
+    ? encodeURIComponent(JSON.stringify(String(values)))
     : encodeURIComponent(values)
 }
 
