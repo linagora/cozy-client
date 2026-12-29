@@ -319,13 +319,15 @@ export const convert$gtNullSelectors = selector => {
       result[key] = value.map(convert$gtNullSelectors)
       continue
     }
-    const convertedValue = isPlainObject(value)
-      ? convert$gtNullSelectors(value)
-      : value
-    const convertedKey =
-      key === '$gt' && convertedValue === null ? '$gtnull' : key
-
-    result[convertedKey] = convertedValue
+    // Comparison operands can contain literal keys such as $all and $gt.
+    const isSelector =
+      !key.startsWith('$') || key === '$not' || key === '$elemMatch'
+    if (isSelector && isPlainObject(value)) {
+      result[key] = convert$gtNullSelectors(value)
+      continue
+    }
+    const convertedKey = key === '$gt' && value === null ? '$gtnull' : key
+    result[convertedKey] = value
   }
   return result
 }

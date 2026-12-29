@@ -396,6 +396,35 @@ describe('queries reducer', () => {
 })
 
 describe('selectors', () => {
+  it.each(['$eq', '$ne', '$gt', '$gte', '$lt', '$lte'])(
+    'preserves literal keys inside %s operands',
+    operator => {
+      const literal = { $all: ['a'], $or: [{ nested: { $gt: null } }] }
+      const selector = { meta: { [operator]: literal } }
+      expect(convert$gtNullSelectors(selector).meta[operator]).toBe(literal)
+    }
+  )
+
+  it('converts nested selectors without rewriting literal array members', () => {
+    const literal = { $all: ['a'] }
+    const selector = {
+      $and: [
+        { records: { $elemMatch: { tags: { $all: [literal] } } } },
+        { $not: { $nor: [{ meta: { $in: [literal] }, date: { $gt: null } }] } }
+      ]
+    }
+    expect(convert$gtNullSelectors(selector)).toEqual({
+      $and: [
+        { records: { $elemMatch: { tags: { $mangoAll: [literal] } } } },
+        {
+          $not: {
+            $nor: [{ meta: { $in: [literal] }, date: { $gtnull: null } }]
+          }
+        }
+      ]
+    })
+  })
+
   it('should convert $gt selectors when their value is null', () => {
     const selector = {
       somefield: 'somevalue',
