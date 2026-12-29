@@ -14,7 +14,7 @@ const siftModule = require(siftPath)
 const sift = siftModule.default || siftModule
 
 const queries = queriesModule.default
-const { receiveQueryResult, updateData } = queriesModule
+const { executeQueryFromState, receiveQueryResult, updateData } = queriesModule
 const { Q } = dsl
 
 const DOCTYPE = 'io.cozy.files'
@@ -113,6 +113,13 @@ const getSpecs = () => {
   })
   const selectorQuery = makeQueryState('selector_bench', selectorDefinition, [])
 
+  const tagged = makeFilesFixture(N_DOCS)
+  tagged.docs.forEach((doc, index) => {
+    if (index % 3) doc.tags = index % 2 ? ['shared'] : []
+  })
+  const tagState = { cozy: { documents: tagged.documents, queries: {} } }
+  const tagQuery = Q(DOCTYPE).where({ tags: { $all: [] } })
+
   const siftSelector = sift({
     class: 'text',
     dir_id: 'dir_7',
@@ -166,6 +173,14 @@ const getSpecs = () => {
       run: () => {
         updateData(selectorQuery, docs, documents)
       }
+    },
+    {
+      name: 'store-queries:selector-all-empty',
+      description:
+        'executeQueryFromState() with an empty $all over 10k files with and without tags',
+      warmup: 3,
+      runs: 15,
+      run: () => executeQueryFromState(tagState, tagQuery).data.length
     },
     {
       name: 'store-queries:sift-compiled-exec-10k',

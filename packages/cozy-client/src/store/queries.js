@@ -3,6 +3,7 @@ import difference from 'lodash/difference'
 import get from 'lodash/get'
 import groupBy from 'lodash/groupBy'
 import intersection from 'lodash/intersection'
+import isEqual from 'lodash/isEqual'
 import isPlainObject from 'lodash/isPlainObject'
 import isString from 'lodash/isString'
 import mapValues from 'lodash/mapValues'
@@ -303,20 +304,30 @@ const query = (
 }
 
 /**
- * Normalize sift selector
+ * Normalize Mango selectors for sift.
  *
  * @returns {object}
  */
 export const convert$gtNullSelectors = selector => {
   const result = {}
   for (const [key, value] of Object.entries(selector)) {
-    const convertedValue = isPlainObject(value)
-      ? convert$gtNullSelectors(value)
-      : value
-    const convertedKey =
-      key === '$gt' && convertedValue === null ? '$gtnull' : key
-
-    result[convertedKey] = convertedValue
+    if (key === '$all' && Array.isArray(value)) {
+      result.$mangoAll = value
+      continue
+    }
+    if (Array.isArray(value) && ['$and', '$or', '$nor'].includes(key)) {
+      result[key] = value.map(convert$gtNullSelectors)
+      continue
+    }
+    // Comparison operands can contain literal keys such as $all and $gt.
+    const isSelector =
+      !key.startsWith('$') || key === '$not' || key === '$elemMatch'
+    if (isSelector && isPlainObject(value)) {
+      result[key] = convert$gtNullSelectors(value)
+      continue
+    }
+    const convertedKey = key === '$gt' && value === null ? '$gtnull' : key
+    result[convertedKey] = value
   }
   return result
 }
@@ -339,11 +350,15 @@ export const mergeSelectorAndPartialIndex = queryDefinition => ({
 const getSelectorFilterFn = queryDefinition => {
   if (queryDefinition.selector || queryDefinition.partialFilter) {
     const selectors = mergeSelectorAndPartialIndex(queryDefinition)
-    // sift does not work like couchdb when using { $gt: null } as a selector, so we use a custom operator
+    // Use custom operators where sift differs from CouchDB.
     sift.use({
       $gtnull: (_selectorValue, actualValue) => {
         return !!actualValue
-      }
+      },
+      // sift treats $all as $and, so an empty list even matches missing fields.
+      $mangoAll: (values, actualValue) =>
+        Array.isArray(actualValue) &&
+        values.every(value => actualValue.some(item => isEqual(item, value)))
     })
     return sift(convert$gtNullSelectors(selectors))
   } else if (queryDefinition.id) {
