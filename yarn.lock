@@ -19762,11 +19762,11 @@ __metadata:
   linkType: hard
 
 "ws@npm:^5.2.0":
-  version: 5.2.2
-  resolution: "ws@npm:5.2.2"
+  version: 5.2.10
+  resolution: "ws@npm:5.2.10"
   dependencies:
     async-limiter: "npm:~1.0.0"
-  checksum: 10c0/23c75681caa438c8b9e21f8cc30feb9fd4e8dfd2ed986ee9f130eaca0494b79ab9fd4441ddfc3faadf7f6a206dc095fdde961106a0616eeca66b17f22efb0033
+  checksum: 10c0/6aa07bedc18885999e0451247ab7fbd9e6b0c1dd1f550d18375de088587f51c4d2da44761498475f8cff3109e379a9903c18029cc785a80911311af4b3e60106
   languageName: node
   linkType: hard
 
